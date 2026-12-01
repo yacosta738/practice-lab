@@ -27,7 +27,7 @@ conocida para volver atrás.
 
 ## Conexiones
 
-[Ciclo de vida y despliegue de soluciones Claude](../ccdv-f-ciclo-de-vida-y-despliegue-de-soluciones-claude/) · [Operación de Claude Code](../ccdv-f-operacion-de-claude-code/) · [Selección y migración de modelos Claude](../ccdv-f-seleccion-y-migracion-de-modelos-claude/) · [Identidad, secretos y claves API](../ccdv-f-identidad-secretos-y-claves-api/)
+[Ciclo de vida y despliegue de soluciones Claude](../ccdv-f-ciclo-de-vida-y-despliegue-de-soluciones-claude/) · [Operación de Claude Code](../ccdv-f-operacion-de-claude-code/) · [Claude Code: jerarquía de configuración y memoria](../claude-code-settings-and-memory-hierarchy/) · [Selección y migración de modelos Claude](../ccdv-f-seleccion-y-migracion-de-modelos-claude/) · [Identidad, secretos y claves API](../ccdv-f-identidad-secretos-y-claves-api/)
 
 ## Fuentes
 

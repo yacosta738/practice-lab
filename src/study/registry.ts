@@ -1,7 +1,31 @@
 import { config as ccaoFConfig } from "../certifications/ccao-f/config";
+import { config as ccarFConfig } from "../certifications/ccar-f/config";
+import { config as ccarPConfig } from "../certifications/ccar-p/config";
 import { config as ccdvFConfig } from "../certifications/ccdv-f/config";
 import { config as ccdvPConfig } from "../certifications/ccdv-p/config";
 import type { CertificationConfig } from "../lib/quiz-types";
+
+interface StudySourceLink {
+	label: string;
+	path: string;
+}
+
+interface OfficialWeightRevision {
+	effectiveDate: string;
+	guideLabel: string;
+	note: string;
+	weights: Record<string, number>;
+	source: StudySourceLink;
+}
+
+interface OfficialWeightInfo {
+	guideLabel: string;
+	currentThrough?: string;
+	note: string;
+	weights: Record<string, number>;
+	source: StudySourceLink;
+	revision?: OfficialWeightRevision;
+}
 
 export interface StudyCert {
 	slug: string;
@@ -10,9 +34,10 @@ export interface StudyCert {
 	description: string;
 	certification: CertificationConfig;
 	quizPath: string;
-	examGuide?: { label: string; path: string };
-	learningResources?: { label: string; path: string };
-	examDecisionGuide?: { label: string; path: string };
+	officialWeights?: OfficialWeightInfo;
+	examGuide?: StudySourceLink;
+	learningResources?: StudySourceLink;
+	examDecisionGuide?: StudySourceLink;
 }
 
 export const studyCerts: StudyCert[] = [
@@ -63,8 +88,75 @@ export const studyCerts: StudyCert[] = [
 			path: "study/ccao-f/source-register",
 		},
 	},
+	{
+		slug: "ccar-f",
+		title: ccarFConfig.title,
+		subtitle: ccarFConfig.subtitle,
+		description:
+			"Independent personal study notes for the Claude Certified Architect Foundations exam. These materials are not Anthropic-authored or endorsed.",
+		certification: ccarFConfig,
+		quizPath: "certifications/ccar-f",
+		learningResources: {
+			label: "Source register",
+			path: "study/ccar-f/source-register",
+		},
+		officialWeights: {
+			guideLabel: "Official CCAR-F exam-guide weights · Version 1.1, effective November 2026",
+			note: "These are official blueprint weights. The local Practice Lab question mix is derived from its question bank and is not an official exam allocation.",
+			weights: { D1: 27, D2: 18, D3: 20, D4: 20, D5: 15 },
+			source: {
+				label: "CCAR-F source register",
+				path: "study/ccar-f/source-register",
+			},
+		},
+	},
+	{
+		slug: "ccar-p",
+		title: ccarPConfig.title,
+		subtitle: ccarPConfig.subtitle,
+		description:
+			"Independent personal study notes for the Claude Certified Architect Professional exam. These materials are not Anthropic-authored or endorsed.",
+		certification: ccarPConfig,
+		quizPath: "certifications/ccar-p",
+		learningResources: {
+			label: "Source register",
+			path: "study/ccar-p/source-register",
+		},
+		officialWeights: {
+			guideLabel: "Official CCAR-P exam-guide weights · Version 1.1, effective November 2026",
+			currentThrough: "2026-12-06",
+			note: "These are the current guide's official blueprint weights through December 6, 2026. The local Practice Lab question mix is derived from its question bank and is not an official exam allocation.",
+			weights: { D1: 17, D2: 13, D3: 19, D4: 16, D5: 14, D6: 14, D7: 7 },
+			source: {
+				label: "CCAR-P source register",
+				path: "study/ccar-p/source-register",
+			},
+			revision: {
+				effectiveDate: "2026-12-07",
+				guideLabel: "Revised CCAR-P Version 1.1 exam guide",
+				note: "The revised guide changes domain weights and objective headings. This set is separate from the current-through-2026-12-06 weights and does not replace them before its effective date.",
+				weights: { D1: 18, D2: 13, D3: 21, D4: 17, D5: 16, D6: 7, D7: 8 },
+				source: {
+					label: "CCAR-P source register — revised guide record",
+					path: "study/ccar-p/source-register",
+				},
+			},
+		},
+	},
 ];
 
 export function getStudyCert(slug: string): StudyCert | undefined {
 	return studyCerts.find((cert) => cert.slug === slug);
+}
+
+/** Return study-only domain weights without changing the certification quiz configuration. */
+export function getStudyDomains(cert: StudyCert): CertificationConfig["domains"] {
+	const weightOverrides = cert.officialWeights?.weights;
+	if (!weightOverrides) return cert.certification.domains;
+
+	const domains: CertificationConfig["domains"] = {};
+	for (const [id, domain] of Object.entries(cert.certification.domains)) {
+		domains[id] = { ...domain, weight: weightOverrides[id] ?? domain.weight };
+	}
+	return domains;
 }

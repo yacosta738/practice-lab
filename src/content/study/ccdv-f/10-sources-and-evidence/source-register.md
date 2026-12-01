@@ -4,7 +4,7 @@ type: moc
 certification: CCDV-F
 status: study-synthesis
 source_kind: official-blueprint-and-documentation
-updated: '2026-11-25'
+updated: '2026-12-01'
 tags:
 - certification/ccdv-f
 - type/source-register
@@ -109,6 +109,22 @@ defense-in-depth synthesis in the D7 workshop; no article text was retained. The
 official [Claude Platform security risks and sandbox boundaries](https://platform.claude.com/docs/en/managed-agents/secure-deployment-risks)
 page was also checked through public indexed excerpts for least-tool access, credential/network
 boundaries, and layered controls; this was not a full-page review.
+
+## Partner Academy archive supplement (2026-12-01)
+
+The repository's source audit in `docs/certification-content-review.md` records the full archive
+inventory and 25-objective CCDV-F cross-check. The sources below were
+reviewed only to the stated extent; they do not establish complete course capture.
+
+| Source | Archive evidence and review | Status and limitation |
+|---|---|---|
+| [AI Capabilities and Limitations, lesson 1](https://anthropic-partners.skilljar.com/path/claude-developer/ai-capabilities-and-limitations/456128) | `course-notes/AI Capabilities and Limitations/01-introduction.md`; original paraphrase captured and reviewed 2026-12-01. The note records lesson 1 of 14 (7%). | Partial. Video was not transcribed; lessons 2–14 and the quiz were not reviewed. Do not present the course as complete. |
+| Anthropic, *AI Fluency Framework: Capabilities & Limitations* | Local archive file `AI_Capabilities_&_Limitations_Framework_Overview.pdf`; reviewed 2026-12-01 for title, license, and high-level framework scope. Finder metadata records 2026-12-01 08:55:53 UTC and `https://anthropic-partners.skilljar.com/` as origin. | The document states CC BY-NC-SA 4.0. Its direct asset URL and relationship to lesson 1 are unverified. The D5 5.1 note contains an original adaptation of the framework under the same license; no source prose is reproduced. |
+| [Accelerators & IP Contribution](https://anthropic-partners.skilljar.com/accelerators-ip-contribution) | Original paraphrase file `partner-academy-accelerators-ip-contribution-notes.md`; reviewed 2026-12-01. It records 8/9 checkpoints and 92% progress. | Partial, not a complete course. Raw authenticated HTML was not opened. Only broad cost categories informed D5 5.4; no prices or platform guarantees were added. |
+| Developer Module 1 and Developer Module 5 saved HTML | Archive README confirms the saved HTML files; raw HTML was not opened for this review. | Module 1 detailed notes remain pending. File presence and partial Module 5 progress do not establish lesson review or course completion. |
+
+The certification terms and exam policy were reviewed as recorded in `docs/certification-content-review.md`.
+No live exam questions, answers, or other confidential exam content were used or reproduced.
 
 The associated [competency matrix](../exam-blueprint-and-coverage/) assesses all 25 blueprint
 objectives. “Covered”, “Partial”, “Refresh”, and “Gap” describe Practice Lab material against the

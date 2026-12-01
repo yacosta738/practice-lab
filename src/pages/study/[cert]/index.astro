@@ -1,10 +1,11 @@
 ---
 import { getCollection } from "astro:content";
 import { getCertificationList } from "../../../certifications";
+import OfficialWeightNotice from "../../../components/study/OfficialWeightNotice.astro";
 import StudyLayout from "../../../layouts/StudyLayout.astro";
 import { base } from "../../../lib/base";
 import { groupNotes, toNoteMeta } from "../../../lib/study-groups";
-import { type StudyCert, studyCerts } from "../../../study/registry";
+import { getStudyDomains, type StudyCert, studyCerts } from "../../../study/registry";
 
 export const prerender = true;
 
@@ -32,8 +33,9 @@ const { cert }: { cert: StudyCert } = Astro.props;
 
 const allNotes = await getCollection("study");
 const notes = allNotes.filter((entry) => entry.id.startsWith(`${cert.slug}/`)).map(toNoteMeta);
-const sections = groupNotes(notes, cert.certification.domains);
-for (const [id, domain] of Object.entries(cert.certification.domains)) {
+const studyDomains = getStudyDomains(cert);
+const sections = groupNotes(notes, studyDomains);
+for (const [id, domain] of Object.entries(studyDomains)) {
 	if (sections.some((section) => section.id === id)) continue;
 	sections.push({
 		id,
@@ -62,7 +64,7 @@ const description = totalNotes
 	? `Study ${cert.subtitle} with ${totalNotes} domain-organized notes across ${totalSections} sections. Review key concepts, use curated resources, and practice related certification questions.`
 	: `Explore ${cert.subtitle} exam domains, review their weightings, and use the certification practice quiz to assess your knowledge today.`;
 
-const sidebarDomains = Object.entries(cert.certification.domains).map(([id, d]) => ({
+const sidebarDomains = Object.entries(studyDomains).map(([id, d]) => ({
 	id,
 	name: d.name,
 	weight: d.weight,
@@ -115,6 +117,7 @@ const sidebarDomains = Object.entries(cert.certification.domains).map(([id, d]) 
 			<span class="pill">{cert.certification.slug}</span>
 		</div>
 	</section>
+	<OfficialWeightNotice cert={cert} domains={studyDomains} />
 
 	<section class="studyProgressPanel" aria-labelledby="study-progress-title">
 		<div>
