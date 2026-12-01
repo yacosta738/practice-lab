@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 const SESSION_ID = "00000000-0000-4000-8000-000000000001";
 const QUESTION_ID = "question-stable-id";
 const MARKUP_DOMAIN_ID = "<span data-xss-marker>domain-X</span>";
+const UNPAIRED_SURROGATE_DOMAIN_ID = "\uD800";
 
 function backupWithStatus(domainId: string, status: "completed" | "in_progress") {
 	return {
@@ -230,4 +231,56 @@ test("renders a marked domain ID as inert text after resuming an in-progress bac
 			typeof Reflect.get(window, "Sanitizer") === "undefined",
 	);
 	expect(fallbackForced).toBe(true);
+});
+
+test("keeps resumed question rendering available when a domain ID cannot be encoded", async ({
+	page,
+}) => {
+	await page.goto("/practice-lab/certifications/ccdv-f/?mode=practice");
+	await page.locator("#progress-restore-file").setInputFiles({
+		name: "practice-lab-progress.json",
+		mimeType: "application/json",
+		buffer: Buffer.from(
+			JSON.stringify(backupWithStatus(UNPAIRED_SURROGATE_DOMAIN_ID, "in_progress")),
+		),
+	});
+	const restoreDialog = page.getByRole("dialog");
+	await expect(restoreDialog).toContainText(/replaces quiz progress and session history/i);
+	await restoreDialog.getByRole("button", { name: "Restore progress" }).click();
+
+	await page.getByRole("button", { name: /Resume practice/ }).click();
+	const questionPanel = page.locator(".panel.question");
+	await expect(questionPanel).toBeVisible();
+	const questionDomainText = await questionPanel.locator(".badge").textContent();
+	expect([UNPAIRED_SURROGATE_DOMAIN_ID, "\uFFFD"]).toContain(questionDomainText?.slice(0, 1));
+	expect(questionDomainText).toContain(" · Domain A");
+	await expect(
+		questionPanel.locator(".feedbackLinks a[data-action='go-to-site-home']"),
+	).toHaveCount(0);
+});
+
+test("keeps completed results available when a domain ID cannot be encoded", async ({ page }) => {
+	await page.goto("/practice-lab/certifications/ccdv-f/?mode=practice");
+	await page.locator("#progress-restore-file").setInputFiles({
+		name: "practice-lab-progress.json",
+		mimeType: "application/json",
+		buffer: Buffer.from(
+			JSON.stringify(backupWithStatus(UNPAIRED_SURROGATE_DOMAIN_ID, "completed")),
+		),
+	});
+	const restoreDialog = page.getByRole("dialog");
+	await expect(restoreDialog).toContainText(/replaces quiz progress and session history/i);
+	await restoreDialog.getByRole("button", { name: "Restore progress" }).click();
+
+	const restoredResult = page.locator(`[data-action="review-result"][data-id="${SESSION_ID}"]`);
+	await expect(restoredResult).toBeVisible();
+	await restoredResult.click();
+	await expect(page.getByRole("heading", { name: "Practice session results" })).toBeVisible();
+	const resultDomainText = await page
+		.locator(".domainGrid .domainRow > span")
+		.first()
+		.textContent();
+	expect([UNPAIRED_SURROGATE_DOMAIN_ID, "\uFFFD"]).toContain(resultDomainText?.slice(0, 1));
+	expect(resultDomainText).toContain(" · Domain A");
+	await expect(page.locator(".domainGrid .domainRow a")).toHaveCount(0);
 });
