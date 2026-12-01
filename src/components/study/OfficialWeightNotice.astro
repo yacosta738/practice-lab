@@ -1,0 +1,65 @@
+---
+import { base } from "../../lib/base";
+import type { CertificationConfig } from "../../lib/quiz-types";
+import type { getStudyWeightSets } from "../../study/registry";
+
+interface Props {
+	weightSets: ReturnType<typeof getStudyWeightSets>;
+	domains: CertificationConfig["domains"];
+}
+
+const { weightSets, domains } = Astro.props;
+const { active, upcoming } = weightSets;
+---
+
+{active && (
+	<section class="alert section">
+		<h2>Official exam-guide domain weights</h2>
+		<p>
+			<strong>
+				{active.guideLabel}
+				{active.effectiveDate ? ` · effective ${active.effectiveDate}` : ""}
+				{active.currentThrough ? ` · applies through ${active.currentThrough}` : ""}
+			</strong>
+			. {active.note}
+		</p>
+		<ul>
+			{Object.entries(active.weights).map(([id, weight]) => (
+				<li>
+					<strong>
+						{id} {domains[id]?.name ?? id}
+					</strong>
+					: {weight}%
+				</li>
+			))}
+		</ul>
+		<p>
+			Practice-bank distributions are derived separately from the local question bank. They are not
+			official exam weights, and these study-only overrides do not change quiz behavior.
+		</p>
+		<p>
+			<a href={`${base}${active.source.path}/`}>{active.source.label}</a>
+		</p>
+		{upcoming && (
+			<div>
+				<h3>Revised guide effective {upcoming.effectiveDate}</h3>
+				<p>
+					<strong>{upcoming.guideLabel}.</strong> {upcoming.note}
+				</p>
+				<ul>
+					{Object.entries(upcoming.weights).map(([id, weight]) => (
+						<li>
+							<strong>
+								{id} {domains[id]?.name ?? id}
+							</strong>
+							: {weight}%
+						</li>
+					))}
+				</ul>
+				<p>
+					<a href={`${base}${upcoming.source.path}/`}>{upcoming.source.label}</a>
+				</p>
+			</div>
+		)}
+	</section>
+)}

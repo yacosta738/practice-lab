@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { getCollection, render } from "astro:content";
+import OfficialWeightNotice from "../../../components/study/OfficialWeightNotice.astro";
 import StudyLayout from "../../../layouts/StudyLayout.astro";
 import { base } from "../../../lib/base";
 import {
@@ -10,7 +11,12 @@ import {
 	type StudySection,
 	toNoteMeta,
 } from "../../../lib/study-groups";
-import { type StudyCert, studyCerts } from "../../../study/registry";
+import {
+	getStudyDomains,
+	getStudyWeightSets,
+	type StudyCert,
+	studyCerts,
+} from "../../../study/registry";
 
 export const prerender = true;
 
@@ -72,15 +78,16 @@ const toc = headings.filter((heading) => heading.depth === 2);
 const description = note.kind
 	? `${note.kind} note on ${note.title} for ${cert.title}. Review exam-domain concepts, then practice related certification questions.`
 	: `Study note: ${note.title} for ${cert.title}. Review exam-domain concepts, then practice related certification questions.`;
-
-const sidebarDomains = Object.entries(cert.certification.domains).map(([id, d]) => ({
+const weightSets = getStudyWeightSets(cert);
+const studyDomains = getStudyDomains(cert, weightSets.active);
+const sidebarDomains = Object.entries(studyDomains).map(([id, d]) => ({
 	id,
 	name: d.name,
 	weight: d.weight,
 	href: `${base}study/${cert.slug}/#${id}`,
 }));
-const practiceDomain =
-	section.domain && cert.certification.domains[section.domain] ? section.domain : undefined;
+const practiceDomain = section.domain && studyDomains[section.domain] ? section.domain : undefined;
+const domainWeight = practiceDomain ? studyDomains[practiceDomain].weight : undefined;
 const practiceHref = `${base}${cert.quizPath}/?mode=practice${practiceDomain ? `&domain=${encodeURIComponent(practiceDomain)}` : ""}#session`;
 const practiceLabel = practiceDomain ? `Practice ${practiceDomain}` : `Practice ${cert.subtitle}`;
 const studyClientData = JSON.stringify({
@@ -119,14 +126,15 @@ const studyClientData = JSON.stringify({
 			<h1>{note.title}</h1>
 			<div class="studyMeta">
 				{note.kind && <span class="kindBadge">{note.kind}</span>}
-				{section.domain && section.weight !== undefined && (
+				{section.domain && domainWeight !== undefined && (
 					<span class="weightBadge">
-						{section.domain} · {section.weight}%
+						{section.domain} · {domainWeight}%
 					</span>
 				)}
 				<span>Section: {section.title}</span>
 				{note.updated && <span>Updated {note.updated}</span>}
 			</div>
+			<OfficialWeightNotice weightSets={weightSets} domains={studyDomains} />
 			<section class="noteProgressPanel" aria-labelledby="note-progress-title">
 				<div>
 					<h2 id="note-progress-title">Your study progress</h2>

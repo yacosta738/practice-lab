@@ -54,3 +54,14 @@ Quest items retain their source terms, and the CCAO-F TestApp additions are
 included under the maintainer-confirmed reuse permission above. The CCDV-P
 questions are original, source-linked Practice Lab content. No rights are
 claimed over external source material.
+
+Anthropic AI Fluency Framework Adaptation
+-----------------------------------------
+
+The CCDV-F `tokens-context-window-and-sampling.md` note includes an attributed, original adaptation
+of a high-level framework from Anthropic (2026), *AI Fluency Framework: Capabilities & Limitations*.
+The archived PDF states the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+license. The adapted section is shared under the same license; no source prose is reproduced. The
+PDF's direct asset URL was not preserved. Archive metadata identifies the Anthropic Partner Academy
+home page as the origin, and the PDF's relation to the separately captured course lesson is
+unverified. This notice applies only to that adapted section.

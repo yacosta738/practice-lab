@@ -6,8 +6,8 @@ certification: CCDV-F
 domain: D5
 domain_name: Model Selection and Optimization
 status: study-synthesis
-source_kind: official-blueprint-and-documentation
-updated: '2026-11-15'
+source_kind: official-blueprint-documentation-and-academy-synthesis
+updated: '2026-12-01'
 tags:
 - certification/ccdv-f
 - domain/model-selection-optimization
@@ -29,6 +29,13 @@ area:** [D5 - Model Selection and Optimization MOC](../d5-model-selection-and-op
 - Use batching for non-urgent bulk jobs and caching for repeated prefixes when current economics
   justify them.
 - Cap output length appropriately but do not truncate structured data needed by consumers.
+
+## Platform and delivery cost
+
+For an architecture comparison, account for more than model tokens. Depending on the deployment,
+include provider or platform fees, network egress, integration effort, and ongoing operations. Compare
+cost per successful task and include retries, human review, and recovery work where they apply. These
+are evaluation categories, not current prices or platform-specific guarantees.
 
 ## Failure modes
 
@@ -52,5 +59,10 @@ area:** [D5 - Model Selection and Optimization MOC](../d5-model-selection-and-op
     - [guide](https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view)
     - [batches](https://platform.claude.com/docs/en/build-with-claude/batch-processing)
     - [caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
+- **Academy source:** The original paraphrase file `partner-academy-accelerators-ip-contribution-notes.md`
+  records partial Developer Module 5 progress (8/9 checkpoints, 92%). It is not a transcript or
+  complete course review; only broad cost categories informed this addition. No prices were added.
+- **Public course description:** [Accelerators & IP Contribution](https://anthropic-partners.skilljar.com/accelerators-ip-contribution)
+  is a discovery reference, not lesson evidence.
 - **Check currency:** model options, pricing, API flags, release-specific behavior and runtime
   permissions can change after the source was read. See [Source Register](../source-register/).
