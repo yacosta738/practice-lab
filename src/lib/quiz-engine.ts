@@ -48,6 +48,101 @@ export function getQuestionOptions(
 	return { options: question.options, correctAnswers: question.correctAnswers };
 }
 
+const OPTION_RATIONALE_PREDICATES = new Set([
+	"are",
+	"can",
+	"can't",
+	"cannot",
+	"could",
+	"couldn't",
+	"did",
+	"didn't",
+	"do",
+	"does",
+	"doesn't",
+	"don't",
+	"had",
+	"hadn't",
+	"has",
+	"hasn't",
+	"have",
+	"haven't",
+	"is",
+	"isn't",
+	"may",
+	"might",
+	"must",
+	"should",
+	"shouldn't",
+	"was",
+	"wasn't",
+	"were",
+	"weren't",
+	"will",
+	"won't",
+	"would",
+	"wouldn't",
+]);
+
+const OPTION_RATIONALE_ADVERBS = new Set([
+	"barely",
+	"incorrectly",
+	"just",
+	"marginally",
+	"only",
+	"silently",
+	"simply",
+	"still",
+]);
+
+function isOptionRationalePredicate(text: string): boolean {
+	const words = text.trimStart().match(/^([a-z]+(?:['’][a-z]+)?(?:-[a-z]+)*)\b(.*)$/i);
+	if (!words) return false;
+	if (/^[A-Z]{2,}$/.test(words[1])) return false;
+
+	const word = words[1].toLowerCase().replace("’", "'");
+	if (OPTION_RATIONALE_PREDICATES.has(word) || /(?:s|ed|ing)$/.test(word)) return true;
+	if (!OPTION_RATIONALE_ADVERBS.has(word)) return false;
+
+	const nextWord = words[2].trimStart().match(/^([a-z]+(?:['’][a-z]+)?(?:-[a-z]+)*)\b/i)?.[1];
+	if (!nextWord) return false;
+	const normalizedNextWord = nextWord.toLowerCase().replace("’", "'");
+	return (
+		OPTION_RATIONALE_PREDICATES.has(normalizedNextWord) || /(?:s|ed|ing)$/.test(normalizedNextWord)
+	);
+}
+
+/** Return a question's rationale with explicit option labels aligned to the session order. */
+export function getQuestionWhyNot(
+	question: Question,
+	shuffledOptions?: ShuffledQuestionOptions,
+): string | undefined {
+	const whyNot = question.whyNot;
+	const optionIds = shuffledOptions?.optionIds;
+	if (!whyNot || !optionIds?.length) return whyNot;
+
+	const displayIndexByOptionId = new Map(optionIds.map((optionId, index) => [optionId, index]));
+	const remapLabel = (label: string): string => {
+		const originalIndex = label.charCodeAt(0) - 65;
+		if (originalIndex < 0 || originalIndex >= question.options.length) return label;
+
+		const displayIndex = displayIndexByOptionId.get(`${question.id}:option:${originalIndex}`);
+		return displayIndex === undefined ? label : String.fromCharCode(65 + displayIndex);
+	};
+
+	return whyNot.replace(
+		/(^|[;.!?]\s+)((?:[A-E](?:\s*(?:,\s*[A-E]|,?\s+(?:and|or)\s+[A-E]|&\s*[A-E]))+)|[A-E])(?=[\s,.:;)—–'’-])/g,
+		(match, boundary: string, labels: string, offset: number) => {
+			const labelEnd = offset + boundary.length + labels.length;
+			const afterLabels = whyNot.slice(labelEnd);
+			if (labels.length > 1) return `${boundary}${labels.replace(/[A-E]/g, remapLabel)}`;
+			if (/^['’]s\b/i.test(afterLabels)) return `${boundary}${remapLabel(labels)}`;
+			if (/^\s*[,.:;)—–-]/.test(afterLabels)) return `${boundary}${remapLabel(labels)}`;
+			return isOptionRationalePredicate(afterLabels) ? `${boundary}${remapLabel(labels)}` : match;
+		},
+	);
+}
+
 /** Build a shuffledOptions map for all questions in a session. */
 export function buildShuffledOptions(
 	ids: string[],

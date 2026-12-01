@@ -1,4 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { questions as ccaoQuestions } from "../../src/certifications/ccao-f/questions";
+import { questions as ccarpQuestions } from "../../src/certifications/ccar-p/questions";
+import { questions as ccdvfCpqQuestions } from "../../src/certifications/ccdv-f/cpq/questions";
+import { questions as ccdvfQuestions } from "../../src/certifications/ccdv-f/questions";
 import {
 	buildShuffledOptions,
 	calculateHomeStats,
@@ -6,6 +10,7 @@ import {
 	createSession,
 	formatTime,
 	getQuestionOptions,
+	getQuestionWhyNot,
 	getStorageKey,
 	getWeakCount,
 	hasAnswered,
@@ -18,7 +23,24 @@ import {
 	shuffleQuestionOptions,
 	updateStats,
 } from "../../src/lib/quiz-engine";
-import type { CertificationConfig, Question, QuestionStats } from "../../src/lib/quiz-types";
+import type {
+	CertificationConfig,
+	Question,
+	QuestionStats,
+	ShuffledQuestionOptions,
+} from "../../src/lib/quiz-types";
+
+function shuffledOptionsInOrder(question: Question, order: number[]): ShuffledQuestionOptions {
+	return {
+		options: order.map((index) => {
+			const option = question.options[index];
+			if (option === undefined) throw new Error(`Option ${index} is missing from ${question.id}.`);
+			return option;
+		}),
+		correctAnswers: question.correctAnswers.map((index) => order.indexOf(index)),
+		optionIds: order.map((index) => `${question.id}:option:${index}`),
+	};
+}
 
 function question(id: string, domain = "domain-a"): Question {
 	return {
@@ -419,6 +441,157 @@ describe("storage helpers", () => {
 });
 
 describe("shuffleQuestionOptions", () => {
+	it("keeps CPQ-ccarp-3.6 rationale labels tied to option identities", () => {
+		const q = ccarpQuestions.find(({ id }) => id === "CPQ-ccarp-3.6");
+		expect(q).toBeDefined();
+		if (!q) throw new Error("CPQ-ccarp-3.6 is missing from the active question bank.");
+
+		const random = vi
+			.spyOn(Math, "random")
+			.mockReturnValueOnce(0.6)
+			.mockReturnValueOnce(0.5)
+			.mockReturnValueOnce(0);
+		const shuffled = shuffleQuestionOptions(q);
+		random.mockRestore();
+
+		const displayedWhyNot = getQuestionWhyNot(q, shuffled);
+		expect(shuffled.optionIds).toEqual([
+			`${q.id}:option:3`,
+			`${q.id}:option:0`,
+			`${q.id}:option:1`,
+			`${q.id}:option:2`,
+		]);
+		expect(displayedWhyNot).toBe(
+			"C is dogma, not analysis; D fragments behaviour arbitrarily; A defers a decision the data already supports.",
+		);
+	});
+
+	it("remaps grouped labels from active CCDV-F CPQ rationales", () => {
+		const q = ccdvfCpqQuestions.find(({ id }) => id === "CPQ-ccdvf-1.1");
+		expect(q).toBeDefined();
+		if (!q) throw new Error("CPQ-ccdvf-1.1 is missing from the active question bank.");
+
+		const shuffled = shuffledOptionsInOrder(q, [3, 0, 1, 2]);
+
+		expect(getQuestionWhyNot(q, shuffled)).toBe(
+			"B and A add autonomous planning overhead a fully known process does not need; C adds multi-agent coordination complexity with no distinct specialisations to justify it.",
+		);
+	});
+
+	it("remaps comma-delimited labels from active CCDV-F CPQ rationales", () => {
+		const q = ccdvfCpqQuestions.find(({ id }) => id === "CPQ-ccdvf-1.5");
+		expect(q).toBeDefined();
+		if (!q) throw new Error("CPQ-ccdvf-1.5 is missing from the active question bank.");
+
+		const shuffled = shuffledOptionsInOrder(q, [3, 0, 1, 2]);
+
+		expect(getQuestionWhyNot(q, shuffled)).toBe(
+			"B, the SDKs ship with retry logic built in, and immediate tight-loop retries worsen rate limiting rather than resolving it; D, a 429 is a transient throttling response, not a session-invalidating error; the same conversation can be retried; A, retry behaviour is a client SDK feature, not a Batch API feature; migrating to batch changes the delivery model entirely and is not a retry mechanism.",
+		);
+	});
+
+	it("remaps Oxford-comma label groups from active question banks", () => {
+		const q = ccaoQuestions.find(({ id }) => id === "CPQ-ccaof-2.12");
+		expect(q).toBeDefined();
+		if (!q) throw new Error("CPQ-ccaof-2.12 is missing from the active question bank.");
+
+		const shuffled = shuffledOptionsInOrder(q, [4, 3, 2, 1, 0]);
+
+		expect(getQuestionWhyNot(q, shuffled)).toBe(
+			"E, C, and B are presentation qualities — they carry no information about accuracy in either direction.",
+		);
+	});
+
+	it("remaps option labels before apostrophes in active rationales", () => {
+		const q = ccarpQuestions.find(({ id }) => id === "CPQ-ccarp-2.2");
+		expect(q).toBeDefined();
+		if (!q) throw new Error("CPQ-ccarp-2.2 is missing from the active question bank.");
+
+		const shuffled = shuffledOptionsInOrder(q, [3, 0, 1, 2]);
+
+		expect(getQuestionWhyNot(q, shuffled)).toBe(
+			"C is not a real caching restriction; D misstates how caching applies; A wouldn’t zero the hit rate.",
+		);
+	});
+
+	it("remaps possessive option labels in active rationales", () => {
+		const q = ccaoQuestions.find(({ id }) => id === "claude-generated-026");
+		expect(q).toBeDefined();
+		if (!q) throw new Error("claude-generated-026 is missing from the active question bank.");
+
+		const shuffled = shuffledOptionsInOrder(q, [3, 0, 1, 2]);
+
+		expect(getQuestionWhyNot(q, shuffled)).toBe(
+			"B's first claims may not be representative; C can miss urgent risks later in the report; D relies on confidence that is not a substitute for checking evidence.",
+		);
+	});
+
+	it("remaps labels before curly can’t contractions in active rationales", () => {
+		const q = ccarpQuestions.find(({ id }) => id === "CPQ-ccarp-4.3");
+		expect(q).toBeDefined();
+		if (!q) throw new Error("CPQ-ccarp-4.3 is missing from the active question bank.");
+
+		const shuffled = shuffledOptionsInOrder(q, [3, 0, 1, 2]);
+
+		expect(getQuestionWhyNot(q, shuffled)).toBe(
+			"C can’t score novel copy; D doesn’t scale; A abandons a measurable requirement.",
+		);
+	});
+
+	it("preserves narrative text that starts with an article-like A", () => {
+		const q = {
+			...question("narrative"),
+			whyNot: "A model can produce fluent text without verifying its claims.",
+		};
+		const shuffled = shuffledOptionsInOrder(q, [2, 0, 1]);
+
+		expect(getQuestionWhyNot(q, shuffled)).toBe(q.whyNot);
+
+		for (const id of ["D1-023", "D2-041"]) {
+			const activeQuestion = ccdvfQuestions.find((item) => item.id === id);
+			expect(activeQuestion).toBeDefined();
+			if (!activeQuestion) throw new Error(`${id} is missing from the active question bank.`);
+
+			expect(
+				getQuestionWhyNot(
+					activeQuestion,
+					shuffledOptionsInOrder(
+						activeQuestion,
+						activeQuestion.options.map((_, index) => activeQuestion.options.length - index - 1),
+					),
+				),
+			).toBe(activeQuestion.whyNot);
+		}
+	});
+
+	it("preserves an uppercase acronym after an article-like A in active content", () => {
+		const q = ccdvfQuestions.find(({ whyNot }) => whyNot?.startsWith("A TLS protects"));
+		expect(q).toBeDefined();
+		if (!q) throw new Error("The active TLS rationale is missing from the CCDV-F bank.");
+
+		const shuffled = shuffledOptionsInOrder(
+			q,
+			q.options.map((_, index) => q.options.length - index - 1),
+		);
+
+		expect(getQuestionWhyNot(q, shuffled)).toBe(
+			"A TLS protects the connection but does not validate the browser origin. C does not replace the transport check with authentication. B exposes credentials and does not authorize the origin.",
+		);
+	});
+
+	it("falls back to the original rationale when legacy session options have no IDs", () => {
+		const q = ccarpQuestions.find(({ id }) => id === "CPQ-ccarp-3.6");
+		expect(q).toBeDefined();
+		if (!q) throw new Error("CPQ-ccarp-3.6 is missing from the active question bank.");
+
+		expect(
+			getQuestionWhyNot(q, {
+				options: [q.options[3], q.options[0], q.options[1], q.options[2]],
+				correctAnswers: [1],
+			}),
+		).toBe(q.whyNot);
+	});
+
 	it("returns all options in a shuffled order", () => {
 		const q = question("q1");
 		const result = shuffleQuestionOptions(q);
