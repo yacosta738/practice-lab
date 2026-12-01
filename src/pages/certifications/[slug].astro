@@ -133,6 +133,7 @@ import { buildReviewQueue, type ReviewQuestionRef } from "../../lib/progress/rev
 import { initializeQuizClient } from "../../lib/quiz-client";
 import {
 	formatTime,
+	getQuestionWhyNot,
 	isAnswerCorrectWithShuffle,
 	percent as pct,
 	shuffle,
@@ -837,6 +838,7 @@ document.addEventListener("click", (event: MouseEvent) => {
 
 		// Shared accessor: shuffled session data wins, otherwise original question.
 		const { options: displayOptions, correctAnswers: displayCorrect } = getQuestionOptions(id);
+		const displayWhyNot = getQuestionWhyNot(x, currentSession.shuffledOptions?.[id]);
 
 		const opts = displayOptions
 			.map((t, n) => {
@@ -865,7 +867,7 @@ document.addEventListener("click", (event: MouseEvent) => {
 			fb = `<div class="feedback ${good ? "correct" : "wrong"}" data-focus-target="feedback" tabindex="-1" role="status">
 			<strong>${good ? "Correct — well reasoned." : "Not quite — review the reasoning."}</strong>
 			<p>${esc(x.explanation)}</p>
-			${x.whyNot ? `<p class="small muted">Why not the others: ${esc(x.whyNot)}</p>` : ""}
+			${displayWhyNot ? `<p class="small muted">Why not the others: ${esc(displayWhyNot)}</p>` : ""}
 			<div class="feedbackLinks">
 				${src.url ? `<a data-source-link href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">Study source: ${esc(src.label)} ↗</a>` : `<span class="small muted">Study source: ${esc(src.label)}</span>`}
 				${domainStudyLink ? `<a href="${esc(domainStudyLink)}" data-action="go-to-site-home">Read ${x.domain} study notes →</a>` : ""}
@@ -1082,11 +1084,12 @@ document.addEventListener("click", (event: MouseEvent) => {
 						const v = currentSession.answers[id] || [];
 						const ok = accurate(id) && answered(id);
 						const { options: revOptions, correctAnswers: revCorrect } = getQuestionOptions(id);
+						const displayWhyNot = getQuestionWhyNot(q, currentSession.shuffledOptions?.[id]);
 						return `<details class="panel review"><summary><span class="badge">${q.domain}</span> ${k + 1}. ${ok ? "✓" : "✕"} ${esc(q.question)}</summary>
 				<div class="small muted" style="margin:9px 16px">Your selection: ${v.length ? v.map((n) => LETTERS[n]).join(", ") : "Unanswered"} · Correct: ${revCorrect.map((n) => LETTERS[n]).join(", ")}</div>
 				${revOptions.map((t, n) => `<div class="option${revCorrect.includes(n) ? " good" : v.includes(n) ? " bad" : ""}"><span class="letter">${LETTERS[n]}</span><span>${esc(t)}</span></div>`).join("")}
 				<p>${esc(q.explanation)}</p>
-				${q.whyNot ? `<p class="small muted">Why not the others: ${esc(q.whyNot)}</p>` : ""}
+				${displayWhyNot ? `<p class="small muted">Why not the others: ${esc(displayWhyNot)}</p>` : ""}
 				<div class="pl-review-meta">
 					${q.source.url ? `<a data-source-link href="${esc(q.source.url)}" target="_blank" rel="noopener noreferrer">${esc(q.source.label)} ↗</a>` : `<span class="small muted">${esc(q.source.label)}</span>`}
 					<button type="button" class="pl-feedback-link" data-pl-open-feedback data-feedback-type="question" data-feedback-cert="${esc(cfg.slug)}" data-feedback-domain="${esc(q.domain)}" data-feedback-question="${esc(q.id)}" data-feedback-version="${esc(q.contentVersion || "1")}" aria-haspopup="dialog" aria-controls="pl-feedback-dialog">Report an issue (${esc(q.id)})</button>
