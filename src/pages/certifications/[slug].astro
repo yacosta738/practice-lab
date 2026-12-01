@@ -472,6 +472,14 @@ document.addEventListener("click", (event: MouseEvent) => {
 		return String(s).replace(/[&<>"']/g, (char) => HTML_ESCAPES[char] ?? char);
 	}
 
+	function tryEncodeDomainFragment(domainId: string): string | null {
+		try {
+			return encodeURIComponent(domainId);
+		} catch {
+			return null;
+		}
+	}
+
 	function migrationNoticeList(warnings: readonly string[]): string {
 		if (!warnings?.length)
 			return '<p class="small muted">No legacy records required recovery notes.</p>';
@@ -860,7 +868,9 @@ document.addEventListener("click", (event: MouseEvent) => {
 			.join("");
 
 		const src = x.source;
-		const domainStudyLink = studyHref ? `${studyHref}#${encodeURIComponent(x.domain)}` : "";
+		const domainFragment = tryEncodeDomainFragment(x.domain);
+		const domainStudyLink =
+			studyHref && domainFragment !== null ? `${studyHref}#${domainFragment}` : "";
 		const questionVersion = x.contentVersion || "1";
 		let fb = "";
 		if (checked)
@@ -1059,9 +1069,10 @@ document.addEventListener("click", (event: MouseEvent) => {
 				if (!list.length) return "";
 				const ok = list.filter((id) => correct.includes(id)).length;
 				const domainPct = pct(ok, list.length);
+				const domainFragment = tryEncodeDomainFragment(d);
 				const studyLink =
-					studyHref && domainPct < 80
-						? `<a class="small wsTextLink" href="${esc(`${studyHref}#${encodeURIComponent(d)}`)}" data-action="go-to-site-home">Study ${esc(d)} →</a>`
+					studyHref && domainPct < 80 && domainFragment !== null
+						? `<a class="small wsTextLink" href="${esc(`${studyHref}#${domainFragment}`)}" data-action="go-to-site-home">Study ${esc(d)} →</a>`
 						: "";
 				return `<div class="domainRow"><span><strong>${esc(d)}</strong> · ${esc(domainConfig.name)} ${studyLink}</span><strong>${ok}/${list.length} (${domainPct}%)</strong></div>`;
 			})
