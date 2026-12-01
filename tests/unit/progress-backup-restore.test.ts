@@ -101,6 +101,86 @@ describe("progress backup restore", () => {
 		});
 	});
 
+	it.each(["D1", "domain-a"])("preserves historical domain ID %s", (domainId) => {
+		const backup = progressBackup();
+		const entry = backup.certifications[0].sessionHistory[0];
+		Object.assign(entry.session.scoring, { domainWeights: { [domainId]: 100 } });
+		Object.assign(entry.session.content.questions[0], { domainId });
+		Object.assign(entry.attempts[0], { domainId });
+
+		expect(parseProgressBackup(JSON.stringify(backup), ["ccdv-f"])).toHaveLength(1);
+	});
+
+	it.each(["question.domainId", "scoring.domainWeights key"])("rejects an overlong %s", (field) => {
+		const backup = progressBackup();
+		const longDomainId = "d".repeat(129);
+		const entry = backup.certifications[0].sessionHistory[0];
+		if (field === "question.domainId") {
+			Object.assign(entry.session.content.questions[0], { domainId: longDomainId });
+			Object.assign(entry.attempts[0], { domainId: longDomainId });
+		} else {
+			Object.assign(entry.session.scoring, { domainWeights: { [longDomainId]: 100 } });
+		}
+
+		expect(() => parseProgressBackup(JSON.stringify(backup), ["ccdv-f"])).toThrow(/128/);
+	});
+
+	it("rejects an overlong top-level question rationale", () => {
+		const backup = progressBackup();
+		const question = backup.certifications[0].sessionHistory[0].session.content.questions[0];
+		Object.assign(question, { whyNot: "Rationale. ".repeat(400) });
+
+		expect(() => parseProgressBackup(JSON.stringify(backup), ["ccdv-f"])).toThrow(
+			/question\.whyNot.*4096/,
+		);
+	});
+
+	it("rejects an overlong frozen snapshot rationale", () => {
+		const backup = progressBackup();
+		const question = backup.certifications[0].sessionHistory[0].session.content.questions[0];
+		Object.assign(question, {
+			snapshot: {
+				question: "Question text",
+				domainName: "Domain A",
+				options: [
+					{ id: "option-a", text: "Correct" },
+					{ id: "option-b", text: "Incorrect" },
+				],
+				correctOptionIds: ["option-a"],
+				explanation: "Explanation",
+				whyNot: "Rationale. ".repeat(400),
+				source: { label: "Guide", url: "https://example.test/guide" },
+			},
+		});
+
+		expect(() => parseProgressBackup(JSON.stringify(backup), ["ccdv-f"])).toThrow(
+			/question\.snapshot\.whyNot.*4096/,
+		);
+	});
+
+	it("accepts top-level and snapshot rationales at the 4096-character limit", () => {
+		const backup = progressBackup();
+		const question = backup.certifications[0].sessionHistory[0].session.content.questions[0];
+		const whyNot = "R".repeat(4096);
+		Object.assign(question, {
+			whyNot,
+			snapshot: {
+				question: "Question text",
+				domainName: "Domain A",
+				options: [
+					{ id: "option-a", text: "Correct" },
+					{ id: "option-b", text: "Incorrect" },
+				],
+				correctOptionIds: ["option-a"],
+				explanation: "Explanation",
+				whyNot,
+				source: { label: "Guide", url: "https://example.test/guide" },
+			},
+		});
+
+		expect(parseProgressBackup(JSON.stringify(backup), ["ccdv-f"])).toHaveLength(1);
+	});
+
 	it("rejects imported attempts whose scores disagree with frozen answers", () => {
 		const inconsistent = progressBackup();
 		inconsistent.certifications[0].sessionHistory[0].attempts[0].scoreEarned = 0;

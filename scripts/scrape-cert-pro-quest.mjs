@@ -14,12 +14,12 @@
  *   node scripts/scrape-cert-pro-quest.mjs [--output tmp/cpq-raw-snapshot.json]
  */
 
-import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { extractExamCatalog } from "./lib/cpq-extract.mjs";
 import { buildDomainMap, deriveBlueprint, normalizeQuestion } from "./lib/cpq-normalize.mjs";
-import { validateExamQuestions } from "./lib/cpq-validate.mjs";
+import { writeCpqSnapshot } from "./lib/cpq-snapshot.mjs";
+import { validateExamCatalog, validateExamQuestions } from "./lib/cpq-validate.mjs";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -85,13 +85,9 @@ console.log("Extracting exam catalog from bundle syntax…");
 const exams = extractExamCatalog(bundleText);
 
 console.log("\nValidating exam banks…");
-const expectedCodes = ["CCAO-F", "CCDV-F", "CCAR-P", "CCAR-F"];
-const foundCodes = exams.map((e) => e.code);
-
-for (const code of expectedCodes) {
-	if (!foundCodes.includes(code)) {
-		throw new Error(`Missing expected certification: ${code}`);
-	}
+const catalogErrors = validateExamCatalog(exams);
+if (catalogErrors.length > 0) {
+	throw new Error(`Invalid exam catalog: ${catalogErrors.join("; ")}`);
 }
 
 const validationErrors = [];
@@ -182,8 +178,7 @@ const snapshot = {
 	banks: normalizedBanks,
 };
 
-mkdirSync(dirname(OUTPUT), { recursive: true });
-writeFileSync(OUTPUT, JSON.stringify(snapshot, null, 2), "utf-8");
+writeCpqSnapshot(OUTPUT, snapshot);
 console.log(`\n✓ Snapshot written to ${OUTPUT}`);
 
 // Print summary

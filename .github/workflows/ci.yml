@@ -7,8 +7,8 @@ on:
   pull_request:
   workflow_dispatch:
 
-# Skip CI for Release Please PRs to avoid infinite loops with status checks.
-# Release Please pushes changelog/version updates, triggering CI repeatedly.
+# Skip expensive CI only for same-repository Release Please PRs created and
+# run by the verified bot. Human reruns and PRs from forks must run every check.
 #
 # The `lockfile` job below is the deliberate exception: it never pushes and
 # never triggers a rebuild, so it cannot loop. It guards the one failure mode
@@ -60,7 +60,14 @@ jobs:
 
   lint:
     name: 🔍 Lint
-    if: ${{ github.event_name != 'pull_request' || !startsWith(github.head_ref, 'release-please--') }}
+    if: >-
+      ${{
+        github.event_name != 'pull_request' ||
+        !startsWith(github.head_ref, 'release-please--') ||
+        github.event.pull_request.head.repo.full_name != github.repository ||
+        github.event.pull_request.user.login != 'github-actions[bot]' ||
+        github.triggering_actor != 'github-actions[bot]'
+      }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -84,7 +91,14 @@ jobs:
 
   typecheck:
     name: 🔧 Type Check
-    if: ${{ github.event_name != 'pull_request' || !startsWith(github.head_ref, 'release-please--') }}
+    if: >-
+      ${{
+        github.event_name != 'pull_request' ||
+        !startsWith(github.head_ref, 'release-please--') ||
+        github.event.pull_request.head.repo.full_name != github.repository ||
+        github.event.pull_request.user.login != 'github-actions[bot]' ||
+        github.triggering_actor != 'github-actions[bot]'
+      }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -108,7 +122,14 @@ jobs:
 
   test:
     name: 🧪 Unit Tests
-    if: ${{ github.event_name != 'pull_request' || !startsWith(github.head_ref, 'release-please--') }}
+    if: >-
+      ${{
+        github.event_name != 'pull_request' ||
+        !startsWith(github.head_ref, 'release-please--') ||
+        github.event.pull_request.head.repo.full_name != github.repository ||
+        github.event.pull_request.user.login != 'github-actions[bot]' ||
+        github.triggering_actor != 'github-actions[bot]'
+      }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -132,7 +153,14 @@ jobs:
 
   build:
     name: 🏗️ Build
-    if: ${{ github.event_name != 'pull_request' || !startsWith(github.head_ref, 'release-please--') }}
+    if: >-
+      ${{
+        github.event_name != 'pull_request' ||
+        !startsWith(github.head_ref, 'release-please--') ||
+        github.event.pull_request.head.repo.full_name != github.repository ||
+        github.event.pull_request.user.login != 'github-actions[bot]' ||
+        github.triggering_actor != 'github-actions[bot]'
+      }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -166,7 +194,14 @@ jobs:
 
   a11y:
     name: ♿ Accessibility
-    if: ${{ github.event_name != 'pull_request' || !startsWith(github.head_ref, 'release-please--') }}
+    if: >-
+      ${{
+        github.event_name != 'pull_request' ||
+        !startsWith(github.head_ref, 'release-please--') ||
+        github.event.pull_request.head.repo.full_name != github.repository ||
+        github.event.pull_request.user.login != 'github-actions[bot]' ||
+        github.triggering_actor != 'github-actions[bot]'
+      }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -214,7 +249,14 @@ jobs:
 
   lighthouse:
     name: 🚀 Lighthouse CI
-    if: ${{ github.event_name != 'pull_request' || !startsWith(github.head_ref, 'release-please--') }}
+    if: >-
+      ${{
+        github.event_name != 'pull_request' ||
+        !startsWith(github.head_ref, 'release-please--') ||
+        github.event.pull_request.head.repo.full_name != github.repository ||
+        github.event.pull_request.user.login != 'github-actions[bot]' ||
+        github.triggering_actor != 'github-actions[bot]'
+      }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -251,7 +293,14 @@ jobs:
 
   links:
     name: 🔗 Link Checker
-    if: ${{ github.event_name != 'pull_request' || !startsWith(github.head_ref, 'release-please--') }}
+    if: >-
+      ${{
+        github.event_name != 'pull_request' ||
+        !startsWith(github.head_ref, 'release-please--') ||
+        github.event.pull_request.head.repo.full_name != github.repository ||
+        github.event.pull_request.user.login != 'github-actions[bot]' ||
+        github.triggering_actor != 'github-actions[bot]'
+      }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

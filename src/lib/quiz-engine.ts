@@ -95,20 +95,187 @@ const OPTION_RATIONALE_ADVERBS = new Set([
 	"still",
 ]);
 
-function isOptionRationalePredicate(text: string): boolean {
-	const words = text.trimStart().match(/^([a-z]+(?:['’][a-z]+)?(?:-[a-z]+)*)\b(.*)$/i);
-	if (!words) return false;
-	if (/^[A-Z]{2,}$/.test(words[1])) return false;
+function isAsciiLetter(char: string | undefined): boolean {
+	if (char === undefined) return false;
+	const code = char.charCodeAt(0);
+	return (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
+}
 
-	const word = words[1].toLowerCase().replace("’", "'");
-	if (OPTION_RATIONALE_PREDICATES.has(word) || /(?:s|ed|ing)$/.test(word)) return true;
+function isOptionLabel(char: string | undefined): boolean {
+	if (char === undefined) return false;
+	const code = char.charCodeAt(0);
+	return code >= 65 && code <= 69;
+}
+
+function isWordCharacter(char: string | undefined): boolean {
+	if (char === undefined) return false;
+	const code = char.charCodeAt(0);
+	return (
+		(code >= 65 && code <= 90) ||
+		(code >= 97 && code <= 122) ||
+		(code >= 48 && code <= 57) ||
+		char === "_"
+	);
+}
+
+function isWhitespace(char: string | undefined): boolean {
+	return char !== undefined && /\s/.test(char);
+}
+
+function skipWhitespace(text: string, start: number): number {
+	let index = start;
+	while (isWhitespace(text[index])) index++;
+	return index;
+}
+
+function readRationaleWord(
+	text: string,
+	start: number,
+): { value: string; end: number } | undefined {
+	if (!isAsciiLetter(text[start])) return undefined;
+
+	let end = start;
+	while (isAsciiLetter(text[end])) end++;
+	if ((text[end] === "'" || text[end] === "’") && isAsciiLetter(text[end + 1])) {
+		end++;
+		while (isAsciiLetter(text[end])) end++;
+	}
+	while (text[end] === "-" && isAsciiLetter(text[end + 1])) {
+		end++;
+		while (isAsciiLetter(text[end])) end++;
+	}
+	if (isWordCharacter(text[end])) return undefined;
+	return { value: text.slice(start, end), end };
+}
+
+function isOptionRationalePredicate(text: string, start: number): boolean {
+	const firstWord = readRationaleWord(text, skipWhitespace(text, start));
+	if (!firstWord) return false;
+	if (
+		firstWord.value.length >= 2 &&
+		[...firstWord.value].every((char) => char >= "A" && char <= "Z")
+	) {
+		return false;
+	}
+
+	const word = firstWord.value.toLowerCase().replace("’", "'");
+	if (
+		OPTION_RATIONALE_PREDICATES.has(word) ||
+		word.endsWith("s") ||
+		word.endsWith("ed") ||
+		word.endsWith("ing")
+	) {
+		return true;
+	}
 	if (!OPTION_RATIONALE_ADVERBS.has(word)) return false;
 
-	const nextWord = words[2].trimStart().match(/^([a-z]+(?:['’][a-z]+)?(?:-[a-z]+)*)\b/i)?.[1];
+	const nextWord = readRationaleWord(text, skipWhitespace(text, firstWord.end));
 	if (!nextWord) return false;
-	const normalizedNextWord = nextWord.toLowerCase().replace("’", "'");
+	const normalizedNextWord = nextWord.value.toLowerCase().replace("’", "'");
 	return (
-		OPTION_RATIONALE_PREDICATES.has(normalizedNextWord) || /(?:s|ed|ing)$/.test(normalizedNextWord)
+		OPTION_RATIONALE_PREDICATES.has(normalizedNextWord) ||
+		normalizedNextWord.endsWith("s") ||
+		normalizedNextWord.endsWith("ed") ||
+		normalizedNextWord.endsWith("ing")
+	);
+}
+
+function readNextOptionLabel(text: string, end: number): number | undefined {
+	const separatorStart = skipWhitespace(text, end);
+	if (text[separatorStart] === ",") {
+		const labelStart = skipWhitespace(text, separatorStart + 1);
+		if (isOptionLabel(text[labelStart])) return labelStart + 1;
+	}
+	if (text[separatorStart] === "&") {
+		const labelStart = skipWhitespace(text, separatorStart + 1);
+		if (isOptionLabel(text[labelStart])) return labelStart + 1;
+	}
+
+	let connectorStart = separatorStart;
+	if (text[connectorStart] === ",") {
+		connectorStart++;
+		if (!isWhitespace(text[connectorStart])) return undefined;
+		connectorStart = skipWhitespace(text, connectorStart);
+	} else if (separatorStart === end) {
+		return undefined;
+	}
+
+	let connectorEnd: number;
+	if (text.startsWith("and", connectorStart)) {
+		connectorEnd = connectorStart + 3;
+	} else if (text.startsWith("or", connectorStart)) {
+		connectorEnd = connectorStart + 2;
+	} else {
+		return undefined;
+	}
+	if (!isWhitespace(text[connectorEnd])) return undefined;
+
+	const labelStart = skipWhitespace(text, connectorEnd);
+	return isOptionLabel(text[labelStart]) ? labelStart + 1 : undefined;
+}
+
+function hasOptionLabelLookahead(text: string, end: number): boolean {
+	const char = text[end];
+	return char !== undefined && (isWhitespace(char) || ",.:;)—–'’-".includes(char));
+}
+
+function readOptionLabelGroup(
+	text: string,
+	start: number,
+): { end: number; count: number } | undefined {
+	if (!isOptionLabel(text[start])) return undefined;
+
+	let end = start + 1;
+	let count = 1;
+	let matchingGroup = hasOptionLabelLookahead(text, end) ? { end, count } : undefined;
+	while (true) {
+		const nextEnd = readNextOptionLabel(text, end);
+		if (nextEnd === undefined) break;
+		end = nextEnd;
+		count++;
+		if (hasOptionLabelLookahead(text, end)) matchingGroup = { end, count };
+	}
+	return matchingGroup;
+}
+
+function findNextRationaleStart(text: string, start: number): number | undefined {
+	for (let index = start; index < text.length; index++) {
+		if (!";.!?".includes(text[index] ?? "") || !isWhitespace(text[index + 1])) continue;
+		const candidateStart = skipWhitespace(text, index + 1);
+		if (candidateStart < text.length) return candidateStart;
+	}
+	return undefined;
+}
+
+function remapOptionLabelText(
+	text: string,
+	start: number,
+	end: number,
+	remapLabel: (label: string) => string,
+): string {
+	const output: string[] = [];
+	for (let index = start; index < end; index++) {
+		const char = text[index];
+		output.push(char !== undefined && isOptionLabel(char) ? remapLabel(char) : (char ?? ""));
+	}
+	return output.join("");
+}
+
+function hasSingleLabelRationale(text: string, labelEnd: number): boolean {
+	const quote = text[labelEnd];
+	const possessiveS = text[labelEnd + 1];
+	if (
+		(quote === "'" || quote === "’") &&
+		possessiveS?.toLowerCase() === "s" &&
+		!isWordCharacter(text[labelEnd + 2])
+	) {
+		return true;
+	}
+
+	const punctuation = text[skipWhitespace(text, labelEnd)];
+	return (
+		(punctuation !== undefined && ",.:;)—–-".includes(punctuation)) ||
+		isOptionRationalePredicate(text, labelEnd)
 	);
 }
 
@@ -130,17 +297,39 @@ export function getQuestionWhyNot(
 		return displayIndex === undefined ? label : String.fromCharCode(65 + displayIndex);
 	};
 
-	return whyNot.replace(
-		/(^|[;.!?]\s+)((?:[A-E](?:\s*(?:,\s*[A-E]|,?\s+(?:and|or)\s+[A-E]|&\s*[A-E]))+)|[A-E])(?=[\s,.:;)—–'’-])/g,
-		(match, boundary: string, labels: string, offset: number) => {
-			const labelEnd = offset + boundary.length + labels.length;
-			const afterLabels = whyNot.slice(labelEnd);
-			if (labels.length > 1) return `${boundary}${labels.replace(/[A-E]/g, remapLabel)}`;
-			if (/^['’]s\b/i.test(afterLabels)) return `${boundary}${remapLabel(labels)}`;
-			if (/^\s*[,.:;)—–-]/.test(afterLabels)) return `${boundary}${remapLabel(labels)}`;
-			return isOptionRationalePredicate(afterLabels) ? `${boundary}${remapLabel(labels)}` : match;
-		},
-	);
+	const output: string[] = [];
+	let copiedUntil = 0;
+	let searchFrom = 0;
+	let checkBeginning = true;
+
+	while (checkBeginning || searchFrom < whyNot.length) {
+		let labelStart: number;
+		if (checkBeginning) {
+			labelStart = 0;
+			checkBeginning = false;
+		} else {
+			const nextStart = findNextRationaleStart(whyNot, searchFrom);
+			if (nextStart === undefined) break;
+			labelStart = nextStart;
+		}
+
+		const labels = readOptionLabelGroup(whyNot, labelStart);
+		if (!labels) {
+			searchFrom = labelStart;
+			continue;
+		}
+
+		if (labels.count > 1 || hasSingleLabelRationale(whyNot, labels.end)) {
+			output.push(whyNot.slice(copiedUntil, labelStart));
+			output.push(remapOptionLabelText(whyNot, labelStart, labels.end, remapLabel));
+			copiedUntil = labels.end;
+		}
+		searchFrom = labels.end;
+	}
+
+	if (output.length === 0) return whyNot;
+	output.push(whyNot.slice(copiedUntil));
+	return output.join("");
 }
 
 /** Build a shuffledOptions map for all questions in a session. */

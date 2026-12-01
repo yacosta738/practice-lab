@@ -11,6 +11,9 @@ import {
 } from "./review-scheduler";
 import { safeSourceUrl } from "./safe-source-url";
 
+const MAX_DOMAIN_ID_LENGTH = 128;
+const MAX_WHY_NOT_LENGTH = 4_096;
+
 export type SessionMode = "practice" | "exam" | "weak" | "review";
 export type SessionStatus = "in_progress" | "completed" | "expired" | "abandoned";
 export type FinalSessionStatus = Exclude<SessionStatus, "in_progress">;
@@ -679,7 +682,7 @@ function validateScoring(scoring: ScoringProvenance): void {
 		throw new ProgressValidationError("scoring.totalQuestions must be a positive integer.");
 	}
 	for (const [domainId, weight] of Object.entries(scoring.domainWeights)) {
-		assertId(domainId, "scoring.domainWeights key");
+		assertDomainId(domainId, "scoring.domainWeights key");
 		if (!Number.isFinite(weight) || weight < 0 || weight > 100) {
 			throw new ProgressValidationError("Domain weights must be between 0 and 100.");
 		}
@@ -699,7 +702,7 @@ function validateContent(content: ContentProvenance): void {
 		assertId(question.questionId, "question.questionId");
 		assertId(question.revision, "question.revision");
 		assertId(question.contentHash, "question.contentHash");
-		assertId(question.domainId, "question.domainId");
+		assertDomainId(question.domainId, "question.domainId");
 		assertUniqueIds(question.optionIds, `options for ${question.questionId}`);
 		if (
 			question.optionIds.length === 0 ||
@@ -725,6 +728,7 @@ function validateContent(content: ContentProvenance): void {
 		assertId(question.questionText, "question.questionText");
 		assertId(question.domainName, "question.domainName");
 		assertId(question.explanation, "question.explanation");
+		assertOptionalRationale(question.whyNot, "question.whyNot");
 		assertId(question.sourceLabel, "question.sourceLabel");
 		if (typeof question.sourceUrl !== "string") {
 			throw new ProgressValidationError("question.sourceUrl must be a string.");
@@ -742,6 +746,7 @@ function validateContent(content: ContentProvenance): void {
 			throw new ProgressValidationError("Frozen answer counts do not match the question.");
 		}
 		if (question.snapshot) {
+			assertOptionalRationale(question.snapshot.whyNot, "question.snapshot.whyNot");
 			if (
 				typeof question.snapshot.source?.url !== "string" ||
 				(question.snapshot.source.url.length > 0 && !safeSourceUrl(question.snapshot.source.url))
@@ -903,6 +908,21 @@ function progressKey(certificationId: string, questionId: string): string {
 function assertId(value: string, name: string): void {
 	if (typeof value !== "string" || value.trim().length === 0) {
 		throw new ProgressValidationError(`${name} must be a non-empty stable ID.`);
+	}
+}
+
+function assertDomainId(value: string, name: string): void {
+	assertId(value, name);
+	if (value.length > MAX_DOMAIN_ID_LENGTH) {
+		throw new ProgressValidationError(`${name} must be 128 characters or fewer.`);
+	}
+}
+
+function assertOptionalRationale(value: unknown, name: string): void {
+	if (value !== undefined && (typeof value !== "string" || value.length > MAX_WHY_NOT_LENGTH)) {
+		throw new ProgressValidationError(
+			`${name} must be a string of ${MAX_WHY_NOT_LENGTH} characters or fewer.`,
+		);
 	}
 }
 

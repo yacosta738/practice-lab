@@ -860,7 +860,7 @@ document.addEventListener("click", (event: MouseEvent) => {
 			.join("");
 
 		const src = x.source;
-		const domainStudyLink = studyHref ? `${studyHref}#${x.domain}` : "";
+		const domainStudyLink = studyHref ? `${studyHref}#${encodeURIComponent(x.domain)}` : "";
 		const questionVersion = x.contentVersion || "1";
 		let fb = "";
 		if (checked)
@@ -870,7 +870,7 @@ document.addEventListener("click", (event: MouseEvent) => {
 			${displayWhyNot ? `<p class="small muted">Why not the others: ${esc(displayWhyNot)}</p>` : ""}
 			<div class="feedbackLinks">
 				${src.url ? `<a data-source-link href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">Study source: ${esc(src.label)} ↗</a>` : `<span class="small muted">Study source: ${esc(src.label)}</span>`}
-				${domainStudyLink ? `<a href="${esc(domainStudyLink)}" data-action="go-to-site-home">Read ${x.domain} study notes →</a>` : ""}
+				${domainStudyLink ? `<a href="${esc(domainStudyLink)}" data-action="go-to-site-home">Read ${esc(x.domain)} study notes →</a>` : ""}
 				<button type="button" class="pl-feedback-link" data-pl-open-feedback data-feedback-type="question" data-feedback-cert="${esc(cfg.slug)}" data-feedback-domain="${esc(x.domain)}" data-feedback-question="${esc(x.id)}" data-feedback-version="${esc(questionVersion)}" data-feedback-category="incorrect-explanation" aria-haspopup="dialog" aria-controls="pl-feedback-dialog">Question this explanation</button>
 			</div>
 		</div>`;
@@ -895,7 +895,7 @@ document.addEventListener("click", (event: MouseEvent) => {
 			<div class="qhead"><span>Question ${currentSession.currentIndex + 1} of ${currentSession.ids.length} · ${esc(currentSession.mode.toUpperCase())}</span><span class="qheadRight">${progress} answered · <span class="kbdHint">Keys 1–4 · Enter</span></span></div>
 			<progress class="progress" value="${currentSession.currentIndex + 1}" max="${currentSession.ids.length}" aria-label="Question progress"></progress>
 			<div class="panel question" style="margin-top:14px">
-				<span class="badge">${x.domain} · ${esc(domains[x.domain].name)}</span>
+				<span class="badge">${esc(x.domain)} · ${esc(getDomain(x.domain).name)}</span>
 				${x.topic ? `<span class="muted small" style="margin-left:8px">${esc(x.topic)}</span>` : ""}
 				<h2 data-focus-target="question" tabindex="-1">${esc(x.question)}</h2>
 		 <p class="hint" data-select-count="${getSelectCount(x, id)}">${getSelectCount(x, id) === 1 ? "Select ONE answer." : `Select exactly ${getSelectCount(x, id)} answers.`}${isExam ? " Your choices stay editable until you submit." : " Check your answer to see the explanation."}</p>
@@ -1061,9 +1061,9 @@ document.addEventListener("click", (event: MouseEvent) => {
 				const domainPct = pct(ok, list.length);
 				const studyLink =
 					studyHref && domainPct < 80
-						? `<a class="small wsTextLink" href="${esc(studyHref)}#${d}" data-action="go-to-site-home">Study ${d} →</a>`
+						? `<a class="small wsTextLink" href="${esc(`${studyHref}#${encodeURIComponent(d)}`)}" data-action="go-to-site-home">Study ${esc(d)} →</a>`
 						: "";
-				return `<div class="domainRow"><span><strong>${d}</strong> · ${esc(domainConfig.name)} ${studyLink}</span><strong>${ok}/${list.length} (${domainPct}%)</strong></div>`;
+				return `<div class="domainRow"><span><strong>${esc(d)}</strong> · ${esc(domainConfig.name)} ${studyLink}</span><strong>${ok}/${list.length} (${domainPct}%)</strong></div>`;
 			})
 			.join("");
 
@@ -1085,7 +1085,7 @@ document.addEventListener("click", (event: MouseEvent) => {
 						const ok = accurate(id) && answered(id);
 						const { options: revOptions, correctAnswers: revCorrect } = getQuestionOptions(id);
 						const displayWhyNot = getQuestionWhyNot(q, currentSession.shuffledOptions?.[id]);
-						return `<details class="panel review"><summary><span class="badge">${q.domain}</span> ${k + 1}. ${ok ? "✓" : "✕"} ${esc(q.question)}</summary>
+						return `<details class="panel review"><summary><span class="badge">${esc(q.domain)}</span> ${k + 1}. ${ok ? "✓" : "✕"} ${esc(q.question)}</summary>
 				<div class="small muted" style="margin:9px 16px">Your selection: ${v.length ? v.map((n) => LETTERS[n]).join(", ") : "Unanswered"} · Correct: ${revCorrect.map((n) => LETTERS[n]).join(", ")}</div>
 				${revOptions.map((t, n) => `<div class="option${revCorrect.includes(n) ? " good" : v.includes(n) ? " bad" : ""}"><span class="letter">${LETTERS[n]}</span><span>${esc(t)}</span></div>`).join("")}
 				<p>${esc(q.explanation)}</p>

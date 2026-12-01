@@ -138,11 +138,22 @@ export function normalizeSearchText(markdown: string): string {
 		.replace(/[*_~]/g, "")
 		.replace(/<[^>]*>/g, " ")
 		.replace(/\|/g, " ")
-		.replace(/&amp;/g, "&")
-		.replace(/&lt;/g, "<")
-		.replace(/&gt;/g, ">")
-		.replace(/&quot;/g, '"')
-		.replace(/&#39;/g, "'")
+		.replace(/&(amp|lt|gt|quot|#39);/g, (entity) => {
+			switch (entity) {
+				case "&amp;":
+					return "&";
+				case "&lt;":
+					return "<";
+				case "&gt;":
+					return ">";
+				case "&quot;":
+					return '"';
+				case "&#39;":
+					return "'";
+				default:
+					return entity;
+			}
+		})
 		.replace(/\s+/g, " ")
 		.trim();
 }

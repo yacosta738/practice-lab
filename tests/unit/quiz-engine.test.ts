@@ -1,8 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 import { questions as ccaoQuestions } from "../../src/certifications/ccao-f/questions";
+import { questions as ccarfQuestions } from "../../src/certifications/ccar-f/questions";
 import { questions as ccarpQuestions } from "../../src/certifications/ccar-p/questions";
 import { questions as ccdvfCpqQuestions } from "../../src/certifications/ccdv-f/cpq/questions";
 import { questions as ccdvfQuestions } from "../../src/certifications/ccdv-f/questions";
+import { questions as ccdvpQuestions } from "../../src/certifications/ccdv-p/questions";
 import {
 	buildShuffledOptions,
 	calculateHomeStats,
@@ -577,6 +579,37 @@ describe("shuffleQuestionOptions", () => {
 		expect(getQuestionWhyNot(q, shuffled)).toBe(
 			"A TLS protects the connection but does not validate the browser origin. C does not replace the transport check with authentication. B exposes credentials and does not authorize the origin.",
 		);
+	});
+
+	it("remaps a long repetitive rationale with stable sentence boundaries", () => {
+		const whyNot = "A is incorrect; B is unsupported. ".repeat(100);
+		const q = { ...question("repetitive-rationale"), whyNot };
+		const shuffled = shuffledOptionsInOrder(q, [2, 0, 1]);
+
+		expect(getQuestionWhyNot(q, shuffled)).toBe("B is incorrect; C is unsupported. ".repeat(100));
+	});
+
+	it("remaps labels after a leading punctuation boundary", () => {
+		const q = { ...question("leading-boundary"), whyNot: "; A is incorrect." };
+		const shuffled = shuffledOptionsInOrder(q, [2, 0, 1]);
+
+		expect(getQuestionWhyNot(q, shuffled)).toBe("; B is incorrect.");
+	});
+
+	it("keeps bundled rationales within the backup validation limit", () => {
+		const bundledQuestions = [
+			...ccaoQuestions,
+			...ccarfQuestions,
+			...ccarpQuestions,
+			...ccdvfCpqQuestions,
+			...ccdvfQuestions,
+			...ccdvpQuestions,
+		];
+		const overlongRationales = bundledQuestions
+			.filter(({ whyNot }) => (whyNot?.length ?? 0) > 4096)
+			.map(({ id }) => id);
+
+		expect(overlongRationales).toEqual([]);
 	});
 
 	it("falls back to the original rationale when legacy session options have no IDs", () => {
