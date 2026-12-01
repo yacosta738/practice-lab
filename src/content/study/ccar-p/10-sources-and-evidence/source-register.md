@@ -18,25 +18,25 @@ tags:
 
 ## Guide records and separate weight sets
 
-The current guide of record is the [Claude Certified Architect – Professional Exam Guide, Version
-1.1, effective November 2026](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946331/Claude_Certified_Architect_-_Professional_Exam_Guide.pdf).
+For exams through **2026-12-06**, the guide of record is the [Claude Certified Architect –
+Professional Exam Guide, Version 1.1, effective November 2026](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946331/Claude_Certified_Architect_-_Professional_Exam_Guide.pdf).
 It was retrieved and reviewed on **2026-12-01** through direct HTTPS PDF extraction; all **12 of 12
 pages** were available.
 
-The revised [Claude Certified Architect – Professional Exam Guide, Version 1.1, effective December
-7, 2026](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf)
-was also retrieved and reviewed on **2026-12-01** through direct HTTPS PDF extraction; all **17 of
+For exams from **2026-12-07**, the guide of record is the revised [Claude Certified Architect –
+Professional Exam Guide, Version 1.1, effective December 7, 2026](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf).
+It was also retrieved and reviewed on **2026-12-01** through direct HTTPS PDF extraction; all **17 of
 17 pages** were available. The revised guide is a distinct, future-effective source at the review
 date. It changes domain weights and objective headings. The revised objective wording is not
 reproduced here.
 
-The certification page states that the current guide applies to exams through **2026-12-06** and the
-revised guide applies from **2026-12-07**; the current PDF itself does not print a current-through
+The certification page states that the November guide applies to exams through **2026-12-06** and the
+revised guide applies from **2026-12-07**; the November PDF itself does not print an end
 date. The two sets below remain separate. The revised set must not be presented as current before
-its effective date. For cross-version comparison, the table uses the current guide's domain titles
+its effective date. For cross-version comparison, the table uses the November guide's domain titles
 and keeps each weight set in a separate column. Neither PDF is stored in this archive.
 
-| Domain | Current guide: Version 1.1, effective November 2026; current through 2026-12-06 | Revised guide: Version 1.1, effective 2026-12-07 |
+| Domain | Version 1.1, effective November 2026 (exams through 2026-12-06) | Revised Version 1.1 (exams from 2026-12-07) |
 |---|---|---|
 | D1 — Solution Design & Architecture | 17% | 18% |
 | D2 — Claude Models, Prompting & Context Engineering | 13% | 13% |
@@ -46,9 +46,10 @@ and keeps each weight set in a separate column. Neither PDF is stored in this ar
 | D6 — Stakeholder Communication & Lifecycle Management | 14% | 7% |
 | D7 — Developer Productivity & Operational Enablement | 7% | 8% |
 
-The study index and note pages display the current guide set through **2026-12-06**. A separate
-prominent notice identifies the revised **2026-12-07** set. The quiz configuration remains
-independent and unchanged; its domain distribution is derived from the local practice bank.
+The study index and note pages use the November weights for builds through **2026-12-06** (UTC)
+and show the revised weights in a separate preview. Builds from **2026-12-07** (UTC) use the
+revised weights as the primary set. The quiz configuration remains independent and unchanged;
+its domain distribution is derived from the local practice bank.
 
 ## Certification terms and exam policy
 

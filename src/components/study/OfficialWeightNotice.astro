@@ -1,31 +1,30 @@
 ---
 import { base } from "../../lib/base";
 import type { CertificationConfig } from "../../lib/quiz-types";
-import type { StudyCert } from "../../study/registry";
+import type { getStudyWeightSets } from "../../study/registry";
 
 interface Props {
-	cert: Pick<StudyCert, "slug" | "officialWeights">;
+	weightSets: ReturnType<typeof getStudyWeightSets>;
 	domains: CertificationConfig["domains"];
 }
 
-const { cert, domains } = Astro.props;
-const officialWeights = cert.officialWeights;
+const { weightSets, domains } = Astro.props;
+const { active, upcoming } = weightSets;
 ---
 
-{officialWeights && (
+{active && (
 	<section class="alert section">
 		<h2>Official exam-guide domain weights</h2>
 		<p>
 			<strong>
-				{officialWeights.guideLabel}
-				{officialWeights.currentThrough
-					? ` · current through ${officialWeights.currentThrough}`
-					: ""}
+				{active.guideLabel}
+				{active.effectiveDate ? ` · effective ${active.effectiveDate}` : ""}
+				{active.currentThrough ? ` · applies through ${active.currentThrough}` : ""}
 			</strong>
-			. {officialWeights.note}
+			. {active.note}
 		</p>
 		<ul>
-			{Object.entries(officialWeights.weights).map(([id, weight]) => (
+			{Object.entries(active.weights).map(([id, weight]) => (
 				<li>
 					<strong>
 						{id} {domains[id]?.name ?? id}
@@ -39,16 +38,16 @@ const officialWeights = cert.officialWeights;
 			official exam weights, and these study-only overrides do not change quiz behavior.
 		</p>
 		<p>
-			<a href={`${base}${officialWeights.source.path}/`}>{officialWeights.source.label}</a>
+			<a href={`${base}${active.source.path}/`}>{active.source.label}</a>
 		</p>
-		{officialWeights.revision && (
+		{upcoming && (
 			<div>
-				<h3>Revised guide effective {officialWeights.revision.effectiveDate}</h3>
+				<h3>Revised guide effective {upcoming.effectiveDate}</h3>
 				<p>
-					<strong>{officialWeights.revision.guideLabel}.</strong> {officialWeights.revision.note}
+					<strong>{upcoming.guideLabel}.</strong> {upcoming.note}
 				</p>
 				<ul>
-					{Object.entries(officialWeights.revision.weights).map(([id, weight]) => (
+					{Object.entries(upcoming.weights).map(([id, weight]) => (
 						<li>
 							<strong>
 								{id} {domains[id]?.name ?? id}
@@ -58,9 +57,7 @@ const officialWeights = cert.officialWeights;
 					))}
 				</ul>
 				<p>
-					<a href={`${base}${officialWeights.revision.source.path}/`}>
-						{officialWeights.revision.source.label}
-					</a>
+					<a href={`${base}${upcoming.source.path}/`}>{upcoming.source.label}</a>
 				</p>
 			</div>
 		)}

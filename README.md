@@ -139,6 +139,20 @@ does not populate those libraries. The `src/content/study` directory is excluded
 formatting because it mirrors an external source. The study routes are `/study/`, `/study/<cert>/`,
 and `/study/<cert>/<slug>/`.
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:ba8ea0a3123d437555cc70b51b79154c5d36220f0bcf820c6a028b86ff800c18 -->
+
+### CCAR-P guide change on December 7, 2026
+
+The Astro build renders study weights using the UTC date. Rebuild and deploy the production site
+on or after December 7, 2026 at 00:00 UTC so existing prerendered pages pick up the revised guide.
+For GitHub Pages, run **Deploy to GitHub Pages** from the branch or ref containing the change.
+For Vercel, redeploy the production revision containing the change without reusing the build cache.
+Verify that the CCAR-P index and a D6 note show 7% as the primary D6 weight.
+
+<!-- /coderabbit-ai-generated:v1 -->
+
 ### Search indexing policy
 
 Study-note search indexes readable Markdown body text while omitting answer sections with an

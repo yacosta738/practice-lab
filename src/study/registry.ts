@@ -10,20 +10,20 @@ interface StudySourceLink {
 	path: string;
 }
 
-interface OfficialWeightRevision {
-	effectiveDate: string;
+interface OfficialWeightSet {
 	guideLabel: string;
+	currentThrough?: string;
+	effectiveDate?: string;
 	note: string;
 	weights: Record<string, number>;
 	source: StudySourceLink;
 }
 
-interface OfficialWeightInfo {
-	guideLabel: string;
-	currentThrough?: string;
-	note: string;
-	weights: Record<string, number>;
-	source: StudySourceLink;
+interface OfficialWeightRevision extends OfficialWeightSet {
+	effectiveDate: string;
+}
+
+interface OfficialWeightInfo extends OfficialWeightSet {
 	revision?: OfficialWeightRevision;
 }
 
@@ -125,7 +125,7 @@ export const studyCerts: StudyCert[] = [
 		officialWeights: {
 			guideLabel: "Official CCAR-P exam-guide weights · Version 1.1, effective November 2026",
 			currentThrough: "2026-12-06",
-			note: "These are the current guide's official blueprint weights through December 6, 2026. The local Practice Lab question mix is derived from its question bank and is not an official exam allocation.",
+			note: "These are the November guide's official blueprint weights for exams through December 6, 2026. The local Practice Lab question mix is derived from its question bank and is not an official exam allocation.",
 			weights: { D1: 17, D2: 13, D3: 19, D4: 16, D5: 14, D6: 14, D7: 7 },
 			source: {
 				label: "CCAR-P source register",
@@ -134,7 +134,7 @@ export const studyCerts: StudyCert[] = [
 			revision: {
 				effectiveDate: "2026-12-07",
 				guideLabel: "Revised CCAR-P Version 1.1 exam guide",
-				note: "The revised guide changes domain weights and objective headings. This set is separate from the current-through-2026-12-06 weights and does not replace them before its effective date.",
+				note: "The revised guide changes domain weights and objective headings.",
 				weights: { D1: 18, D2: 13, D3: 21, D4: 17, D5: 16, D6: 7, D7: 8 },
 				source: {
 					label: "CCAR-P source register — revised guide record",
@@ -149,9 +149,25 @@ export function getStudyCert(slug: string): StudyCert | undefined {
 	return studyCerts.find((cert) => cert.slug === slug);
 }
 
+/** Resolve the primary and upcoming guides for the UTC date used to render the study page. */
+export function getStudyWeightSets(
+	cert: Pick<StudyCert, "officialWeights">,
+	date = new Date(),
+): { active?: OfficialWeightSet; upcoming?: OfficialWeightRevision } {
+	const original = cert.officialWeights;
+	const revision = original?.revision;
+	if (revision && date.toISOString().slice(0, 10) >= revision.effectiveDate) {
+		return { active: revision };
+	}
+	return { active: original, upcoming: revision };
+}
+
 /** Return study-only domain weights without changing the certification quiz configuration. */
-export function getStudyDomains(cert: StudyCert): CertificationConfig["domains"] {
-	const weightOverrides = cert.officialWeights?.weights;
+export function getStudyDomains(
+	cert: StudyCert,
+	activeWeights = getStudyWeightSets(cert).active,
+): CertificationConfig["domains"] {
+	const weightOverrides = activeWeights?.weights;
 	if (!weightOverrides) return cert.certification.domains;
 
 	const domains: CertificationConfig["domains"] = {};

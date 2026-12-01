@@ -5,7 +5,12 @@ import OfficialWeightNotice from "../../../components/study/OfficialWeightNotice
 import StudyLayout from "../../../layouts/StudyLayout.astro";
 import { base } from "../../../lib/base";
 import { groupNotes, toNoteMeta } from "../../../lib/study-groups";
-import { getStudyDomains, type StudyCert, studyCerts } from "../../../study/registry";
+import {
+	getStudyDomains,
+	getStudyWeightSets,
+	type StudyCert,
+	studyCerts,
+} from "../../../study/registry";
 
 export const prerender = true;
 
@@ -33,7 +38,8 @@ const { cert }: { cert: StudyCert } = Astro.props;
 
 const allNotes = await getCollection("study");
 const notes = allNotes.filter((entry) => entry.id.startsWith(`${cert.slug}/`)).map(toNoteMeta);
-const studyDomains = getStudyDomains(cert);
+const weightSets = getStudyWeightSets(cert);
+const studyDomains = getStudyDomains(cert, weightSets.active);
 const sections = groupNotes(notes, studyDomains);
 for (const [id, domain] of Object.entries(studyDomains)) {
 	if (sections.some((section) => section.id === id)) continue;
@@ -117,7 +123,7 @@ const sidebarDomains = Object.entries(studyDomains).map(([id, d]) => ({
 			<span class="pill">{cert.certification.slug}</span>
 		</div>
 	</section>
-	<OfficialWeightNotice cert={cert} domains={studyDomains} />
+	<OfficialWeightNotice weightSets={weightSets} domains={studyDomains} />
 
 	<section class="studyProgressPanel" aria-labelledby="study-progress-title">
 		<div>
