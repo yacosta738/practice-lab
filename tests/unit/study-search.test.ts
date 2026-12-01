@@ -8,6 +8,12 @@ describe("normalizeSearchText", () => {
 		);
 	});
 
+	it("decodes HTML entities by one layer per pass", () => {
+		expect(normalizeSearchText("&amp;lt; &lt; &amp;amp;lt; &amp;amp;")).toBe(
+			"&lt; < &amp;lt; &amp;",
+		);
+	});
+
 	it("excludes answer sections and rationales attached to multiple-choice blocks", () => {
 		const markdown = `
 ## Scenario

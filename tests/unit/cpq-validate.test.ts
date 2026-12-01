@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { validateExamQuestions } from "../../scripts/lib/cpq-validate.mjs";
+import {
+	validateExamCatalog,
+	validateExamQuestions,
+	validateSnapshotCatalog,
+} from "../../scripts/lib/cpq-validate.mjs";
 
 // ---------------------------------------------------------------------------
 // validateExamQuestions
@@ -24,6 +28,93 @@ const baseExam = {
 		},
 	],
 };
+
+const supportedCatalog = [
+	{ id: "ccaof", code: "CCAO-F" },
+	{ id: "ccdvf", code: "CCDV-F" },
+	{ id: "ccarp", code: "CCAR-P" },
+	{ id: "ccarf", code: "CCAR-F" },
+];
+
+const supportedSnapshot = {
+	banks: Object.fromEntries(supportedCatalog.map(({ id, code }) => [id, { code }])),
+};
+
+describe("validateExamCatalog", () => {
+	it("accepts the complete supported exam catalog", () => {
+		expect(validateExamCatalog(supportedCatalog)).toEqual([]);
+	});
+
+	it.each([
+		{
+			name: "an unsupported exam ID",
+			catalog: [...supportedCatalog, { id: "ccarx", code: "CCAR-X" }],
+		},
+		{
+			name: "an unsupported exam code",
+			catalog: supportedCatalog.map((exam) =>
+				exam.id === "ccarf" ? { ...exam, code: `CCAR-F${String.fromCharCode(10)}*/` } : exam,
+			),
+		},
+		{
+			name: "a code that does not match its exam ID",
+			catalog: supportedCatalog.map((exam) =>
+				exam.id === "ccarf" ? { ...exam, code: "CCAR-P" } : exam,
+			),
+		},
+		{
+			name: "a duplicate exam ID",
+			catalog: [...supportedCatalog, { id: "ccarf", code: "CCAR-F" }],
+		},
+		{
+			name: "a duplicate exam code",
+			catalog: supportedCatalog.map((exam) =>
+				exam.id === "ccarf" ? { ...exam, code: "CCAR-P" } : exam,
+			),
+		},
+		{
+			name: "a missing supported exam",
+			catalog: supportedCatalog.slice(0, -1),
+		},
+	])("rejects $name", ({ catalog }) => {
+		expect(validateExamCatalog(catalog)).not.toEqual([]);
+	});
+});
+
+describe("validateSnapshotCatalog", () => {
+	it("accepts snapshot banks with the exact supported IDs and codes", () => {
+		expect(validateSnapshotCatalog(supportedSnapshot)).toEqual([]);
+	});
+
+	it.each([
+		{
+			name: "an unexpected bank ID",
+			snapshot: {
+				banks: { ...supportedSnapshot.banks, "ccar-x": { code: "CCAR-X" } },
+			},
+		},
+		{
+			name: "a code that does not match its bank ID",
+			snapshot: {
+				banks: { ...supportedSnapshot.banks, ccarf: { code: "CCAR-P" } },
+			},
+		},
+		{
+			name: "duplicate bank codes",
+			snapshot: {
+				banks: { ...supportedSnapshot.banks, ccarf: { code: "CCAR-P" } },
+			},
+		},
+		{
+			name: "a missing supported bank",
+			snapshot: {
+				banks: Object.fromEntries(Object.entries(supportedSnapshot.banks).slice(0, -1)),
+			},
+		},
+	])("rejects $name", ({ snapshot }) => {
+		expect(validateSnapshotCatalog(snapshot)).not.toEqual([]);
+	});
+});
 
 describe("validateExamQuestions", () => {
 	it("accepts a well-formed exam", () => {
