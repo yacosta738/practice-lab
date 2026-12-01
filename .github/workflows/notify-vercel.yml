@@ -10,6 +10,9 @@ on:
       - "vercel.deployment.skipped"
       - "vercel.deployment.failed"
 
+permissions:
+  contents: read
+
 jobs:
   notify:
     name: Notify Vercel
