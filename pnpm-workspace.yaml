@@ -1,5 +1,5 @@
 overrides:
-  cross-spawn: ^7.1.0
+  cross-spawn: ^8.0.0
 
 allowBuilds:
   esbuild: true
