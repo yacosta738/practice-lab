@@ -60,7 +60,9 @@ test("shows accessible empty review queue states on My Progress and certificatio
 }) => {
 	await page.setViewportSize({ width: 1280, height: 900 });
 	await page.goto(`${BASE_PATH}/progress/`);
+	await page.waitForLoadState("networkidle");
 	await expect(page.getByText("Saved progress is up to date.")).toBeVisible();
+	await expect(page.locator("#study-progress-status")).toHaveText("Study progress is up to date.");
 	await expect(page.getByRole("heading", { level: 2, name: "Due review queue" })).toBeVisible();
 	await expect(page.locator("#review-queue")).toContainText(
 		"No questions are due for review right now.",
@@ -72,6 +74,7 @@ test("shows accessible empty review queue states on My Progress and certificatio
 	).toEqual([]);
 
 	await page.goto(`${BASE_PATH}/certifications/ccdv-f/`);
+	await page.waitForLoadState("networkidle");
 	await expect(page.getByRole("heading", { level: 3, name: "Due review queue" })).toBeVisible();
 	await expect(page.locator("#review-queue")).toContainText(
 		"No questions are due for review right now.",
