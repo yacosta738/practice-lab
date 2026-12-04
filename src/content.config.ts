@@ -15,6 +15,7 @@ const study = defineCollection({
 		status: z.string().optional(),
 		certification: z.string().optional(),
 		learningDiagrams: z.array(z.string()).optional(),
+		language: z.string().optional(),
 		updated: z.union([z.string(), z.date()]).optional(),
 		tags: z.unknown().optional(),
 		aliases: z.array(z.string()).optional(),

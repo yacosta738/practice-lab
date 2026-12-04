@@ -1,5 +1,6 @@
 ---
 import AppShell, { type SidebarDomain } from "../components/AppShell.astro";
+import TranslationControl from "../components/TranslationControl.astro";
 import Layout from "./Layout.astro";
 import "../styles/tokens.css";
 import "../styles/quiz.css";
@@ -32,6 +33,7 @@ const breadcrumb = activeNav === "assess" ? "Assess · Mock exam" : "Practice ·
 		domains={domains}
 		footerText="Independent study material · Progress stays in your browser"
 	>
+		<TranslationControl target="app" selector="[data-translate-quiz]" />
 		<div id="app" aria-live="polite">
 			<slot>
 				<h1>{title} practice questions</h1>

@@ -862,7 +862,7 @@ document.addEventListener("click", (event: MouseEvent) => {
 									: "";
 				else if (v.includes(n)) status = " selected";
 				return `<button class="option${status}" data-action="pick" data-value="${n}" data-focus-target="answer-${n}" aria-pressed="${v.includes(n)}" ${checked ? "disabled" : ""}>
-				<span class="letter">${LETTERS[n]}</span><span>${esc(t)}</span>
+				<span class="letter">${LETTERS[n]}</span><span data-translate-quiz>${esc(t)}</span>
 			</button>`;
 			})
 			.join("");
@@ -876,8 +876,8 @@ document.addEventListener("click", (event: MouseEvent) => {
 		if (checked)
 			fb = `<div class="feedback ${good ? "correct" : "wrong"}" data-focus-target="feedback" tabindex="-1" role="status">
 			<strong>${good ? "Correct — well reasoned." : "Not quite — review the reasoning."}</strong>
-			<p>${esc(x.explanation)}</p>
-			${displayWhyNot ? `<p class="small muted">Why not the others: ${esc(displayWhyNot)}</p>` : ""}
+			<p data-translate-quiz>${esc(x.explanation)}</p>
+			${displayWhyNot ? `<p class="small muted">Why not the others: <span data-translate-quiz>${esc(displayWhyNot)}</span></p>` : ""}
 			<div class="feedbackLinks">
 				${src.url ? `<a data-source-link href="${esc(src.url)}" target="_blank" rel="noopener noreferrer">Study source: ${esc(src.label)} ↗</a>` : `<span class="small muted">Study source: ${esc(src.label)}</span>`}
 				${domainStudyLink ? `<a href="${esc(domainStudyLink)}" data-action="go-to-site-home">Read ${esc(x.domain)} study notes →</a>` : ""}
@@ -907,7 +907,7 @@ document.addEventListener("click", (event: MouseEvent) => {
 			<div class="panel question" style="margin-top:14px">
 				<span class="badge">${esc(x.domain)} · ${esc(getDomain(x.domain).name)}</span>
 				${x.topic ? `<span class="muted small" style="margin-left:8px">${esc(x.topic)}</span>` : ""}
-				<h2 data-focus-target="question" tabindex="-1">${esc(x.question)}</h2>
+				<h2 data-focus-target="question" data-translate-quiz tabindex="-1">${esc(x.question)}</h2>
 		 <p class="hint" data-select-count="${getSelectCount(x, id)}">${getSelectCount(x, id) === 1 ? "Select ONE answer." : `Select exactly ${getSelectCount(x, id)} answers.`}${isExam ? " Your choices stay editable until you submit." : " Check your answer to see the explanation."}</p>
 				${opts}${fb}
 				<div class="actions">
