@@ -162,7 +162,9 @@ export async function buildLearningDiagramSvgs({
 			puppeteerConfigPath,
 			JSON.stringify({
 				executablePath: chromium.executablePath(),
-				...(process.env.CI === "true" ? { args: ["--no-sandbox"] } : {}),
+				...(process.env.CI === "true" || process.env.LEARNING_DIAGRAMS_CANONICAL_CONTAINER === "1"
+					? { args: ["--no-sandbox"] }
+					: {}),
 			}),
 			"utf8",
 		);

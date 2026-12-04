@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 
 const NOTE = "/practice-lab/study/ccao-f/prompt-design-and-task-decomposition/";
+const DIAGRAM_NOTE = "/practice-lab/study/ccdv-f/agent-sdk-and-deployment-choices/";
 const QUIZ = "/practice-lab/certifications/ccdv-f/?mode=assess#session";
 
 async function installTranslator(
@@ -94,6 +95,23 @@ test("notes translate after permission to download a pack and retain structure",
 	await page.getByRole("button", { name: "Show original" }).click();
 	await expect(note).toHaveAttribute("lang", "en");
 	expect(await note.textContent()).toBe(original);
+});
+
+test("keeps Spanish learning diagram prose out of note translation", async ({ page }) => {
+	await installTranslator(page, "available");
+	await page.goto(DIAGRAM_NOTE);
+	const note = page.locator("#study-reading-content");
+	const diagram = note.locator(".learningDiagram");
+	const dialog = note.locator(".learningDiagramDialog");
+	const originalDiagramText = await diagram.textContent();
+	const originalDialogText = await dialog.textContent();
+
+	await page.getByRole("button", { name: "Traducir al español" }).click();
+	await expect(note).toHaveAttribute("lang", "es");
+	await expect(diagram).toHaveAttribute("lang", "es");
+	await expect(dialog).toHaveAttribute("lang", "es");
+	expect(await diagram.textContent()).toBe(originalDiagramText);
+	expect(await dialog.textContent()).toBe(originalDialogText);
 });
 
 test("a failed translation falls back to original content", async ({ page }) => {

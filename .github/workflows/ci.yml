@@ -202,32 +202,28 @@ jobs:
         github.event.pull_request.user.login != 'github-actions[bot]' ||
         github.triggering_actor != 'github-actions[bot]'
       }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:56be08aca06bf736a928da2e3235a3b63ef71ee97313beb18c6019fea791aba4
+      options: --user 1001:1001
+    env:
+      LEARNING_DIAGRAMS_CANONICAL_CONTAINER: "1"
     timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-
-      - name: Setup Node
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: pnpm
+      - name: Install pnpm
+        run: mkdir -p /tmp/pnpm-runtime && npm install --prefix /tmp/pnpm-runtime --ignore-scripts --no-save --no-package-lock pnpm@12.25.1
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Install Playwright browser
-        run: pnpm exec playwright install --with-deps chromium firefox webkit
+        run: node /tmp/pnpm-runtime/node_modules/pnpm/bin/pnpm.mjs install --frozen-lockfile
 
       - name: Test learning diagram generation
-        run: pnpm run test:diagrams
+        run: node /tmp/pnpm-runtime/node_modules/pnpm/bin/pnpm.mjs run test:diagrams
 
       - name: Run axe accessibility audit
-        run: pnpm run test:a11y
+        run: node /tmp/pnpm-runtime/node_modules/pnpm/bin/pnpm.mjs run test:a11y
         env:
           ISSUE_62_BASELINE_URL: https://project-lab-git-fix-issue-62-accessible-se-7e7127-yuniel-acosta.vercel.app
           ISSUE_62_BASELINE_REVISION: aa32145650899d33992e94f4d368c4eb62f69ad6
