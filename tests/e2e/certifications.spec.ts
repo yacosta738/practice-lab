@@ -346,6 +346,24 @@ test("homepage lists all certifications", async ({ page }) => {
 	await expect(page.getByRole("link", { name: /Claude Developer Foundations/i })).toBeVisible();
 });
 
+test("homepage shows study-note counts for each certification", async ({ page }) => {
+	await page.goto(`${BASE_PATH}/`);
+	await page.waitForLoadState("networkidle");
+
+	for (const [slug, count] of [
+		["ccdv-f", 123],
+		["ccdv-p", 9],
+		["ccao-f", 8],
+		["ccar-p", 8],
+		["ccar-f", 6],
+	] as const) {
+		const certificationCard = page.locator(
+			`a.wsCertRow[href="${BASE_PATH}/certifications/${slug}"]`,
+		);
+		await expect(certificationCard).toContainText(`${count} study notes`);
+	}
+});
+
 test("homepage has Start practicing link", async ({ page }) => {
 	await page.goto(`${BASE_PATH}/`);
 	await page.waitForLoadState("networkidle");

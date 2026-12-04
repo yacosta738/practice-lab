@@ -11,17 +11,18 @@ import "../styles/home.css";
 
 const studyEntries = await getCollection("study");
 const studyNotes = studyEntries.length;
-const studySlugs = new Set(studyCerts.map((c) => c.slug));
 
 const certConfigs = await getCertificationList();
 const certDetails = await Promise.all(
 	certConfigs.map(async (cfg) => {
 		const entry = await loadCertification(cfg.slug);
+		const studyNoteCount = studyEntries.filter((note) => note.id.startsWith(`${cfg.slug}/`)).length;
 		return {
 			config: cfg,
 			questionCount: entry?.questions.length ?? 0,
 			domainCount: Object.keys(cfg.domains).length,
-			hasStudyNotes: studySlugs.has(cfg.slug),
+			studyNoteCount,
+			hasStudyNotes: studyNoteCount > 0,
 		};
 	}),
 );
@@ -124,7 +125,7 @@ const studySections = studyCerts.reduce(
 							<div class="wsCertMeta">
 								<span class="wsCode">{detail.config.subtitle}</span>
 								{detail.hasStudyNotes ? (
-									<span class="wsBadgeAccent">{studyNotes} study notes</span>
+									<span class="wsBadgeAccent">{detail.studyNoteCount} study notes</span>
 								) : (
 									<span class="wsBadgeMuted">Practice bank</span>
 								)}
