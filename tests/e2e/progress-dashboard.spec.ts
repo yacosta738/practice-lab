@@ -113,6 +113,7 @@ test("shows an accessible empty progress dashboard and responsive visual evidenc
 }, testInfo) => {
 	await page.setViewportSize({ width: 1440, height: 1000 });
 	await page.goto(`${BASE_PATH}/progress/`);
+	await page.waitForLoadState("networkidle");
 	await expect(page.getByRole("heading", { level: 1, name: "My Progress" })).toBeVisible();
 	const metricCard = page.locator("#progress-metrics .progressMetric").first();
 	await expect(metricCard).toBeVisible();
@@ -132,6 +133,7 @@ test("shows an accessible empty progress dashboard and responsive visual evidenc
 	await expect(page.locator("#review-recommendations li").first()).toContainText(
 		"Unseen questions",
 	);
+	await expect(page.locator("#study-progress-status")).toHaveText("Study progress is up to date.");
 	await expect(page.getByRole("link", { name: "My Progress" })).toHaveAttribute(
 		"aria-current",
 		"page",
