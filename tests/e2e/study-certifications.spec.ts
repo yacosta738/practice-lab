@@ -6,7 +6,10 @@ test("study library cards keep their text readable at desktop width", async ({ p
 	await page.setViewportSize({ width: 1200, height: 862 });
 	await page.goto(`${BASE_PATH}/study/`);
 
-	for (const cardContent of await page.locator(".certCard > div").all()) {
+	const cardContents = page.locator(".certCard > div");
+	await expect(cardContents).toHaveCount(5);
+
+	for (const cardContent of await cardContents.all()) {
 		const contentWidth = await cardContent.evaluate(
 			(element) => element.getBoundingClientRect().width,
 		);
