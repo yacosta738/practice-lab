@@ -7,7 +7,9 @@ domain: D8
 domain_name: Tools and MCPs
 status: study-synthesis
 source_kind: official-blueprint-and-documentation
-updated: '2026-11-24'
+updated: '2026-12-04'
+learningDiagrams:
+  - ccdv-f-mcp-transports-authorization
 tags:
 - certification/ccdv-f
 - domain/tools-mcp
@@ -61,7 +63,7 @@ tags:
     - [guide](https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view)
     - [mcp-transport](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports)
     - [mcp-authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) —
-      direct review was rate-limited; see [Source Register](../source-register/) for the
-      indexed-evidence limitation.
+      publicly retrieved on 2026-12-04 (`HTTP 200`), but the extracted output was truncated; see
+      [Source Register](../source-register/) for the partial-review limits.
 - **Check currency:** model options, pricing, API flags, release-specific behavior and runtime
   permissions can change after the source was read. See [Source Register](../source-register/).

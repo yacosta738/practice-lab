@@ -97,12 +97,11 @@
 		},
 		{
 			"includes": ["**/*.svg"],
+			"formatter": {
+				"enabled": false
+			},
 			"linter": {
-				"rules": {
-					"a11y": {
-						"noSvgWithoutTitle": "off"
-					}
-				}
+				"enabled": false
 			}
 		}
 	]

@@ -4,7 +4,7 @@ type: moc
 certification: CCDV-F
 status: verified
 source_kind: official-exam-guide
-updated: '2026-12-01'
+updated: '2026-12-04'
 tags:
 - certification/ccdv-f
 - type/blueprint
@@ -52,6 +52,17 @@ predictions.
 - The official guide lists objective weights; topic notes map to them heuristically.
 - For exact authenticated course coverage see [Course Access Coverage](../course-access-coverage/).
 - Questions in the current practice quiz are **original**, not a reproduction of live exam items.
+
+## Apoyo visual asociado a objetivos
+
+| Objetivo | Nota existente | Diagrama educativo |
+|---|---|---|
+| 1.2 — Agent Construction with Claude | [Agent SDK and Deployment Choices](../agent-sdk-and-deployment-choices/) | Comparación contextual de Messages API con bucle propio, Claude Agent SDK con runtime del equipo y Managed Agents. |
+| 7.1/7.2 — Security and Safe Deployment | [Security and Safety Workshop](../security-and-safety-workshop/) | Límites de confianza y ciclo de acción; la denegación bloquea antes del servicio externo. |
+| 8.2/7.4 — MCP Server Development and Identity | [MCP Transport and Authorization](../mcp-transport-and-authorization/) | stdio frente a Streamable HTTP; OAuth queda dentro del perfil opcional de autorización HTTP. |
+
+Los estados `Covered`, `Partial`, `Refresh` y `Gap` siguen describiendo síntesis y evidencia documental,
+no dominio del estudiante. Añadir un diagrama no eleva un estado ni demuestra aprendizaje.
 
 ## Links
 

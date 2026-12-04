@@ -1,9 +1,11 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { getCollection, render } from "astro:content";
+import LearningDiagram from "../../../components/study/LearningDiagram.astro";
 import OfficialWeightNotice from "../../../components/study/OfficialWeightNotice.astro";
 import StudyLayout from "../../../layouts/StudyLayout.astro";
 import { base } from "../../../lib/base";
+import { LEARNING_DIAGRAMS, LEARNING_SOURCES } from "../../../lib/learning-diagrams";
 import {
 	assertUniqueNoteSlugs,
 	groupNotes,
@@ -72,6 +74,26 @@ export async function getStaticPaths() {
 const { cert, section, note, entry, prev, next }: NotePageProps = Astro.props;
 
 const { Content, headings } = await render(entry);
+
+const learningDiagramEntries = (entry.data.learningDiagrams ?? []).map((diagramId) => {
+	const diagram = LEARNING_DIAGRAMS.find((item) => item.id === diagramId);
+	if (!diagram) {
+		throw new Error(`Study note "${entry.id}" references missing learning diagram "${diagramId}".`);
+	}
+	if (diagram.notePath !== entry.id) {
+		throw new Error(
+			`Learning diagram "${diagramId}" is associated with "${diagram.notePath}", not "${entry.id}".`,
+		);
+	}
+	const sources = diagram.sourceRefs.map((sourceId) => {
+		const source = LEARNING_SOURCES.find((item) => item.id === sourceId);
+		if (!source) {
+			throw new Error(`Learning diagram "${diagramId}" references missing source "${sourceId}".`);
+		}
+		return source;
+	});
+	return { diagram, sources };
+});
 
 const toc = headings.filter((heading) => heading.depth === 2);
 
@@ -153,6 +175,9 @@ const studyClientData = JSON.stringify({
 			</section>
 			<div id="study-reading-content">
 				<Content />
+				{learningDiagramEntries.map(({ diagram, sources }) => (
+					<LearningDiagram diagram={diagram} sources={sources} />
+				))}
 			</div>
 			<div class="studyPracticeCta">
 				<div>

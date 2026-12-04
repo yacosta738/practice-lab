@@ -223,6 +223,9 @@ jobs:
       - name: Install Playwright browser
         run: pnpm exec playwright install --with-deps chromium firefox webkit
 
+      - name: Test learning diagram generation
+        run: pnpm run test:diagrams
+
       - name: Run axe accessibility audit
         run: pnpm run test:a11y
         env:

@@ -4,7 +4,7 @@ type: moc
 certification: CCDV-F
 status: study-synthesis
 source_kind: official-blueprint-and-documentation
-updated: '2026-12-01'
+updated: '2026-12-04'
 tags:
 - certification/ccdv-f
 - type/source-register
@@ -131,6 +131,30 @@ objectives. “Covered”, “Partial”, “Refresh”, and “Gap” describe 
 evidence actually reviewed; they are not claims of mastery or of complete access to any third-party
 course. See [Course Access Coverage](../course-access-coverage/) for the separately gated Anthropic
 course.
+
+## Verificación pública de fuentes (2026-12-04)
+
+Seis páginas oficiales se consultaron mediante scrape público FireCrawl en Markdown. Cuatro resultados
+informaron limitación de concurrencia; otro devolvió contenido duplicado. Se intentó además recuperar
+el texto público de siete páginas: cinco respondieron `HTTP 200` y dos (`Managed Agents overview` y
+`streaming`) devolvieron `HTTP 429`. Algunas respuestas exitosas quedaron truncadas en la salida.
+`HTTP 200` confirma acceso, no revisión exhaustiva ni validación de todas las afirmaciones. Las filas
+indican qué evidencia se examinó, por qué método y qué limitaciones se mantienen; no se eludieron
+límites de acceso.
+
+| Fuente y URL | Método, fecha y estado de revisión | Evidencia examinada y límites |
+|---|---|---|
+| <a href="https://platform.claude.com/docs/en/cli-sdks-libraries/overview" target="_blank" rel="noopener noreferrer">SDKs, CLI y libraries</a> | Scrape público FireCrawl en Markdown: `HTTP 200` con advertencia de concurrencia; recuperación pública adicional: `HTTP 200`; 2026-12-04; **partially-reviewed** | La página diferencia clientes generales de Messages API de herramientas de nivel agente: el Agent SDK corre en un proceso operado por el equipo y Managed Agents usa infraestructura administrada. No se revisaron los SDK individuales ni todas las diferencias de runtime. |
+| <a href="https://platform.claude.com/docs/en/managed-agents/overview" target="_blank" rel="noopener noreferrer">Claude Managed Agents overview</a> | Scrape público FireCrawl en Markdown: `HTTP 200`, con salida duplicada; recuperación pública adicional: `HTTP 429`; 2026-12-04; **partially-reviewed** | El extracto revisado describe harness administrado, sesiones persistentes, ejecución de herramientas y streaming SSE; indica modalidad cloud o self-hosted, estado beta y requisitos de versión. También señala límites ZDR/HIPAA y una excepción ZDR documentada para self-hosted; revalidar antes de publicar afirmaciones de cumplimiento. No se revisó la página completa. |
+| <a href="https://platform.claude.com/docs/en/managed-agents/secure-deployment-risks" target="_blank" rel="noopener noreferrer">Security risks and sandbox boundaries</a> | Scrape público FireCrawl en Markdown: `HTTP 200` con aviso de concurrencia; recuperación pública adicional: `HTTP 200`, salida truncada; 2026-12-04; **partially-reviewed** | La evidencia visible describe prompt injection, uso inesperado de herramientas/credenciales y exfiltración; recomienda limitar herramientas y red, proteger credenciales y exigir aprobación para acciones riesgosas. El bucle, historial, secretos y herramientas propias/MCP tienen límites distintos del sandbox; no se revisó todo el contenido ni se infiere garantía de aislamiento. |
+| <a href="https://platform.claude.com/docs/en/build-with-claude/streaming" target="_blank" rel="noopener noreferrer">Streaming messages</a> | Scrape público FireCrawl en Markdown: `HTTP 200`, limitado por concurrencia y truncado; recuperación pública adicional: `HTTP 429`; 2026-12-04; **partially-reviewed** | El extracto cubrió el flujo de eventos SSE, consumo incremental, tolerancia a eventos desconocidos y errores de sobrecarga. No se revisó toda la guía ni el comportamiento de recuperación para cada generación de modelo. |
+| <a href="https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons" target="_blank" rel="noopener noreferrer">Stop reasons and fallback</a> | Scrape público FireCrawl en Markdown: `HTTP 200`, salida truncada; recuperación pública adicional: `HTTP 200`, salida truncada; 2026-12-04; **partially-reviewed** | La evidencia visible enumera `end_turn`, `max_tokens`, `stop_sequence`, `tool_use`, `pause_turn`, `refusal` y `model_context_window_exceeded`, con acciones resumidas. Los detalles completos de fallback y manejo no se revisaron. |
+| <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports" target="_blank" rel="noopener noreferrer">MCP Transports, specification 2026-07-28</a> | Recuperación pública del texto: `HTTP 200`; 2026-12-04; no fue parte de las seis capturas FireCrawl; **partially-reviewed** | La página define stdio como mensajes delimitados por nueva línea en los streams estándar de un subproceso iniciado por el cliente, y Streamable HTTP como POST con respuesta JSON o stream SSE asociado a la solicitud. No se revisaron las páginas detalladas de cada binding. |
+| <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization" target="_blank" rel="noopener noreferrer">MCP Authorization, specification 2026-07-28</a> | Scrape público FireCrawl en Markdown: `HTTP 200`, limitado por concurrencia y truncado; recuperación pública adicional: `HTTP 200`, salida truncada; 2026-12-04; **partially-reviewed** | La evidencia describe autorización HTTP opcional con OAuth 2.1, validación de emisor/audience y recurso previsto, scopes y respuestas `401`/`403`. No se revisó la página íntegra. La autorización de cada operación se muestra como control de aplicación; no se atribuye como regla universal a MCP. |
+
+Las consultas fallidas o limitadas siguen siendo parciales; no se eludió ningún control ni se retuvieron
+copias íntegras. Los diagramas vinculados a estas fuentes son síntesis originales y no demuestran
+dominio del estudiante.
 
 ## Official technical references (re-check before exam)
 

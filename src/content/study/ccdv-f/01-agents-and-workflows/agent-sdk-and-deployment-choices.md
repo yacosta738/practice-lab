@@ -7,7 +7,9 @@ domain: D1
 domain_name: Agents and Workflows
 status: study-synthesis
 source_kind: official-blueprint-and-documentation
-updated: '2026-11-25'
+updated: '2026-12-04'
+learningDiagrams:
+  - ccdv-f-agent-runtime-choices
 tags:
 - certification/ccdv-f
 - domain/agents-workflows
