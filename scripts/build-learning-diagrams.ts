@@ -159,7 +159,10 @@ export async function buildLearningDiagramSvgs({
 		);
 		await writeFile(
 			puppeteerConfigPath,
-			JSON.stringify({ executablePath: chromium.executablePath() }),
+			JSON.stringify({
+				executablePath: chromium.executablePath(),
+				...(process.env.CI === "true" ? { args: ["--no-sandbox"] } : {}),
+			}),
 			"utf8",
 		);
 
