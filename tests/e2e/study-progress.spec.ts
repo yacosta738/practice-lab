@@ -9,8 +9,37 @@ declare global {
 	interface Window {
 		__studyCheckpointTimerCount?: () => number;
 		__runStudyCheckpointTimers?: () => void;
+		__readingPositionHeadings: { content: string[]; dialog: string[] };
 	}
 }
+
+test("excludes dialog headings from reading-position checkpoints", async ({ page }) => {
+	await page.addInitScript(() => {
+		window.__readingPositionHeadings = { content: [], dialog: [] };
+		const observe = IntersectionObserver.prototype.observe;
+		IntersectionObserver.prototype.observe = function (target) {
+			if (target instanceof HTMLElement && target.matches("h2[id], h3[id]")) {
+				const headings = target.closest("dialog")
+					? window.__readingPositionHeadings.dialog
+					: window.__readingPositionHeadings.content;
+				headings.push(target.id);
+			}
+			observe.call(this, target);
+		};
+	});
+	await page.goto(`${BASE_PATH}/study/ccdv-f/agent-sdk-and-deployment-choices/`);
+	await expect(page.locator("#note-progress-status")).toContainText("In progress");
+	const observedHeadings = await page.evaluate(() => window.__readingPositionHeadings);
+	expect(observedHeadings.content.length).toBeGreaterThan(0);
+	expect(observedHeadings.dialog).toEqual([]);
+});
+
+test("identifies Spanish learning diagram content and its dialog", async ({ page }) => {
+	await page.goto(`${BASE_PATH}/study/ccdv-f/agent-sdk-and-deployment-choices/`);
+	const diagram = page.locator("#study-reading-content .learningDiagram");
+	await expect(diagram).toHaveAttribute("lang", "es");
+	await expect(diagram.locator("dialog")).toHaveAttribute("lang", "es");
+});
 
 test("keeps explicit study state, resume links, and goals in sync across views", async ({
 	page,
