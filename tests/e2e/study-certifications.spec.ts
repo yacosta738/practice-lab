@@ -2,6 +2,21 @@ import { expect, test } from "@playwright/test";
 
 const BASE_PATH = "/practice-lab";
 
+test("study library cards keep their text readable at desktop width", async ({ page }) => {
+	await page.setViewportSize({ width: 1200, height: 862 });
+	await page.goto(`${BASE_PATH}/study/`);
+
+	const cardContents = page.locator(".certCard > div");
+	await expect(cardContents).toHaveCount(5);
+
+	for (const cardContent of await cardContents.all()) {
+		const contentWidth = await cardContent.evaluate(
+			(element) => element.getBoundingClientRect().width,
+		);
+		expect(contentWidth).toBeGreaterThan(200);
+	}
+});
+
 test("CCAO-F study note exposes its domain-filtered practice quiz", async ({ page }) => {
 	await page.goto(`${BASE_PATH}/study/ccao-f/prompt-design-and-task-decomposition/`);
 
