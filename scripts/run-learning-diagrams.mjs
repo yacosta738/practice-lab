@@ -30,12 +30,10 @@ function run(command, args, options = {}) {
 	return result.status ?? 1;
 }
 
-function ensureDockerVolume(name) {
+function ensureDockerVolume(name, userId, groupId) {
 	const inspection = spawnSync("docker", ["volume", "inspect", name], { stdio: "ignore" });
 	if (inspection.error) throw inspection.error;
-	if (inspection.status === 0) return;
-
-	if (run("docker", ["volume", "create", name]) !== 0) {
+	if (inspection.status !== 0 && run("docker", ["volume", "create", name]) !== 0) {
 		throw new Error(`Could not create Docker volume "${name}".`);
 	}
 	if (
@@ -48,13 +46,16 @@ function ensureDockerVolume(name) {
 			"--volume",
 			`${name}:/cache`,
 			"--entrypoint",
-			"chown",
+			"sh",
 			image,
-			"1001:1001",
-			"/cache",
+			"-c",
+			'set -eu; if [ "$(stat -c \'%u:%g\' /cache)" != "$1:$2" ]; then chown -R "$1:$2" /cache; fi',
+			"sh",
+			String(userId),
+			String(groupId),
 		]) !== 0
 	) {
-		throw new Error(`Could not prepare Docker volume "${name}" for pwuser.`);
+		throw new Error(`Could not prepare Docker volume "${name}" for host UID ${userId}:${groupId}.`);
 	}
 }
 
@@ -65,6 +66,11 @@ function runInsideContainer() {
 }
 
 function runInDocker() {
+	const userId = process.getuid?.();
+	const groupId = process.getgid?.();
+	if (userId === undefined || groupId === undefined) {
+		throw new Error("Local diagram rendering requires a POSIX host user identity.");
+	}
 	const volumePrefix = `practice-lab-diagrams-arm64-${createHash("sha256")
 		.update(repositoryRoot)
 		.digest("hex")
@@ -72,13 +78,13 @@ function runInDocker() {
 	const nodeModulesVolume = `${volumePrefix}-node-modules`;
 	const pnpmStoreVolume = `${volumePrefix}-pnpm-store`;
 	const pnpmRuntimeVolume = `${volumePrefix}-pnpm-runtime`;
-	ensureDockerVolume(nodeModulesVolume);
-	ensureDockerVolume(pnpmStoreVolume);
-	ensureDockerVolume(pnpmRuntimeVolume);
+	ensureDockerVolume(nodeModulesVolume, userId, groupId);
+	ensureDockerVolume(pnpmStoreVolume, userId, groupId);
+	ensureDockerVolume(pnpmRuntimeVolume, userId, groupId);
 
 	const pnpm = "node /pnpm/runtime/node_modules/pnpm/bin/pnpm.mjs";
 	const installAndRun = [
-		"test -f /pnpm/runtime/node_modules/pnpm/bin/pnpm.mjs || npm install --prefix /pnpm/runtime --ignore-scripts --no-save --no-package-lock pnpm@12.25.1",
+		"test -f /pnpm/runtime/node_modules/pnpm/bin/pnpm.mjs || npm install --prefix /pnpm/runtime --ignore-scripts --no-save --no-package-lock --cache /tmp/pnpm-npm-cache pnpm@12.25.1",
 		`${pnpm} install --frozen-lockfile --store-dir /pnpm/store`,
 		`${pnpm} run ${packageScripts[action]}`,
 	].join(" && ");
@@ -87,7 +93,7 @@ function runInDocker() {
 		"--rm",
 		"--platform=linux/arm64",
 		"--user",
-		"1001:1001",
+		`${userId}:${groupId}`,
 		"--volume",
 		`${repositoryRoot}:/workspace`,
 		"--volume",
