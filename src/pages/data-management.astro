@@ -2,6 +2,8 @@
 import { getCertificationList } from "../certifications/index";
 import AppShell from "../components/AppShell.astro";
 import Layout from "../layouts/Layout.astro";
+import "../styles/tokens.css";
+import "../styles/quiz.css";
 
 const certifications = await getCertificationList();
 const certificationIds = certifications.map(({ slug }) => slug);
@@ -442,6 +444,11 @@ const certificationIds = certifications.map(({ slug }) => slug);
 }
 
 @media (max-width: 720px) {
+	.dataHeader {
+		align-items: stretch;
+		flex-direction: column;
+	}
+
 	.dataGrid {
 		grid-template-columns: 1fr;
 	}

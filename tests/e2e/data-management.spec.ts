@@ -3,6 +3,18 @@ import { expect, type Page, test } from "@playwright/test";
 
 const DATA_MANAGEMENT_URL = "/practice-lab/data-management/";
 
+test("uses the shared application shell layout", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto(DATA_MANAGEMENT_URL);
+	await expect(page.locator(".pl-shell")).toHaveCSS("display", "grid");
+});
+
+test("stacks the data management introduction on narrow screens", async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto(DATA_MANAGEMENT_URL);
+	await expect(page.locator(".dataHeader")).toHaveCSS("flex-direction", "column");
+});
+
 declare global {
 	interface Window {
 		__releaseBackupFileText?: () => void;

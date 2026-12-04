@@ -150,6 +150,7 @@ test("shows an accessible empty progress dashboard and responsive visual evidenc
 
 	await page.setViewportSize({ width: 390, height: 844 });
 	await expect(page.getByRole("heading", { level: 1, name: "My Progress" })).toBeVisible();
+	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 	await testInfo.attach("my-progress-mobile.png", {
 		body: await page.screenshot({ fullPage: true }),
 		contentType: "image/png",
