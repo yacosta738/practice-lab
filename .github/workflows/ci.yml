@@ -223,7 +223,7 @@ jobs:
         run: node /tmp/pnpm-runtime/node_modules/pnpm/bin/pnpm.mjs run test:diagrams
 
       - name: Run axe accessibility audit
-        run: node /tmp/pnpm-runtime/node_modules/pnpm/bin/pnpm.mjs run test:a11y
+        run: PATH="/tmp/pnpm-runtime/node_modules/.bin:$PATH" node /tmp/pnpm-runtime/node_modules/pnpm/bin/pnpm.mjs run test:a11y
         env:
           ISSUE_62_BASELINE_URL: https://project-lab-git-fix-issue-62-accessible-se-7e7127-yuniel-acosta.vercel.app
           ISSUE_62_BASELINE_REVISION: aa32145650899d33992e94f4d368c4eb62f69ad6
