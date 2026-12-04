@@ -231,14 +231,24 @@ function svgMismatchSummary(generatedSvg: string, versionedSvg: string): string 
 	) {
 		mismatchIndex += 1;
 	}
-	const contextStart = Math.max(0, mismatchIndex - 40);
-	const contextEnd = mismatchIndex + 80;
-	const context = (svg: string) =>
+	let commonSuffixLength = 0;
+	while (
+		commonSuffixLength < sharedLength &&
+		generatedSvg[generatedSvg.length - commonSuffixLength - 1] ===
+			versionedSvg[versionedSvg.length - commonSuffixLength - 1]
+	) {
+		commonSuffixLength += 1;
+	}
+	const context = (svg: string, index: number) =>
 		JSON.stringify(
-			svg.slice(contextStart, contextEnd).replace(/[A-Za-z0-9+/]{40,}={0,2}/g, "[base64 redacted]"),
+			svg
+				.slice(Math.max(0, index - 40), index + 80)
+				.replace(/[A-Za-z0-9+/]{40,}={0,2}/g, "[base64 redacted]"),
 		);
+	const generatedLastDifference = generatedSvg.length - commonSuffixLength;
+	const versionedLastDifference = versionedSvg.length - commonSuffixLength;
 
-	return `first differing character ${mismatchIndex}; generated length ${generatedSvg.length}; versioned length ${versionedSvg.length}; generated context ${context(generatedSvg)}; versioned context ${context(versionedSvg)}`;
+	return `first differing character ${mismatchIndex}; common suffix length ${commonSuffixLength}; generated length ${generatedSvg.length}; versioned length ${versionedSvg.length}; generated first context ${context(generatedSvg, mismatchIndex)}; versioned first context ${context(versionedSvg, mismatchIndex)}; generated last context ${context(generatedSvg, generatedLastDifference)}; versioned last context ${context(versionedSvg, versionedLastDifference)}`;
 }
 
 export async function verifyLearningDiagramSvgs({
