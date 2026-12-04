@@ -7,7 +7,7 @@ domain: D2
 domain_name: Applications and Integration
 status: study-synthesis
 source_kind: official-blueprint-and-documentation
-updated: '2026-11-15'
+updated: '2026-12-04'
 tags:
 - certification/ccdv-f
 - domain/applications-integration
@@ -35,6 +35,8 @@ tags:
 
 - Taking the first text block as the entire response loses later blocks.
 - A max-token stop can leave partial data; truncation is not successful completion.
+- For an interrupted event stream, use [Streaming SSE and Recovery](../streaming-sse-and-recovery/)
+  rather than duplicating its recovery guidance here.
 
 ## Check your understanding
 

@@ -1,0 +1,356 @@
+---
+import { base } from "../../lib/base";
+import type { LearningDiagram, LearningSource } from "../../lib/learning-diagrams";
+
+interface Props {
+	diagram: LearningDiagram;
+	sources: readonly LearningSource[];
+}
+
+const { diagram, sources } = Astro.props;
+const svgPath = `${base}learning-diagrams/${diagram.id}.svg`;
+const darkSvgPath = `${base}learning-diagrams/${diagram.id}-dark.svg`;
+const dialogScriptPath = `${base}learning-diagram-dialog.js`;
+const dialogId = `learning-diagram-dialog-${diagram.id}`;
+const dialogTitleId = `${dialogId}-title`;
+const dialogDescriptionId = `${dialogId}-description`;
+---
+
+<section
+	class="learningDiagram"
+	lang="es"
+	translate="no"
+	aria-labelledby={`${dialogId}-section-title`}
+>
+	<h2 class="learningDiagramSectionTitle" id={`${dialogId}-section-title`}>{diagram.title}</h2>
+	<figure>
+		<div class="learningDiagramVisual">
+			<img
+				class="learningDiagramImage learningDiagramImage--light"
+				src={svgPath}
+				alt={diagram.textAlternative}
+				width={diagram.imageWidth}
+				height={diagram.imageHeight}
+				decoding="async"
+				loading="lazy"
+			>
+			<img
+				class="learningDiagramImage learningDiagramImage--dark"
+				src={darkSvgPath}
+				alt={diagram.textAlternative}
+				width={diagram.imageWidth}
+				height={diagram.imageHeight}
+				decoding="async"
+				loading="lazy"
+			>
+			<button
+				type="button"
+				class="learningDiagramExpand"
+				aria-haspopup="dialog"
+				aria-controls={dialogId}
+				data-learning-diagram-open
+			>
+				Ampliar diagrama
+			</button>
+		</div>
+		<figcaption>
+			<p>{diagram.description}</p>
+			<p class="learningDiagramObjectives">
+				<strong>Objetivo(s):</strong> {diagram.learningObjectives.join(", ")}
+			</p>
+			<details class="learningDiagramDetails">
+				<summary>Leer la descripción textual</summary>
+				<p>{diagram.textAlternative}</p>
+			</details>
+			<details class="learningDiagramDetails">
+				<summary>Aprendizajes clave</summary>
+				<ul>
+					{diagram.keyTakeaways.map((takeaway) => <li>{takeaway}</li>)}
+				</ul>
+			</details>
+			<details class="learningDiagramDetails">
+				<summary>Errores frecuentes</summary>
+				<ul>
+					{diagram.commonMistakes.map((mistake) => <li>{mistake}</li>)}
+				</ul>
+			</details>
+			<ul class="learningDiagramSources" aria-label="Fuentes consultadas">
+				{sources.map((source) => (
+					<li>
+						<a href={source.url} target="_blank" rel="noopener noreferrer">
+							{source.title}
+						</a>
+					</li>
+				))}
+			</ul>
+		</figcaption>
+	</figure>
+	<section class="learningDiagramExercise" aria-labelledby={`${dialogId}-exercise-title`}>
+		<h3 id={`${dialogId}-exercise-title`}>Recuerdo activo</h3>
+		<p><strong>Escenario:</strong> {diagram.activeRecall.scenario}</p>
+		<p><strong>Pregunta:</strong> {diagram.activeRecall.question}</p>
+		<details class="learningDiagramDetails">
+			<summary>Revelar respuesta y razonamiento</summary>
+			<p><strong>Respuesta:</strong> {diagram.activeRecall.answer}</p>
+			<p><strong>Razonamiento:</strong> {diagram.activeRecall.reasoning}</p>
+		</details>
+	</section>
+	<dialog
+		id={dialogId}
+		class="learningDiagramDialog"
+		lang="es"
+		translate="no"
+		aria-labelledby={dialogTitleId}
+		aria-describedby={dialogDescriptionId}
+	>
+		<div class="learningDiagramDialogHeader">
+			<h2 id={dialogTitleId}>Diagrama ampliado: {diagram.title}</h2>
+			<form method="dialog">
+				<button type="submit" class="learningDiagramClose" autofocus>Cerrar ampliación</button>
+			</form>
+		</div>
+		<a class="learningDiagramDialogCanvas" href={svgPath} target="_blank" rel="noopener noreferrer">
+			<img
+				class="learningDiagramImage learningDiagramImage--light"
+				src={svgPath}
+				alt=""
+				width={diagram.imageWidth}
+				height={diagram.imageHeight}
+				decoding="async"
+				loading="lazy"
+			>
+			<img
+				class="learningDiagramImage learningDiagramImage--dark"
+				src={darkSvgPath}
+				alt=""
+				width={diagram.imageWidth}
+				height={diagram.imageHeight}
+				decoding="async"
+				loading="lazy"
+			>
+			<span class="learningDiagramCanvasLabel">Abrir el SVG original en una pestaña nueva</span>
+		</a>
+		<p id={dialogDescriptionId}>{diagram.textAlternative}</p>
+	</dialog>
+</section>
+
+<script is:inline src={dialogScriptPath} defer></script>
+
+<style is:inline>
+.learningDiagram {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	margin: 32px 0;
+	padding: 20px;
+}
+
+.learningDiagramSectionTitle,
+.learningDiagramDialog h2 {
+	color: var(--ink);
+	font-size: var(--fs-section);
+	margin: 0 0 12px;
+}
+
+.learningDiagram figure {
+	margin: 0;
+}
+
+.learningDiagramVisual {
+	position: relative;
+}
+
+.learningDiagramImage {
+	display: block;
+	height: auto;
+	margin: 0 auto;
+	max-width: 100%;
+	width: 100%;
+}
+
+.learningDiagramImage--dark {
+	display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+	.learningDiagramImage--light {
+		display: none;
+	}
+
+	.learningDiagramImage--dark {
+		display: block;
+	}
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .learningDiagramImage--light {
+	display: none;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .learningDiagramImage--dark {
+	display: block;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .learningDiagramImage--light {
+	display: block;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .learningDiagramImage--dark {
+	display: none;
+}
+
+.learningDiagramExpand,
+.learningDiagramClose {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	color: var(--ink);
+	cursor: pointer;
+	font: inherit;
+	padding: 8px 12px;
+}
+
+.learningDiagramExpand {
+	margin-top: 12px;
+}
+
+.learningDiagramExpand:hover,
+.learningDiagramClose:hover {
+	background: var(--raised);
+}
+
+.learningDiagramDetails summary {
+	color: var(--ink);
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.learningDiagramExpand:focus-visible,
+.learningDiagramClose:focus-visible,
+.learningDiagramDetails summary:focus-visible {
+	outline: 3px solid var(--info);
+	outline-offset: 3px;
+}
+
+.learningDiagram figcaption,
+.learningDiagramExercise {
+	border-top: 1px solid var(--border);
+	color: var(--ink-secondary);
+	font-size: var(--fs-small);
+	margin-top: 16px;
+	padding-top: 16px;
+}
+
+.learningDiagramExercise p,
+.learningDiagramDialog p,
+.learningDiagram figcaption p {
+	margin: 8px 0;
+}
+
+.learningDiagramObjectives strong,
+.learningDiagramExercise strong {
+	color: var(--ink);
+}
+
+.learningDiagramDetails {
+	margin-top: 12px;
+}
+
+.learningDiagramDetails ul,
+.learningDiagramSources {
+	margin: 8px 0 0;
+	padding-left: 20px;
+}
+
+.learningDiagramSources a {
+	color: var(--link-on-feedback);
+}
+
+.learningDiagramExercise h3 {
+	color: var(--ink);
+	font-size: var(--fs-small);
+	margin: 0 0 8px;
+}
+
+.learningDiagramDialog {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	color: var(--ink-secondary);
+	max-height: 90dvh;
+	max-width: min(96vw, 1100px);
+	overflow: auto;
+	overscroll-behavior: contain;
+	padding: 20px;
+	width: calc(100% - 40px);
+}
+
+.learningDiagramDialog::backdrop {
+	background: rgb(0 0 0 / 65%);
+	overflow: hidden;
+	overscroll-behavior: contain;
+}
+
+.learningDiagramDialog:modal {
+	overscroll-behavior: contain;
+}
+
+.learningDiagramDialogHeader {
+	align-items: start;
+	display: flex;
+	gap: 16px;
+	justify-content: space-between;
+}
+
+.learningDiagramDialogHeader form {
+	flex: 0 0 auto;
+}
+
+.learningDiagramDialogCanvas {
+	display: block;
+	max-width: 100%;
+	overflow: auto;
+	overscroll-behavior: contain;
+}
+
+.learningDiagramDialogCanvas:focus-visible {
+	outline: 3px solid var(--info);
+	outline-offset: 3px;
+}
+
+.learningDiagramDialogCanvas .learningDiagramImage {
+	height: auto;
+	max-height: none;
+	max-width: none;
+	width: auto;
+}
+
+.learningDiagramCanvasLabel {
+	color: var(--link-on-feedback);
+	display: block;
+	font-size: var(--fs-small);
+	margin-top: 8px;
+}
+
+@media (max-width: 520px) {
+	.learningDiagram {
+		padding: 14px;
+	}
+
+	.learningDiagramDialog {
+		padding: 14px;
+		width: calc(100% - 28px);
+	}
+
+	.learningDiagramDialogHeader {
+		flex-direction: column;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.learningDiagramDialog,
+	.learningDiagramDialog::backdrop {
+		animation: none;
+		transition: none;
+	}
+}
+</style>

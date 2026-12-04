@@ -5,7 +5,9 @@ certification: CCDV-F
 domain: D7
 status: study-synthesis
 source_kind: original-study-synthesis
-updated: '2026-11-24'
+updated: '2026-12-04'
+learningDiagrams:
+  - ccdv-f-trust-boundary-action-cycle
 tags:
 - certification/ccdv-f
 - domain/security-safety

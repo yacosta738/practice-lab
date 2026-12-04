@@ -4,6 +4,7 @@ overrides:
 allowBuilds:
   esbuild: true
   lefthook: true
+  puppeteer: false
 # Project-level pnpm settings (pnpm v10+ reads them from this file,
 # not from .npmrc).
 #
