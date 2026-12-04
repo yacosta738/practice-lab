@@ -222,6 +222,25 @@ export async function buildLearningDiagramSvgs({
 	}
 }
 
+function svgMismatchSummary(generatedSvg: string, versionedSvg: string): string {
+	const sharedLength = Math.min(generatedSvg.length, versionedSvg.length);
+	let mismatchIndex = 0;
+	while (
+		mismatchIndex < sharedLength &&
+		generatedSvg[mismatchIndex] === versionedSvg[mismatchIndex]
+	) {
+		mismatchIndex += 1;
+	}
+	const contextStart = Math.max(0, mismatchIndex - 40);
+	const contextEnd = mismatchIndex + 80;
+	const context = (svg: string) =>
+		JSON.stringify(
+			svg.slice(contextStart, contextEnd).replace(/[A-Za-z0-9+/]{40,}={0,2}/g, "[base64 redacted]"),
+		);
+
+	return `first differing character ${mismatchIndex}; generated length ${generatedSvg.length}; versioned length ${versionedSvg.length}; generated context ${context(generatedSvg)}; versioned context ${context(versionedSvg)}`;
+}
+
 export async function verifyLearningDiagramSvgs({
 	diagrams,
 	sources,
@@ -266,7 +285,7 @@ export async function verifyLearningDiagramSvgs({
 			}
 			if (generatedSvg !== versionedSvg) {
 				throw new Error(
-					`Versioned learning diagram SVG "${fileName}" is stale. Regenerate it with the pinned Mermaid CLI.`,
+					`Versioned learning diagram SVG "${fileName}" is stale (${svgMismatchSummary(generatedSvg, versionedSvg)}). Regenerate it with the pinned Mermaid CLI.`,
 				);
 			}
 		}
