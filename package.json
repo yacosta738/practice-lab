@@ -52,7 +52,7 @@
 		"@commitlint/cli": "21.3.0",
 		"@commitlint/config-conventional": "21.3.0",
 		"@mermaid-js/mermaid-cli": "12.2.0",
-		"@playwright/test": "1.65.1",
+		"@playwright/test": "1.65.2",
 		"@types/node": "26.6.11",
 		"acorn": "8.19.0",
 		"entities": "9.0.0",
