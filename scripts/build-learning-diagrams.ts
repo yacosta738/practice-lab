@@ -260,7 +260,7 @@ export async function verifyLearningDiagramSvgs({
 				Math.round(dimensions.height) !== diagram.imageHeight
 			) {
 				throw new Error(
-					`Generated SVG dimensions for diagram "${diagram.id}" do not match the registry.`,
+					`Generated SVG dimensions for diagram "${diagram.id}" do not match the registry (generated ${Math.round(dimensions.width)}×${Math.round(dimensions.height)}, raw ${dimensions.width}×${dimensions.height}; expected ${diagram.imageWidth}×${diagram.imageHeight}).`,
 				);
 			}
 			if (generatedSvg !== versionedSvg) {
