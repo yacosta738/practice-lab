@@ -1,0 +1,51 @@
+---
+interface Props {
+	target: string;
+	source?: "en" | "es";
+	selector?: string;
+}
+
+const { target, source = "en", selector }: Props = Astro.props;
+const targetLanguage = source === "es" ? "en" : "es";
+---
+
+<div
+	class="pl-translation"
+	data-translation-control
+	data-translation-target={target}
+	data-source-language={source}
+	data-target-language={targetLanguage}
+	data-translation-selector={selector}
+	hidden
+>
+	<button type="button" class="ghost small" aria-controls={target}>
+		{targetLanguage === "es" ? "Traducir al español" : "Translate to English"}
+	</button>
+	<p class="small muted" role="status" data-translation-status></p>
+</div>
+
+<style>
+.pl-translation:not([hidden]) {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	margin-block: 0.75rem;
+}
+
+.pl-translation p {
+	margin: 0;
+}
+
+.pl-translation p:empty {
+	display: none;
+}
+</style>
+
+<script>
+import { mountTranslationControl } from "../lib/translation/translation-control";
+
+for (const control of document.querySelectorAll<HTMLElement>("[data-translation-control]")) {
+	void mountTranslationControl(control);
+}
+</script>

@@ -2,6 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import { getCollection, render } from "astro:content";
 import OfficialWeightNotice from "../../../components/study/OfficialWeightNotice.astro";
+import TranslationControl from "../../../components/TranslationControl.astro";
 import StudyLayout from "../../../layouts/StudyLayout.astro";
 import { base } from "../../../lib/base";
 import {
@@ -72,6 +73,7 @@ export async function getStaticPaths() {
 const { cert, section, note, entry, prev, next }: NotePageProps = Astro.props;
 
 const { Content, headings } = await render(entry);
+const sourceLanguage = entry.data.language ?? "en";
 
 const toc = headings.filter((heading) => heading.depth === 2);
 
@@ -151,7 +153,10 @@ const studyClientData = JSON.stringify({
 				</div>
 				<p id="note-progress-error" class="studyProgressError" role="alert" hidden></p>
 			</section>
-			<div id="study-reading-content">
+			{(sourceLanguage === "en" || sourceLanguage === "es") && (
+				<TranslationControl target="study-reading-content" source={sourceLanguage} />
+			)}
+			<div id="study-reading-content" lang={sourceLanguage}>
 				<Content />
 			</div>
 			<div class="studyPracticeCta">
