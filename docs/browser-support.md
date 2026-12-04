@@ -27,6 +27,14 @@ progressive enhancements rather than baseline requirements. Keep their feature d
 conditional polyfills, and rendering fallbacks unless browser testing demonstrates that a path can
 be retired safely.
 
+Practice Lab can translate the current question or rendered study-note text with Chrome's
+[on-device Translator](https://developer.chrome.com/docs/ai/translate-on-device).
+The feature is offered only when the actual browser and language pair are supported. It may
+download a language pack after an explicit click. It does not send study content to a remote
+translation service, change the exam answer key or clock, or store translated copies. Use
+**Show original** to compare technical wording. Notes default to English; declare
+`language: es` in the Markdown frontmatter when the source is Spanish.
+
 ## Verification
 
 Playwright runs the E2E suite against its installed Chromium, Firefox, and WebKit engines. Those are
