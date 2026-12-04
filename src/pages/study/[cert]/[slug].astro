@@ -335,7 +335,7 @@ function scheduleAnchor(anchor: string): void {
 function trackReadingPosition(): void {
 	const headings = [
 		...document.querySelectorAll<HTMLElement>(
-			"#study-reading-content h2[id], #study-reading-content h3[id]",
+			"#study-reading-content :is(h2, h3)[id]:not(dialog *)",
 		),
 	];
 	if (!headings.length || typeof IntersectionObserver === "undefined") return;

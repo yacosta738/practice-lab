@@ -240,7 +240,7 @@ export const LEARNING_DIAGRAMS: readonly LearningDiagram[] = [
 		notePath: "ccdv-f/08-tools-and-mcps/mcp-transport-and-authorization",
 		learningObjectives: ["8.2", "7.4"],
 		textAlternative:
-			"Para stdio, el cliente inicia un proceso local y envía mensajes JSON-RPC por stdin/stdout; los diagnósticos van por stderr y no se usa el perfil de autorización HTTP. Para Streamable HTTP, el cliente envía solicitudes al servidor HTTP y recibe JSON o SSE. MCP permite que la autorización sea opcional. Si el servidor usa el perfil OAuth de autorización HTTP, envía el bearer token en Authorization, valida el token y su audiencia/vínculo con el recurso destinado, y autoriza cada operación antes de ejecutarla; un token inválido o una operación no permitida se rechaza. Esto no hace de OAuth un requisito de todo MCP.",
+			"Para stdio, el cliente inicia un proceso local y envía mensajes JSON-RPC por stdin/stdout; los diagnósticos van por stderr y no se usa el perfil de autorización HTTP. Para Streamable HTTP, el cliente envía solicitudes al servidor HTTP y recibe JSON o SSE. Si se usa el perfil opcional de autorización HTTP con OAuth, el cliente envía el token de tipo Bearer en el encabezado Authorization. El servidor valida el token y comprueba que esté destinado al recurso correcto, y autoriza cada operación antes de ejecutarla. El servidor rechaza los tokens inválidos y las operaciones no permitidas. Esto no hace de OAuth un requisito de todo MCP.",
 		activeRecall: {
 			scenario:
 				"Una integración local inicia un servidor MCP como subproceso. Otra integración usa un servidor remoto HTTP y habilita el perfil opcional OAuth; el token válido fue emitido para otro recurso.",
