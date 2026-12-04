@@ -150,6 +150,7 @@ export async function buildLearningDiagramSvgs({
 		await writeFile(
 			mermaidConfigPath,
 			JSON.stringify({
+				fontFamily: "Recursive Variable",
 				securityLevel: "strict",
 				startOnLoad: false,
 				deterministicIds: true,

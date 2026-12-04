@@ -109,8 +109,8 @@ export const LEARNING_DIAGRAMS: readonly LearningDiagram[] = [
 		title: "Árbol para elegir un runtime de agente",
 		description:
 			"Compara control del bucle, obligaciones operativas y límites de datos y despliegue; la elección depende del contexto.",
-		imageWidth: 673,
-		imageHeight: 1832,
+		imageWidth: 697,
+		imageHeight: 1952,
 		notePath: "ccdv-f/01-agents-and-workflows/agent-sdk-and-deployment-choices",
 		learningObjectives: ["1.2"],
 		textAlternative:
@@ -169,7 +169,7 @@ export const LEARNING_DIAGRAMS: readonly LearningDiagram[] = [
 		title: "De entrada no confiable a acción externa",
 		description:
 			"La política determinista autoriza parámetros concretos antes del efecto externo; la aprobación humana se aplica cuando la política la exige.",
-		imageWidth: 2683,
+		imageWidth: 2711,
 		imageHeight: 376,
 		notePath: "ccdv-f/07-security-and-safety/security-and-safety-workshop",
 		learningObjectives: ["7.1", "7.2"],
@@ -235,8 +235,8 @@ export const LEARNING_DIAGRAMS: readonly LearningDiagram[] = [
 		title: "Transportes MCP y autorización HTTP opcional",
 		description:
 			"Distingue comunicación local por stdio de Streamable HTTP y delimita OAuth al perfil opcional de autorización HTTP.",
-		imageWidth: 2095,
-		imageHeight: 657,
+		imageWidth: 2129,
+		imageHeight: 693,
 		notePath: "ccdv-f/08-tools-and-mcps/mcp-transport-and-authorization",
 		learningObjectives: ["8.2", "7.4"],
 		textAlternative:

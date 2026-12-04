@@ -209,6 +209,8 @@ describe("learning diagram SVG generation", () => {
 					const svgRoot = svg.match(/<svg\b[^>]*>/i)?.[0];
 					expect(svgRoot).toMatch(/\bwidth="\d+(?:\.\d+)?"/);
 					expect(svgRoot).toMatch(/\bheight="\d+(?:\.\d+)?"/);
+					expect(svg).toContain("Recursive Variable");
+					expect(svg).toContain("SIL OPEN FONT LICENSE Version 1.1");
 					expect(svg).not.toMatch(/<script\b|\son[a-z][\w:-]*\s*=|javascript:/i);
 				}
 			}
