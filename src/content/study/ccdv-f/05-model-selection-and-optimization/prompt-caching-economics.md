@@ -51,7 +51,7 @@ area:** [D5 - Model Selection and Optimization MOC](../d5-model-selection-and-op
 - **Provenance:** author-written engineering synthesis aligned to exam guide objectives; this is
   **not** a transcript or hidden Skilljar lesson.
 - **Primary references:**
-    - [guide](/study/ccdv-f/ccdv-f-exam-guide.pdf)
+    - [guide](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf)
     - [caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
     - [context-tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context)
 - **Check currency:** model options, pricing, API flags, release-specific behavior and runtime

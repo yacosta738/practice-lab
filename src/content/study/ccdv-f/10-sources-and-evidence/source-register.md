@@ -34,7 +34,7 @@ study synthesis, not a global verification claim.
 ## Certification and course sources
 
 - **Official CCDV-F Exam
-  Guide:** [PDF](/study/ccdv-f/ccdv-f-exam-guide.pdf) —
+  Guide:** [PDF](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf) —
   **Evidence: content-reviewed.** It specifies 53 items, 120 minutes, a 720 scaled cut score, eight
   domains, and detailed objectives. Also available as the existing PDF in the parent folder; do not
   duplicate its bytes.

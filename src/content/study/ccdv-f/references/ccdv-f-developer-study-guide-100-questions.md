@@ -14,7 +14,7 @@ course_access: public-syllabi-only; private-lessons-not-accessed
 > were written using the
 >
 >
-> public [CCDV-F Exam Guide v1.0](/study/ccdv-f/ccdv-f-exam-guide.pdf),
+> public [CCDV-F Exam Guide v1.0](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf),
 > public course curricula and primary-source documentation. The authenticated Skilljar videos,
 > transcripts and lessons were not available for extraction.
 
@@ -1190,22 +1190,22 @@ A team confuses Skills, custom tools and MCP. Which TWO statements are correct? 
   it. [Anthropic — Building effective agents](https://www.anthropic.com/engineering/building-effective-agents).
 - **D1.08 — A, B.** Bounded turns/cost and explicit recovery/termination behavior prevent infinite
   loops and uncontrolled
-  spend. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  spend. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 - **D1.09 — B.** High-impact side effects require enforced permissions and a human-in-the-loop
   checkpoint, not model
-  self-certification. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  self-certification. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 - **D1.10 — B.** Subagents run with separate context and can return concise results, preserving the
   parent context budget. [Claude Code — Subagents](https://code.claude.com/docs/en/sub-agents).
 - **D1.11 — B.** Clear task contracts improve delegation, reduce rework, and make outputs
   auditable. [Claude Code — Subagents](https://code.claude.com/docs/en/sub-agents).
 - **D1.12 — B.** A runtime hook can enforce deterministic policy independently of model-generated
-  text. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  text. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 - **D1.13 — B.** Conversation context is not durable application memory; persist authorized data and
   retrieve
-  selectively. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  selectively. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 - **D1.14 — A, B.** Hosting trades operational convenience against control, policy, integration, and
   deployment
-  requirements. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  requirements. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 - **D1.15 — B.** Step-level traces distinguish retrieval failures, incorrect tool dispatch, and
   model interpretation
   problems. [Claude Platform — Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests).
@@ -1285,23 +1285,23 @@ A team confuses Skills, custom tools and MCP. Which TWO statements are correct? 
   requests. [Claude Platform — Files API](https://platform.claude.com/docs/en/build-with-claude/files).
 - **D2.27 — B.** External content is data, not authority. Keep source boundaries and enforce action
   policy outside the
-  model. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  model. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 - **D2.28 — B.** Scope conversation context and stored state by user, tenant and task to prevent
   information
-  mixing. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  mixing. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 - **D2.29 — A, B.** Reproducibility depends on versioned prompts, model selection, configuration and
   comparable evaluation
-  evidence. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  evidence. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 - **D2.30 — B.** Project settings can be committed for team-wide defaults, while local settings and
   credentials remain private. [Claude Code — Settings](https://code.claude.com/docs/en/settings).
 - **D2.31 — B.** Treat model selection as a versioned dependency with compatibility tests and an
   upgrade
-  strategy. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  strategy. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 - **D2.32 — B.** Generated code needs the same engineering checks and ownership as human-authored
-  code. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  code. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 - **D2.33 — B.** Separate provider-specific mechanics behind an application boundary so retries,
   observability and upgrades remain
-  controlled. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  controlled. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 
 ### D3 · Claude Code
 
@@ -1312,7 +1312,7 @@ A team confuses Skills, custom tools and MCP. Which TWO statements are correct? 
   needed. [Claude Code — Skills](https://code.claude.com/docs/en/skills).
 - **D3.03 — A.** Claude Code supports non-interactive workflows; use bounded permissions, outputs
   and normal CI
-  safeguards. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  safeguards. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 
 ### D4 · Eval, Testing, and Debugging
 
@@ -1321,7 +1321,7 @@ A team confuses Skills, custom tools and MCP. Which TWO statements are correct? 
   impression. [Claude Platform — Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests).
 - **D4.02 — A.** Tracing each step distinguishes a bad source/tool invocation from incorrect
   reasoning over a correct tool
-  result. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  result. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 - **D4.03 — A, B.** Rubrics, representative datasets and human calibration reduce grading drift and
   blind
   spots. [Claude Platform — Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests).
@@ -1329,12 +1329,12 @@ A team confuses Skills, custom tools and MCP. Which TWO statements are correct? 
 ### D5 · Model Selection and Optimization
 
 - **D5.01 — A.** LLMs predict token sequences under a sampling process; repeated calls need not be
-  text-identical. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  text-identical. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 - **D5.02 — B.** Tokens are model processing units, not interchangeable with words; input context
   and output have
-  budgets. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  budgets. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 - **D5.03 — B.** The context window is a finite working budget spanning the relevant request
-  content. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  content. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 - **D5.04 — A.** Lower randomness can help repeatability but cannot replace evaluation, constraints
   and business
   validation. [Claude Platform — Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests).
@@ -1371,7 +1371,7 @@ A team confuses Skills, custom tools and MCP. Which TWO statements are correct? 
   quality. [Claude Platform — Optimizing for cost and intelligence](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence).
 - **D5.16 — A.** Model migrations can change behavior and accepted parameters; test compatibility
   and task quality before
-  rollout. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  rollout. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 - **D5.17 — A.** Reasoning effort is not a correctness guarantee; observable behavior, source data
   and tests are stronger
   evidence. [Claude Platform — Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests).
@@ -1391,47 +1391,47 @@ A team confuses Skills, custom tools and MCP. Which TWO statements are correct? 
   tests. [Claude Platform — Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview).
 - **D6.05 — A, B.** Context engineering removes low-value content and preserves the information
   required for the next
-  decision. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  decision. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 - **D6.06 — A.** Externalizing durable task state helps survive compaction or new sessions without
   preserving all conversation
-  noise. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  noise. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 - **D6.07 — A.** Context-isolated subagents can return focused findings, keeping the parent context
   relevant. [Claude Code — Subagents](https://code.claude.com/docs/en/sub-agents).
 - **D6.08 — A.** More context is not automatically better; selecting relevant information is core to
   reliable context
-  engineering. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  engineering. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 - **D6.09 — A, B.** Structured generation helps shape conformance; business correctness and
   permissions remain application
   responsibilities. [Claude Platform — Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs).
 - **D6.10 — A.** A citation is only a pointer; factual claims still need validation against the
   underlying
-  source. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  source. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 - **D6.11 — A.** Untrusted content can contain prompt-injection attempts. Instructions should not be
   promoted into authority based on their location in retrieved
-  text. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  text. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 
 ### D7 · Security and Safety
 
 - **D7.01 — A.** Prompt injection is an input-boundary and tool-authorization problem; enforce
   controls outside the generated
-  text. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  text. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 - **D7.02 — A.** Least privilege limits the impact of a compromised workflow or malicious
-  instruction. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  instruction. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 - **D7.03 — A.** Use enforceable permission gates and human approval for high-risk operations, not
   instructions
-  alone. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  alone. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 - **D7.04 — A.** A before-tool hook can prevent execution; a hook that runs afterward cannot undo
   side effects. [Claude Code — Hooks](https://code.claude.com/docs/en/hooks).
 - **D7.05 — A.** Credentials need secret storage, rotation and least-privilege access—not repository
-  documentation. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  documentation. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 - **D7.06 — A, B.** Minimization, access control, logging discipline and retention reduce privacy
   exposure across the AI
-  pipeline. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  pipeline. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 - **D7.07 — A.** The tool/API server must enforce authorization; model instructions cannot be
   trusted for access
   control. [MCP — Authorization specification 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization).
 - **D7.08 — A.** Safe deployment relies on defense in depth across the model and the execution
-  environment. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  environment. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 
 ### D8 · Tools and MCPs
 
@@ -1457,7 +1457,7 @@ A team confuses Skills, custom tools and MCP. Which TWO statements are correct? 
   TLS. [MCP — Authorization specification 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization).
 - **D8.09 — A.** MCP creates reusable integrations across compliant clients, independent of any
   single application's
-  prompts. [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
+  prompts. [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 - **D8.10 — A, B.** Skills organize guidance; tools connect to executable behavior; MCP standardizes
   remote/local capability discovery and
   transport. [Claude Code — Skills](https://code.claude.com/docs/en/skills).
@@ -1469,7 +1469,7 @@ the protected course lessons.
 
 -
 
-**guide:** [CCDV-F Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf)
+**guide:** [CCDV-F Exam Guide v1.0 (July 2026)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf)
 -
 **patterns:** [Anthropic — Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
 -

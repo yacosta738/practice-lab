@@ -17,7 +17,7 @@ carpeta.
 - [Tu nota de certificación](../claude-certified-developer/)
 - [Mapa de cobertura del curso](../ccdv-f-cobertura-de-skilljar/)
 - [Laboratorio integrador y criterios de comprobación](../ccdv-f-laboratorio-de-integracion/)
-- [Guía oficial del examen · sección 6](/study/ccdv-f/ccdv-f-exam-guide.pdf)
+- [Guía oficial del examen · sección 6](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf)
 - [Quiz ampliado de 122 preguntas](https://drive.google.com/file/d/10u7R2kSfiA6F2tQx-fB68gUAGrU73KTU/view)
 - [Banco anterior en Markdown](../ccdv-f-developer-study-guide-100-questions/)
 

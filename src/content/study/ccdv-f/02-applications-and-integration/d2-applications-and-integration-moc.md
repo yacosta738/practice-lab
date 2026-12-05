@@ -54,7 +54,7 @@ memorizing each interface in isolation.
 
 ## Sources
 
-- [Official exam guide](/study/ccdv-f/ccdv-f-exam-guide.pdf) —
+- [Official exam guide](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf) —
   objective labels and weights
 - [Foundations prep course](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations) —
   public curriculum

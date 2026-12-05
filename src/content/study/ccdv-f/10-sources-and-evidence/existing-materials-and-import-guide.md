@@ -35,7 +35,7 @@ tags:
 - [Interactive practice quiz HTML](https://drive.google.com/file/d/1ZEnvO9nZSFz61k3exGBMf1MMEISgzbHs/view)
   and [expanded quiz in Drive](https://drive.google.com/file/d/10u7R2kSfiA6F2tQx-fB68gUAGrU73KTU/view) —
   external assets, linked by URL rather than a nonexistent wikilink.
-- [Official Exam Guide PDF](/study/ccdv-f/ccdv-f-exam-guide.pdf) —
+- [Official Exam Guide PDF](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf) —
   original PDF remains in Drive (primary evidence).
 
 ## Guidance for moving or importing into an Obsidian vault

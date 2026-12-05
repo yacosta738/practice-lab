@@ -52,7 +52,7 @@ domain weight 14.7%).
 - **Provenance:** author-written engineering synthesis aligned to exam guide objectives; this is
   **not** a transcript or hidden Skilljar lesson.
 - **Primary references:**
-    - [guide](/study/ccdv-f/ccdv-f-exam-guide.pdf)
+    - [guide](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf)
     - [building-agents](https://www.anthropic.com/engineering/building-effective-agents)
     - [Claude Managed Agents overview](https://platform.claude.com/docs/en/managed-agents/overview)
     - [SDKs, CLI, and libraries](https://platform.claude.com/docs/en/cli-sdks-libraries/overview)

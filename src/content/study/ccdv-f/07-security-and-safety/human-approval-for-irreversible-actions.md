@@ -48,7 +48,7 @@ weight 8.1%).
 - **Provenance:** author-written engineering synthesis aligned to exam guide objectives; this is
   **not** a transcript or hidden Skilljar lesson.
 - **Primary references:**
-    - [guide](/study/ccdv-f/ccdv-f-exam-guide.pdf)
+    - [guide](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf)
     - [mcp-tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
 - **Check currency:** model options, pricing, API flags, release-specific behavior and runtime
   permissions can change after the source was read. See [Source Register](../source-register/).

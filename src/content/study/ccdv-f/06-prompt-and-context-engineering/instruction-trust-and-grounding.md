@@ -49,7 +49,7 @@ area:** [D6 - Prompt and Context Engineering MOC](../d6-prompt-and-context-engin
 - **Provenance:** author-written engineering synthesis aligned to exam guide objectives; this is
   **not** a transcript or hidden Skilljar lesson.
 - **Primary references:**
-    - [guide](/study/ccdv-f/ccdv-f-exam-guide.pdf)
+    - [guide](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf)
     - [client-tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
 - **Check currency:** model options, pricing, API flags, release-specific behavior and runtime
   permissions can change after the source was read. See [Source Register](../source-register/).
