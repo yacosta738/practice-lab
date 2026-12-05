@@ -202,7 +202,7 @@ jobs:
         github.event.pull_request.user.login != 'github-actions[bot]' ||
         github.triggering_actor != 'github-actions[bot]'
       }}
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     container:
       image: mcr.microsoft.com/playwright:v1.65.1-noble@sha256:56be08aca06bf736a928da2e3235a3b63ef71ee97313beb18c6019fea791aba4
       options: --user 1001:1001
