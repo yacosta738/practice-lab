@@ -50,7 +50,7 @@ weight 8.1%).
 - **Provenance:** author-written engineering synthesis aligned to exam guide objectives; this is
   **not** a transcript or hidden Skilljar lesson.
 - **Primary references:**
-    - [guide](https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view)
+    - [guide](/study/ccdv-f/ccdv-f-exam-guide.pdf)
     - [Anthropic Research: How we contain Claude](https://www.anthropic.com/research/how-we-contain-claude) —
       selected public search excerpts only; see [Source Register](../source-register/) for access
       limits.

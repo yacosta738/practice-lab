@@ -48,7 +48,7 @@ detects completion or exhaustion.
 
 ## Sources
 
-- [Official exam guide](https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view) —
+- [Official exam guide](/study/ccdv-f/ccdv-f-exam-guide.pdf) —
   objective labels and weights
 - [Foundations prep course](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations) —
   public curriculum

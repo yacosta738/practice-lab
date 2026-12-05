@@ -163,7 +163,7 @@ contenido de cada clase:
 
 ## Peso oficial del examen CCDV-F
 
-La [guía de examen v1.0, julio 2026](https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view)
+La [guía de examen v1.0, julio 2026](/study/ccdv-f/ccdv-f-exam-guide.pdf)
 especifica **53 preguntas, 120 minutos y aprobado escalado 720/1000**, con estos dominios:
 
 | Dominio                          |  Peso |
@@ -197,4 +197,4 @@ LLM compensa conocer la semántica exacta de las interfaces de Anthropic.
 - https://anthropic-partners.skilljar.com/path/claude-developer
 - https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations
 - https://academy.claude.com/tutorials/choosing-the-right-claude-model
-- https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view
+- /study/ccdv-f/ccdv-f-exam-guide.pdf

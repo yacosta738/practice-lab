@@ -12,7 +12,7 @@ tags:
 ---
 
 >
-**Authority:** [Claude Certified Developer – Foundations Exam Guide, v1.0, July 2026](https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view).
+**Authority:** [Claude Certified Developer – Foundations Exam Guide, v1.0, July 2026](/study/ccdv-f/ccdv-f-exam-guide.pdf).
 **53 questions**, **120 minutes**, **scaled passing score 720/1,000**. Scaled passing score is
 **not** equivalent to 72% raw accuracy. Practice test scores are diagnostic, not official pass
 predictions.

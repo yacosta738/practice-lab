@@ -59,7 +59,7 @@ blueprint.
 ## 3. Mapping to the CCDV-F examination blueprint
 
 The weights below come from the
-official [Exam Guide v1.0 (July 2026)](https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view).
+official [Exam Guide v1.0 (July 2026)](/study/ccdv-f/ccdv-f-exam-guide.pdf).
 Course relevance and gaps are **study-planning analysis**, not a claim that every objective is
 taught by those courses.
 
@@ -138,5 +138,5 @@ passing score.
 
 - [Claude Developer — Skilljar](https://anthropic-partners.skilljar.com/path/claude-developer)
 - [Claude Certified Developer — Foundations Prep Course](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations)
-- [Claude Certified Developer — Foundations Exam Guide (Google Drive)](https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view)
+- [Claude Certified Developer — Foundations Exam Guide (Google Drive)](/study/ccdv-f/ccdv-f-exam-guide.pdf)
 - [Previously archived Foundations Prep Course overview](https://drive.google.com/file/d/1NhGc_u7Fah_pbs2MUVdaZXcDv3yxA0YP/view)
