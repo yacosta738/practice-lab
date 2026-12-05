@@ -123,6 +123,11 @@ function main() {
 		console.error(`Error: Source directory does not exist: ${SOURCE}`);
 		process.exit(1);
 	}
+	const pdfSource = path.join(SOURCE, PDF_SOURCE_NAME);
+	if (!fs.existsSync(pdfSource) || !fs.statSync(pdfSource).isFile()) {
+		console.error(`Error: Exam guide PDF does not exist: ${pdfSource}`);
+		process.exit(1);
+	}
 
 	console.log(`Source: ${SOURCE}`);
 
@@ -226,14 +231,11 @@ function main() {
 		folderCounts.set(topFolder, (folderCounts.get(topFolder) || 0) + 1);
 	}
 
-	// 7. Copy PDF if it exists
+	// 7. Copy the required PDF
 	let assetsCopied = 0;
-	const pdfSource = path.join(SOURCE, PDF_SOURCE_NAME);
-	if (fs.existsSync(pdfSource)) {
-		fs.copyFileSync(pdfSource, path.join(PUBLIC_BASE, PDF_DEST_NAME));
-		assetsCopied++;
-		console.log(`Copied PDF → ${PDF_DEST_NAME}`);
-	}
+	fs.copyFileSync(pdfSource, path.join(PUBLIC_BASE, PDF_DEST_NAME));
+	assetsCopied++;
+	console.log(`Copied PDF → ${PDF_DEST_NAME}`);
 
 	// 8. Print summary
 	console.log("");

@@ -138,5 +138,5 @@ passing score.
 
 - [Claude Developer — Skilljar](https://anthropic-partners.skilljar.com/path/claude-developer)
 - [Claude Certified Developer — Foundations Prep Course](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations)
-- [Claude Certified Developer — Foundations Exam Guide (Google Drive)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf)
+- [Claude Certified Developer — Foundations Exam Guide (Practice Lab)](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf)
 - [Previously archived Foundations Prep Course overview](https://drive.google.com/file/d/1NhGc_u7Fah_pbs2MUVdaZXcDv3yxA0YP/view)
