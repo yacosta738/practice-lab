@@ -5,7 +5,9 @@
 	"schedule": ["* * * * 1-5"],
 	"semanticCommits": "enabled",
 	"labels": ["dependencies"],
-	"dependencyDashboardLabels": ["dependency-dashboard"],
+	"dependencyDashboard": {
+		"labels": ["dependency-dashboard"]
+	},
 	"assignees": ["yacosta738"],
 	"reviewers": ["yacosta738"],
 	"assignAutomerge": true,
@@ -46,10 +48,14 @@
 			"groupName": "Docker dependencies (minor)"
 		},
 		{
+			"description": "Allow GitHub Actions minor and patch releases in the same PR",
+			"matchManagers": ["github-actions"],
+			"separateMinorPatch": false
+		},
+		{
 			"description": "Group GitHub Actions minor and patch updates",
 			"matchManagers": ["github-actions"],
 			"matchUpdateTypes": ["minor", "patch"],
-			"separateMinorPatch": false,
 			"groupName": "GitHub Actions non-major updates"
 		},
 		{
