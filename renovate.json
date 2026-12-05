@@ -5,6 +5,12 @@
 	"schedule": ["* * * * 1-5"],
 	"semanticCommits": "enabled",
 	"labels": ["dependencies"],
+	"dependencyDashboard": {
+		"labels": ["dependency-dashboard"]
+	},
+	"assignees": ["yacosta738"],
+	"reviewers": ["yacosta738"],
+	"assignAutomerge": true,
 	"minimumReleaseAge": "2 days",
 	"separateMinorPatch": true,
 	"packageRules": [
@@ -18,7 +24,16 @@
 			"matchManagers": ["npm"],
 			"matchUpdateTypes": ["patch"],
 			"matchCurrentVersion": "!/^0/",
+			"groupName": "stable npm patches",
 			"automerge": true
+		},
+		{
+			"description": "Review pre-1.0 npm patches together",
+			"matchManagers": ["npm"],
+			"matchUpdateTypes": ["patch"],
+			"matchCurrentVersion": "/^0\\./",
+			"groupName": "pre-1.0 npm patches",
+			"automerge": false
 		},
 		{
 			"description": "Group npm minor dependencies",
@@ -33,10 +48,15 @@
 			"groupName": "Docker dependencies (minor)"
 		},
 		{
-			"description": "Group GitHub Actions minor updates",
+			"description": "Allow GitHub Actions minor and patch releases in the same PR",
 			"matchManagers": ["github-actions"],
-			"matchUpdateTypes": ["minor"],
-			"groupName": "GitHub Actions (minor)"
+			"separateMinorPatch": false
+		},
+		{
+			"description": "Group GitHub Actions minor and patch updates",
+			"matchManagers": ["github-actions"],
+			"matchUpdateTypes": ["minor", "patch"],
+			"groupName": "GitHub Actions non-major updates"
 		},
 		{
 			"description": "Group GitHub Actions digest updates together",
@@ -47,18 +67,21 @@
 		},
 		{
 			"description": "Group pnpm updates (runtime + action)",
+			"matchUpdateTypes": ["minor"],
 			"matchPackageNames": ["pnpm", "pnpm/action-setup"],
 			"groupName": "pnpm ecosystem",
 			"groupSlug": "pnpm-ecosystem"
 		},
 		{
 			"description": "Group test tooling together",
+			"matchUpdateTypes": ["minor"],
 			"matchPackageNames": ["vitest", "@vitest/**", "@playwright/test", "@axe-core/playwright"],
 			"groupName": "test tooling",
 			"groupSlug": "test-tooling"
 		},
 		{
 			"description": "Group linter and type-check tooling together",
+			"matchUpdateTypes": ["minor"],
 			"matchPackageNames": ["@biomejs/biome", "@astrojs/check"],
 			"groupName": "lint & type-check tooling",
 			"groupSlug": "lint-typecheck-tooling"
