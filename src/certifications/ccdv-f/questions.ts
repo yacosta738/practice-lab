@@ -156,7 +156,7 @@ const handAuthored: Question[] = [
 			"Bounded turns/cost and explicit recovery/termination behavior prevent infinite loops and uncontrolled spend.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -176,7 +176,7 @@ const handAuthored: Question[] = [
 			"High-impact side effects require enforced permissions and a human-in-the-loop checkpoint, not model self-certification.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -229,7 +229,7 @@ const handAuthored: Question[] = [
 			"A runtime hook can enforce deterministic policy independently of model-generated text.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -249,7 +249,7 @@ const handAuthored: Question[] = [
 			"Conversation context is not durable application memory; persist authorized data and retrieve selectively.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -268,7 +268,7 @@ const handAuthored: Question[] = [
 			"Hosting trades operational convenience against control, policy, integration, and deployment requirements.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -822,7 +822,7 @@ const handAuthored: Question[] = [
 			"External content is data, not authority. Keep source boundaries and enforce action policy outside the model.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -842,7 +842,7 @@ const handAuthored: Question[] = [
 			"Scope conversation context and stored state by user, tenant and task to prevent information mixing.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -862,7 +862,7 @@ const handAuthored: Question[] = [
 			"Reproducibility depends on versioned prompts, model selection, configuration and comparable evaluation evidence.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -899,7 +899,7 @@ const handAuthored: Question[] = [
 			"Treat model selection as a versioned dependency with compatibility tests and an upgrade strategy.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -919,7 +919,7 @@ const handAuthored: Question[] = [
 			"Generated code needs the same engineering checks and ownership as human-authored code.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -939,7 +939,7 @@ const handAuthored: Question[] = [
 			"Separate provider-specific mechanics behind an application boundary so retries, observability and upgrades remain controlled.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -1076,7 +1076,7 @@ const handAuthored: Question[] = [
 			"Claude Code supports non-interactive workflows; use bounded permissions, outputs and normal CI safeguards.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -1156,7 +1156,7 @@ const handAuthored: Question[] = [
 			"Tracing each step distinguishes a bad source/tool invocation from incorrect reasoning over a correct tool result.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -1315,7 +1315,7 @@ const handAuthored: Question[] = [
 			"LLMs predict token sequences under a sampling process; repeated calls need not be text-identical.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -1335,7 +1335,7 @@ const handAuthored: Question[] = [
 			"Tokens are model processing units, not interchangeable with words; input context and output have budgets.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -1355,7 +1355,7 @@ const handAuthored: Question[] = [
 			"The context window is a finite working budget spanning the relevant request content.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -1612,7 +1612,7 @@ const handAuthored: Question[] = [
 			"Model migrations can change behavior and accepted parameters; test compatibility and task quality before rollout.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -1772,7 +1772,7 @@ const handAuthored: Question[] = [
 			"Context engineering removes low-value content and preserves the information required for the next decision.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -1792,7 +1792,7 @@ const handAuthored: Question[] = [
 			"Externalizing durable task state helps survive compaction or new sessions without preserving all conversation noise.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -1829,7 +1829,7 @@ const handAuthored: Question[] = [
 			"More context is not automatically better; selecting relevant information is core to reliable context engineering.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -1869,7 +1869,7 @@ const handAuthored: Question[] = [
 			"A citation is only a pointer; factual claims still need validation against the underlying source.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -1889,7 +1889,7 @@ const handAuthored: Question[] = [
 			"Untrusted content can contain prompt-injection attempts. Instructions should not be promoted into authority based on their location in retrieved text.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -2009,7 +2009,7 @@ const handAuthored: Question[] = [
 			"Prompt injection is an input-boundary and tool-authorization problem; enforce controls outside the generated text.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -2029,7 +2029,7 @@ const handAuthored: Question[] = [
 			"Least privilege limits the impact of a compromised workflow or malicious instruction.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -2049,7 +2049,7 @@ const handAuthored: Question[] = [
 			"Use enforceable permission gates and human approval for high-risk operations, not instructions alone.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -2086,7 +2086,7 @@ const handAuthored: Question[] = [
 			"Credentials need secret storage, rotation and least-privilege access—not repository documentation.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -2106,7 +2106,7 @@ const handAuthored: Question[] = [
 			"Minimization, access control, logging discipline and retention reduce privacy exposure across the AI pipeline.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -2146,7 +2146,7 @@ const handAuthored: Question[] = [
 			"Safe deployment relies on defense in depth across the model and the execution environment.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{
@@ -2351,7 +2351,7 @@ const handAuthored: Question[] = [
 			"MCP creates reusable integrations across compliant clients, independent of any single application's prompts.",
 		source: {
 			label: "CCDV-F Exam Guide v1.0 (July 2026)",
-			url: "https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view",
+			url: "https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf",
 		},
 	},
 	{

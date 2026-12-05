@@ -49,7 +49,7 @@ tags:
 - **Provenance:** author-written engineering synthesis aligned to exam guide objectives; this is
   **not** a transcript or hidden Skilljar lesson.
 - **Primary references:**
-    - [guide](https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view)
+    - [guide](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf)
     - [streaming](https://platform.claude.com/docs/en/build-with-claude/streaming)
 - **Check currency:** model options, pricing, API flags, release-specific behavior and runtime
   permissions can change after the source was read. See [Source Register](../source-register/).

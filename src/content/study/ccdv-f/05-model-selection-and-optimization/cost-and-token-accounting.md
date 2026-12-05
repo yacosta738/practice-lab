@@ -56,7 +56,7 @@ are evaluation categories, not current prices or platform-specific guarantees.
 - **Provenance:** author-written engineering synthesis aligned to exam guide objectives; this is
   **not** a transcript or hidden Skilljar lesson.
 - **Primary references:**
-    - [guide](https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view)
+    - [guide](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf)
     - [batches](https://platform.claude.com/docs/en/build-with-claude/batch-processing)
     - [caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - **Academy source:** The original paraphrase file `partner-academy-accelerators-ip-contribution-notes.md`

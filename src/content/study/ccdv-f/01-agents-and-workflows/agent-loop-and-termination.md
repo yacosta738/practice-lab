@@ -56,7 +56,7 @@ State: `MODEL -> TOOL_REQUEST -> POLICY -> EXECUTE -> TOOL_RESULT -> MODEL`, wit
 - **Provenance:** author-written engineering synthesis aligned to exam guide objectives; this is
   **not** a transcript or hidden Skilljar lesson.
 - **Primary references:**
-    - [guide](https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view)
+    - [guide](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf)
     - [client-tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
 - **Check currency:** model options, pricing, API flags, release-specific behavior and runtime
   permissions can change after the source was read. See [Source Register](../source-register/).

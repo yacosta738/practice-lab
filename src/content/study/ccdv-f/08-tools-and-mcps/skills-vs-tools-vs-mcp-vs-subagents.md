@@ -51,7 +51,7 @@ tags:
 - **Provenance:** author-written engineering synthesis aligned to exam guide objectives; this is
   **not** a transcript or hidden Skilljar lesson.
 - **Primary references:**
-    - [guide](https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view)
+    - [guide](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf)
     - [code-skills](https://code.claude.com/docs/en/skills)
     - [code-agents](https://code.claude.com/docs/en/sub-agents)
     - [mcp-tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)

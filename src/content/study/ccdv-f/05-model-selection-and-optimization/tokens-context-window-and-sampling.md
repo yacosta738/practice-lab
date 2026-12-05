@@ -77,7 +77,7 @@ register](../source-register/) for evidence limits.
 - **Provenance:** author-written engineering synthesis aligned to exam guide objectives; this is
   **not** a transcript or hidden Skilljar lesson.
 - **Primary references:**
-    - [guide](https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view)
+    - [guide](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf)
     - [thinking](https://platform.claude.com/docs/en/build-with-claude/thinking)
     - [context-tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context)
 - **Check currency:** model options, pricing, API flags, release-specific behavior and runtime

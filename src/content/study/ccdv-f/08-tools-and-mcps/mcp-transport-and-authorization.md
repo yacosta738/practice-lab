@@ -60,7 +60,7 @@ tags:
 - **Provenance:** author-written engineering synthesis aligned to exam guide objectives; this is
   **not** a transcript or hidden Skilljar lesson.
 - **Primary references:**
-    - [guide](https://drive.google.com/file/d/1aWhE373XnbPEcYbzXV6VjRfjHpUQdM9s/view)
+    - [guide](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf)
     - [mcp-transport](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports)
     - [mcp-authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) —
       publicly retrieved on 2026-12-04 (`HTTP 200`), but the extracted output was truncated; see
