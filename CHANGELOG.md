@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.9.0](https://github.com/yacosta738/practice-lab/compare/v0.8.2...v0.9.0) (2026-12-05)
+
+
+### Features
+
+* **study:** add CCDV-F visual learning diagrams ([#129](https://github.com/yacosta738/practice-lab/issues/129)) ([3799e3b](https://github.com/yacosta738/practice-lab/commit/3799e3b9dfbc1e4baf13d9862ee7bcecbb413bc9))
+* **study:** integrar materiales de Partner Academy ([#121](https://github.com/yacosta738/practice-lab/issues/121)) ([acb90fa](https://github.com/yacosta738/practice-lab/commit/acb90fa79010c21034990735374710f066b0ecbb))
+* **study:** translate questions and notes on device ([#128](https://github.com/yacosta738/practice-lab/issues/128)) ([715a539](https://github.com/yacosta738/practice-lab/commit/715a5393979e52194951979380704c9ab245167b))
+
+
+### Bug Fixes
+
+* **certifications:** handle invalid domain fragments ([#126](https://github.com/yacosta738/practice-lab/issues/126)) ([85a2626](https://github.com/yacosta738/practice-lab/commit/85a2626d5707c85afb0b367b586f9980ac3cae4d))
+* **quiz:** align rationale labels with shuffled answers ([#118](https://github.com/yacosta738/practice-lab/issues/118)) ([0880073](https://github.com/yacosta738/practice-lab/commit/0880073cef6967d416082add7e3c421cf39d4e04))
+* **security:** mitigate reported GitHub findings ([#123](https://github.com/yacosta738/practice-lab/issues/123)) ([7cef14a](https://github.com/yacosta738/practice-lab/commit/7cef14a3d1186f6b9d2e8fbda66fae22a3bb8e9f))
+* **study:** corrige tarjetas de biblioteca y conteos ([#132](https://github.com/yacosta738/practice-lab/issues/132)) ([5c3750f](https://github.com/yacosta738/practice-lab/commit/5c3750faee7c779ce1c169309bf81601108de61a))
+* **ui:** evita solapamiento en cabecera de datos ([#137](https://github.com/yacosta738/practice-lab/issues/137)) ([437c7c8](https://github.com/yacosta738/practice-lab/commit/437c7c8a9ddccd388bbfe03523fe49657451f982))
+* **ui:** restore responsive study pages ([#136](https://github.com/yacosta738/practice-lab/issues/136)) ([5044c0a](https://github.com/yacosta738/practice-lab/commit/5044c0a69e5d8e9cdec4b0090462a8c474f2ff96))
+
 ## [0.8.2](https://github.com/yacosta738/practice-lab/compare/v0.8.1...v0.8.2) (2026-11-28)
 
 
