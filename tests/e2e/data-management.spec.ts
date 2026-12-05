@@ -9,10 +9,31 @@ test("uses the shared application shell layout", async ({ page }) => {
 	await expect(page.locator(".pl-shell")).toHaveCSS("display", "grid");
 });
 
-test("stacks the data management introduction on narrow screens", async ({ page }) => {
+test("keeps the data management title clear of its introduction on desktop", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto(DATA_MANAGEMENT_URL);
+	const titleHasClearance = await page.locator(".dataHeader").evaluate((header) => {
+		const title = header.querySelector("h1")?.getBoundingClientRect();
+		const introduction = header.querySelector(":scope > p:not(.eyebrow)")?.getBoundingClientRect();
+		return (
+			title !== undefined &&
+			introduction !== undefined &&
+			(title.bottom <= introduction.top || title.right + 16 <= introduction.left)
+		);
+	});
+	expect(titleHasClearance).toBe(true);
+});
+
+test("stacks the data management title and introduction on narrow screens", async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.goto(DATA_MANAGEMENT_URL);
-	await expect(page.locator(".dataHeader")).toHaveCSS("flex-direction", "column");
+	const titlePrecedesIntroduction = await page.locator(".dataHeader").evaluate((header) => {
+		const title = header.querySelector(".dataHeaderTitle")?.getBoundingClientRect();
+		const introduction = header.querySelector(":scope > p:not(.eyebrow)")?.getBoundingClientRect();
+		return title !== undefined && introduction !== undefined && title.bottom <= introduction.top;
+	});
+	expect(titlePrecedesIntroduction).toBe(true);
+	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
 declare global {

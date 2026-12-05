@@ -21,8 +21,10 @@ const certificationIds = certifications.map(({ slug }) => slug);
 	>
 		<section class="dataManager" data-certification-ids={JSON.stringify(certificationIds)}>
 			<header class="dataHeader">
-				<p class="eyebrow">YOUR BROWSER · YOUR DATA</p>
-				<h1>Data management</h1>
+				<div class="dataHeaderTitle">
+					<p class="eyebrow">YOUR BROWSER · YOUR DATA</p>
+					<h1>Data management</h1>
+				</div>
 				<p>
 					Learning data is stored locally in this browser. Create a portable backup before moving to
 					another browser or device; this site does not upload it.
@@ -218,13 +220,25 @@ const certificationIds = certifications.map(({ slug }) => slug);
 	--data-border: var(--border, #d7dce3);
 	--data-surface: var(--surface, #fff);
 	--data-muted: var(--muted, #5c6573);
+	container-name: data-management;
+	container-type: inline-size;
 	max-width: 1040px;
 	margin: 0 auto;
 }
 
 .dataHeader {
-	max-width: 720px;
+	align-items: center;
+	border-bottom: 0;
+	display: grid;
+	gap: 24px;
+	grid-template-columns: minmax(0, 0.9fr) repeat(2, minmax(0, 1.2fr));
 	margin: 0 0 24px;
+	max-width: none;
+	padding: 0;
+}
+
+.dataHeader > p {
+	margin: 0;
 }
 
 .dataHeader h1,
@@ -443,12 +457,14 @@ const certificationIds = certifications.map(({ slug }) => slug);
 	margin: 2px 0 0;
 }
 
-@media (max-width: 720px) {
+@container data-management (max-width: 760px) {
 	.dataHeader {
-		align-items: stretch;
-		flex-direction: column;
+		gap: 12px;
+		grid-template-columns: minmax(0, 1fr);
 	}
+}
 
+@media (max-width: 720px) {
 	.dataGrid {
 		grid-template-columns: 1fr;
 	}
