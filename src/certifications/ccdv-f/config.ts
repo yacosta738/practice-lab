@@ -36,6 +36,7 @@ export const config: CertificationConfig = {
 	passingScore: 720,
 	totalQuestions: 53,
 	examMinutes: 120,
-	examGuideNote: "The Practice Lab bank follows the published exam objectives.",
+	examGuideNote:
+		"The December 7, 2026 official exam has 70 items in 120 minutes (60 scored, 10 unscored) and a passing scaled score of 720/1,000. This Practice Lab mock still uses 53 questions in 120 minutes and the July 2026 domain mix. Its raw score does not predict the official scaled result.",
 	blueprintSource: "official",
 };

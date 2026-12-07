@@ -714,7 +714,7 @@ function renderDomainChart(summary: ReturnType<typeof deriveProgressSummary>): v
 			const practiceUrl = `${base}certifications/${certificationId}/?mode=practice&domain=${domainId}#session`;
 			const weightLabel =
 				domain.examWeight !== undefined && domain.blueprintSource === "official"
-					? ` · Official exam weight ${domain.examWeight}%`
+					? ` · Practice reference weight ${domain.examWeight}%`
 					: domain.examWeight !== undefined && domain.blueprintSource === "derived"
 						? ` · Bank share ${domain.examWeight}%`
 						: "";

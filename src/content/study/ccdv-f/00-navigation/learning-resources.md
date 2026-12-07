@@ -22,9 +22,10 @@ the [evidence status convention](../source-register/#evidence-status-convention)
 - [Anthropic Partner Academy — Claude Certified Developer Foundations](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations) —
   the official course. **Evidence: access-restricted**; lesson access may require an account or
   enrollment.
-- [CCDV-F Exam Guide, version 1.0](../ccdv-f-exam-guide.pdf) — the authority for exam scope,
-  objective weights, format, and scoring. **Evidence: content-reviewed**; check Anthropic's current
-  exam page for later revisions.
+- [CCDV-F Exam Guide, December 7, 2026](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) — current exam scope and format.
+  **Evidence: format and blueprint tables reviewed.**
+- [CCDV-F Exam Guide, July 2026](../ccdv-f-exam-guide.pdf) — historical source for the existing
+  study map and mock.
 - [Claude Developer learning path](https://anthropic-partners.skilljar.com/path/claude-developer) —
   a broader official learning path. **Evidence: discovered**; it is not a substitute for the CCDV-F
   exam blueprint.

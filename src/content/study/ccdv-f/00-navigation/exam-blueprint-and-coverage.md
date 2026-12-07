@@ -4,15 +4,28 @@ type: moc
 certification: CCDV-F
 status: verified
 source_kind: official-exam-guide
-updated: '2026-12-04'
+updated: '2026-12-07'
 tags:
 - certification/ccdv-f
 - type/blueprint
 - method/coverage
 ---
 
->
-**Authority:** [Claude Certified Developer – Foundations Exam Guide, v1.0, July 2026](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
+## Current official exam
+
+The [December 7, 2026 exam guide](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) describes **70 items in 120 minutes**
+(60 scored and 10 unscored) and a passing scaled score of 720/1,000. The eight weights are now
+D1 Agents and Workflows 17%, D2 Applications and Integration 20%, D3 Claude Code 8%, D4 Eval, Testing,
+and Debugging 10%, D5 Model Selection and Optimization 12%, D6 Prompt and Context Engineering 15%,
+D7 Security and Safety 8%, and D8 Tools and MCP 10%.
+
+Evidence: format and blueprint tables in the public PDF (§4–5), reviewed December 7, 2026.
+The Practice Lab mock still draws 53 questions in 120 minutes using the July mix.
+The following coverage matrix is a July baseline; its alignment with December objectives is not yet audited.
+
+## July 2026 coverage baseline
+
+**Historical source:** [Claude Certified Developer – Foundations Exam Guide, v1.0, July 2026](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf).
 **53 questions**, **120 minutes**, **scaled passing score 720/1,000**. Scaled passing score is
 **not** equivalent to 72% raw accuracy. Practice test scores are diagnostic, not official pass
 predictions.

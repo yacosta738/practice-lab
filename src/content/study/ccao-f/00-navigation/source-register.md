@@ -4,7 +4,7 @@ type: moc
 certification: CCAO-F
 status: study-synthesis
 source_kind: official-blueprint-and-documentation
-updated: '2026-11-26'
+updated: '2026-12-07'
 tags:
 - certification/ccao-f
 - type/source-register
@@ -14,13 +14,25 @@ tags:
 > This register records the official evidence reviewed for the original CCAO-F study notes. A listed
 > URL is not a claim that every part of its page was reviewed.
 
-## Guide of record and exam boundary
+## Current official exam
 
-The applicable guide is **Claude Certified Associate - Foundations Exam Guide, Version 1.1,
-effective November 2026**. The official PDF search result was inspected on 2026-11-26. A revision
-effective December 7, 2026 is outside this review and is later than the retrieval date.
+The [December 7, 2026 exam guide](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) is current. The official exam contains
+70 items (60 scored and 10 unscored), lasts 120 minutes, and uses a scaled passing score of 720/1,000.
+The guide assigns its six scored domains the following shares: prompting and task definition 15%;
+output quality and evaluation 20%; capability, model, and context choices 15%; workflow design and
+integration 18%; configuration and knowledge management 15%; responsible use, data protection, and
+governance 17%.
 
-| Domain | Official content domain                  | Weight |
+Evidence: format and blueprint tables in the public PDF (§4–5), reviewed December 7, 2026.
+The seven-domain layout below documents the earlier source used for the Practice Lab notes and mock,
+not the current official blueprint.
+
+## November 2026 reference and Practice Lab mock
+
+The original notes were based on **Claude Certified Associate - Foundations Exam Guide, Version 1.1,
+effective November 2026**. The official PDF search result was inspected on 2026-11-26.
+
+| Domain | November 2026 domain                  | Weight |
 |--------|------------------------------------------|-------:|
 | D1     | Prompting and Task Execution             |    14% |
 | D2     | Output Evaluation and Validation         |    21% |
@@ -30,7 +42,7 @@ effective December 7, 2026 is outside this review and is later than the retrieva
 | D6     | Governance, Risk, and Responsible Use    |    15% |
 | D7     | Troubleshooting and Optimization         |    10% |
 
-The guide states **60 items**, **120 minutes**, and a passing **scaled score of 720 on a 100-1,000
+The November guide specified **60 items**, **120 minutes**, and a passing **scaled score of 720 on a 100-1,000
 scale**. The custom Practice Lab mock has 50 questions and a 100-minute limit. It is a separate
 practice activity, not a match for the official exam. A raw practice percentage is not an official
 scaled score and does not predict it.

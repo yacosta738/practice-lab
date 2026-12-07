@@ -18,10 +18,11 @@ internet connection to load.
 | **CCAR-P**    | Claude Certified Architect — Professional | 58   | 7       | 50        |
 | **CCAR-F**    | Claude Certified Architect — Foundations  | 60   | 5       | 50        |
 
-Mock exam counts and durations are Practice Lab settings, not live exam blueprints. CCDV-P's live
-exam has 70 items (60 scored and 10 unscored) in 120 minutes; the Practice Lab mock scores all 70
-questions. CCAO-F's live exam has 60 items in 120 minutes, while the Practice Lab mock uses 50
-questions in 100 minutes. A raw mock percentage does not predict the CCDV-P scaled score.
+Mock exam counts and durations are Practice Lab settings, not live exam blueprints. The CCDV-P mock scores all 70 questions. The December 7, 2026 CCDV-F and CCAO-F official exams
+each have 70 items (60 scored and 10 unscored) in 120 minutes. The CCDV-F mock remains 53
+questions in 120 minutes; CCAO-F remains 50 in 100 minutes. In the table, Domains refers to the
+practice bank (seven legacy domains for CCAO-F, versus six in the current official exam).
+A raw mock percentage does not predict an official scaled score.
 
 ## Features
 

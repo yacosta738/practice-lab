@@ -102,7 +102,7 @@ const sidebarDomains = Object.entries(studyDomains).map(([id, d]) => ({
 		<div class="ctaRow">
 			<a class="primary" href={`${base}${cert.quizPath}`}>Practice the quiz</a>
 			{cert.examGuide && (
-				<a class="ghost ghostOnDark" href={`${base}${cert.examGuide.path}`}>
+				<a class="ghost ghostOnDark" href={cert.examGuide.url}>
 					{cert.examGuide.label}
 				</a>
 			)}
@@ -123,6 +123,13 @@ const sidebarDomains = Object.entries(studyDomains).map(([id, d]) => ({
 			<span class="pill">{cert.certification.slug}</span>
 		</div>
 	</section>
+	{cert.legacyStudyGuide && (
+		<p class="alert section">
+			The sections and weights below follow the {cert.legacyStudyGuide} guide for continuity with
+			existing study notes and practice questions. Use the December 2026 exam guide above for the
+			current exam.
+		</p>
+	)}
 	<OfficialWeightNotice weightSets={weightSets} domains={studyDomains} />
 
 	<section class="studyProgressPanel" aria-labelledby="study-progress-title">
@@ -146,7 +153,9 @@ const sidebarDomains = Object.entries(studyDomains).map(([id, d]) => ({
 				<span class="muted small">
 					{section.notes.length} note
 					{section.notes.length !== 1 ? "s" : ""}
-					{section.weight !== undefined ? ` · ${section.weight}% exam weight` : ""}
+					{section.weight !== undefined
+						? ` · ${section.weight}% ${cert.legacyStudyGuide ? "legacy weight" : "exam weight"}`
+						: ""}
 				</span>
 			</div>
 			{section.notes.length ? (

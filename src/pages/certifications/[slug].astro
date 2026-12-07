@@ -77,7 +77,7 @@ const sidebarDomains = Object.entries(certConfig.domains).map(([id, d]) => ({
 		<h1>Know the platform.<br>Ship with confidence.</h1>
 		<p class="lead">
 			{questions.length} source-linked practice questions across the{" "}
-			{Object.keys(certConfig.domains).length} domains for the
+			{Object.keys(certConfig.domains).length} practice domains for the
 			<strong>{certConfig.title}</strong>{" "}
 			certification. Learn by doing, then test your readiness.
 		</p>
@@ -705,7 +705,7 @@ document.addEventListener("click", (event: MouseEvent) => {
 		const assessSetup = new URLSearchParams(window.location.search).get("mode") === "assess";
 
 		const readinessPct = pct(mastered, qs.length);
-		const bpLabel = cfg.blueprintSource === "official" ? "Exam weight" : "Bank distribution";
+		const bpLabel = "Practice reference weight";
 		const cards = Object.entries(cfg.domains)
 			.map(([d, domainConfig]) => {
 				const list = qs.filter((q) => q.domain === d);
@@ -722,7 +722,7 @@ document.addEventListener("click", (event: MouseEvent) => {
 		const setupContent = assessSetup
 			? `<div class="panel examSetup">
 				<h3>Timed mock exam</h3>
-				<p>${cfg.totalQuestions} questions mapped to the ${cfg.blueprintSource === "official" ? "official blueprint" : "available question-bank distribution"}.</p>
+				<p>${cfg.totalQuestions} questions from the Practice Lab bank.</p>
 				<p class="small muted">${cfg.examMinutes ?? 120} minutes. The timer continues if you leave; return here to resume your saved exam.</p>
 				<button class="primary" data-action="start-exam" ${progressState.legacyWriteDetected ? "disabled" : ""}>Start mock exam</button>
 			</div>`
@@ -779,7 +779,7 @@ document.addEventListener("click", (event: MouseEvent) => {
 			<div class="hero">
 				<span class="eyebrow">${esc(cfg.subtitle)} · ${esc(cfg.title)}</span>
 				<h1>Know the platform.<br>Ship with confidence.</h1>
-				<p class="lead">${qs.length} source-linked practice questions across the ${Object.keys(cfg.domains).length} domains for the <strong>${esc(cfg.title)}</strong> certification. Learn by doing, then test your readiness.</p>
+				<p class="lead">${qs.length} source-linked practice questions across the ${Object.keys(cfg.domains).length} practice domains for the <strong>${esc(cfg.title)}</strong> certification. Learn by doing, then test your readiness.</p>
 				${examGuideNote}
 				<div class="readinessBar">
 					<div class="readinessMeta"><span>Last attempt correct · ${mastered} of ${qs.length} questions</span><strong class="mono">${readinessPct}%</strong></div>

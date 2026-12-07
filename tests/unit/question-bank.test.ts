@@ -367,7 +367,7 @@ describe("CCAO-F TestApp-generated additions", () => {
 		}
 	});
 
-	it("matches the current official Associate blueprint while labeling the local mock as derived", () => {
+	it("retains the Associate practice mix while documenting the December official format", () => {
 		const weights = Object.fromEntries(
 			Object.entries(ccaoConfig.domains).map(([domainId, domain]) => [domainId, domain.weight]),
 		);
@@ -376,8 +376,24 @@ describe("CCAO-F TestApp-generated additions", () => {
 		expect(ccaoConfig.totalQuestions).toBe(50);
 		expect(ccaoConfig.examMinutes).toBe(100);
 		expect(ccaoConfig.passingScore).toBe(720);
-		expect(ccaoConfig.examGuideNote).toContain("60 items in 120 minutes");
+		expect(ccaoConfig.examGuideNote).toContain("70 items in 120 minutes (60 scored, 10 unscored)");
 		expect(ccaoConfig.examGuideNote).toContain("50 questions in 100 minutes");
+	});
+
+	it("retains the Developer practice mix while documenting the December official format", () => {
+		expect(ccdvConfig.examBlueprint).toEqual({
+			D1: 8,
+			D2: 18,
+			D3: 2,
+			D4: 1,
+			D5: 9,
+			D6: 6,
+			D7: 4,
+			D8: 5,
+		});
+		expect(ccdvConfig.totalQuestions).toBe(53);
+		expect(ccdvConfig.examMinutes).toBe(120);
+		expect(ccdvConfig.examGuideNote).toContain("70 items in 120 minutes (60 scored, 10 unscored)");
 	});
 
 	it("uses organization-provisioned Skills for shared writing standards", () => {
