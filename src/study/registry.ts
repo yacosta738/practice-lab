@@ -35,7 +35,9 @@ export interface StudyCert {
 	certification: CertificationConfig;
 	quizPath: string;
 	officialWeights?: OfficialWeightInfo;
-	examGuide?: StudySourceLink;
+	examGuide?: { label: string; url: string };
+	/** The guide used to organize existing notes, when it differs from the current exam. */
+	legacyStudyGuide?: string;
 	learningResources?: StudySourceLink;
 	examDecisionGuide?: StudySourceLink;
 }
@@ -49,9 +51,10 @@ export const studyCerts: StudyCert[] = [
 			"Personal study notes for the Anthropic Claude Certified Developer Foundations exam, organised by exam domain.",
 		certification: ccdvFConfig,
 		quizPath: "certifications/ccdv-f",
+		legacyStudyGuide: "July 2026",
 		examGuide: {
-			label: "Exam guide (PDF)",
-			path: "study/ccdv-f/ccdv-f-exam-guide.pdf",
+			label: "December 2026 exam guide (PDF)",
+			url: "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
 		},
 		learningResources: {
 			label: "Learning resources",
@@ -80,9 +83,14 @@ export const studyCerts: StudyCert[] = [
 		title: ccaoFConfig.title,
 		subtitle: ccaoFConfig.subtitle,
 		description:
-			"Original study notes for the Claude Certified Associate Foundations exam, organized by official domain.",
+			"Original study notes for the Claude Certified Associate Foundations exam, organized by legacy practice domain.",
 		certification: ccaoFConfig,
 		quizPath: "certifications/ccao-f",
+		legacyStudyGuide: "November 2026",
+		examGuide: {
+			label: "December 2026 exam guide (PDF)",
+			url: "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946609/Claude_Certified_Associate_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+		},
 		learningResources: {
 			label: "Source register",
 			path: "study/ccao-f/source-register",

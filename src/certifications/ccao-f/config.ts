@@ -36,5 +36,5 @@ export const config: CertificationConfig = {
 	passingScore: 720,
 	blueprintSource: "derived",
 	examGuideNote:
-		"The official exam has 60 items in 120 minutes and a passing scaled score of 720/1000. This Practice Lab mock has 50 questions in 100 minutes; its domain counts are derived, and its raw percentage does not predict the official scaled result.",
+		"The December 7, 2026 official exam has 70 items in 120 minutes (60 scored, 10 unscored) and a passing scaled score of 720/1,000. It has six domains. This Practice Lab mock still uses 50 questions in 100 minutes across seven legacy practice domains. Its raw score does not predict the official scaled result.",
 };

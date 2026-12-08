@@ -16,9 +16,12 @@ tags:
 > with [Exam Blueprint and Coverage](../exam-blueprint-and-coverage/)** and use the official PDF as
 > the authority on exam scope.
 
-## Learning map
+## Learning map (July 2026 baseline)
 
-| Priority | Domain                              | Official weight | Index                                                                                    |
+Use the [current exam format and weights](../exam-blueprint-and-coverage/#current-official-exam)
+for December exam prep. The map below reflects the previous guide and the existing note structure.
+
+| Priority | Domain                              | July 2026 weight | Index                                                                                    |
 |----------|-------------------------------------|----------------:|------------------------------------------------------------------------------------------|
 | High     | D1 Agents and Workflows             |           14.7% | [D1 - Agents and Workflows MOC](../d1-agents-and-workflows-moc/)                         |
 | Highest  | D2 Applications and Integration     |           33.1% | [D2 - Applications and Integration MOC](../d2-applications-and-integration-moc/)         |
