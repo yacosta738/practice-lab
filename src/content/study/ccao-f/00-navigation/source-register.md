@@ -24,10 +24,10 @@ integration 18%; configuration and knowledge management 15%; responsible use, da
 governance 17%.
 
 Evidence: format and blueprint tables in the public PDF (§4–5), reviewed December 7, 2026.
-The seven-domain layout below documents the earlier source used for the Practice Lab notes and mock,
-not the current official blueprint.
+New timed mocks draw 70 questions in 120 minutes, using a rounded allocation over the six current
+domain labels. Targeted practice and the study notes retain the older seven-domain organization.
 
-## November 2026 reference and Practice Lab mock
+## November 2026 study reference
 
 The original notes were based on **Claude Certified Associate - Foundations Exam Guide, Version 1.1,
 effective November 2026**. The official PDF search result was inspected on 2026-11-26.
@@ -43,9 +43,8 @@ effective November 2026**. The official PDF search result was inspected on 2026-
 | D7     | Troubleshooting and Optimization         |    10% |
 
 The November guide specified **60 items**, **120 minutes**, and a passing **scaled score of 720 on a 100-1,000
-scale**. The custom Practice Lab mock has 50 questions and a 100-minute limit. It is a separate
-practice activity, not a match for the official exam. A raw practice percentage is not an official
-scaled score and does not predict it.
+scale**. The earlier Practice Lab mock used 50 questions in 100 minutes. The current mock
+scores all 70 questions; a raw practice percentage does not predict the official scaled score.
 
 ## Evidence status
 

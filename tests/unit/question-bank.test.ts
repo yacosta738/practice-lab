@@ -11,6 +11,8 @@ import { questions as ccdvQuestions } from "../../src/certifications/ccdv-f/ques
 import { config as ccdvpConfig } from "../../src/certifications/ccdv-p/config";
 import { questions as ccdvpQuestions } from "../../src/certifications/ccdv-p/questions";
 
+import { selectMockQuestions } from "../../src/lib/quiz-engine";
+
 interface CertBank {
 	slug: string;
 	config: typeof ccdvConfig;
@@ -367,35 +369,6 @@ describe("CCAO-F TestApp-generated additions", () => {
 		}
 	});
 
-	it("retains the Associate practice mix while documenting the December official format", () => {
-		const weights = Object.fromEntries(
-			Object.entries(ccaoConfig.domains).map(([domainId, domain]) => [domainId, domain.weight]),
-		);
-		expect(weights).toEqual({ D1: 14, D2: 21, D3: 12, D4: 16, D5: 12, D6: 15, D7: 10 });
-		expect(ccaoConfig.blueprintSource).toBe("derived");
-		expect(ccaoConfig.totalQuestions).toBe(50);
-		expect(ccaoConfig.examMinutes).toBe(100);
-		expect(ccaoConfig.passingScore).toBe(720);
-		expect(ccaoConfig.examGuideNote).toContain("70 items in 120 minutes (60 scored, 10 unscored)");
-		expect(ccaoConfig.examGuideNote).toContain("50 questions in 100 minutes");
-	});
-
-	it("retains the Developer practice mix while documenting the December official format", () => {
-		expect(ccdvConfig.examBlueprint).toEqual({
-			D1: 8,
-			D2: 18,
-			D3: 2,
-			D4: 1,
-			D5: 9,
-			D6: 6,
-			D7: 4,
-			D8: 5,
-		});
-		expect(ccdvConfig.totalQuestions).toBe(53);
-		expect(ccdvConfig.examMinutes).toBe(120);
-		expect(ccdvConfig.examGuideNote).toContain("70 items in 120 minutes (60 scored, 10 unscored)");
-	});
-
 	it("uses organization-provisioned Skills for shared writing standards", () => {
 		const question = ccaoQuestions.find((candidate) => candidate.id === "claude-generated-072");
 		expect(question?.domain).toBe("D5");
@@ -478,5 +451,38 @@ describe("Developer Foundations exam recall questions", () => {
 			const q = ccdvQuestions.find((q) => q.id === id);
 			expect(q?.domain).toBe(expectedDomain);
 		}
+	});
+});
+
+describe("December 2026 Foundations mocks", () => {
+	it.each([
+		{
+			config: ccaoConfig,
+			questions: ccaoQuestions,
+			expected: { D1: 11, D2: 14, D3: 10, D4: 13, D5: 10, D6: 12 },
+		},
+		{
+			config: ccdvConfig,
+			questions: ccdvQuestions,
+			expected: { D1: 12, D2: 14, D3: 6, D4: 7, D5: 8, D6: 10, D7: 6, D8: 7 },
+		},
+	])(
+		"draws 70 distinct questions for $config.slug with the expected domain allocation",
+		({ config, questions, expected }) => {
+			const mock = selectMockQuestions(config.examBlueprint, questions);
+			const counts: Record<string, number> = {};
+			for (const q of mock) counts[q.domain] = (counts[q.domain] ?? 0) + 1;
+			expect(config.totalQuestions).toBe(70);
+			expect(config.examMinutes).toBe(120);
+			expect(mock).toHaveLength(70);
+			expect(new Set(mock.map(({ id }) => id)).size).toBe(70);
+			expect(counts).toEqual(expected);
+			expect(config.examGuideNote).toMatch(/scores all 70/i);
+		},
+	);
+	it("keeps the Associate troubleshooting bank available outside the mock", () => {
+		expect(ccaoConfig.domains.D7).toBeDefined();
+		expect(ccaoQuestions.some(({ domain }) => domain === "D7")).toBe(true);
+		expect(ccaoConfig.examBlueprint.D7).toBeUndefined();
 	});
 });

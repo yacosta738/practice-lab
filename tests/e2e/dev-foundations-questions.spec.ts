@@ -85,21 +85,14 @@ test("CCDV-F practice mode shows correct question count", async ({ page }) => {
 	expect(totalQuestions).toBe(199);
 });
 
-test("CCDV-F exam mode follows blueprint", async ({ page }) => {
-	await page.goto(`${BASE_PATH}/certifications/ccdv-f/?mode=assess#session`);
-	await page.waitForLoadState("networkidle");
-
-	// Start the explicit mock exam setup
-	await page.getByRole("button", { name: "Start mock exam" }).click();
-
-	// Wait for the first question to render
-	await page.waitForSelector("button.option", { state: "visible", timeout: 10000 });
-
-	// Read the total number of questions in the session
-	const qHeadText = await page.locator(".qhead span").first().textContent();
-	const totalMatch = qHeadText?.match(/Question \d+ of (\d+)/);
-	const totalQuestions = totalMatch ? Number.parseInt(totalMatch[1], 10) : -1;
-
-	// CCDV-F exam blueprint has 53 questions total
-	expect(totalQuestions).toBe(53);
-});
+for (const track of ["ccdv-f", "ccao-f"]) {
+	test(`${track} starts and resumes a 70-question, two-hour mock`, async ({ page }) => {
+		await page.goto(`${BASE_PATH}/certifications/${track}/?mode=assess#session`);
+		await expect(page.locator(".examSetup")).toContainText("70 questions");
+		await expect(page.locator(".examSetup")).toContainText("120 minutes");
+		await page.getByRole("button", { name: "Start mock exam" }).click();
+		await expect(page.locator(".qhead span").first()).toHaveText("Question 1 of 70 · EXAM");
+		await page.reload();
+		await expect(page.locator(".qhead span").first()).toHaveText("Question 1 of 70 · EXAM");
+	});
+}
