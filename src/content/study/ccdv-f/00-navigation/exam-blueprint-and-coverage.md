@@ -20,8 +20,18 @@ and Debugging 10%, D5 Model Selection and Optimization 12%, D6 Prompt and Contex
 D7 Security and Safety 8%, and D8 Tools and MCP 10%.
 
 Evidence: format and blueprint tables in the public PDF (§4–5), reviewed December 7, 2026.
-The Practice Lab mock still draws 53 questions in 120 minutes using the July mix.
+The current Practice Lab mock draws 70 questions in 120 minutes, using a rounded allocation
+based on the December weights. It scores all 70 questions, not just 60.
 The following coverage matrix is a July baseline; its alignment with December objectives is not yet audited.
+
+## Timed practice with scenarios
+
+Try the 70-question mock in English first and review explanations afterward. To leave 10 minutes
+for flagged items, aim to reach question 20 around minute 31 and question 40 around minute 63.
+These are practice checkpoints, not exam rules. For each new scenario, identify what the system is
+trying to achieve and which constraint rules out an otherwise reasonable answer. Read how many
+choices are requested before choosing. Spend your untimed review on whether you missed a constraint,
+misread the English, or misunderstood the underlying feature.
 
 ## July 2026 coverage baseline
 

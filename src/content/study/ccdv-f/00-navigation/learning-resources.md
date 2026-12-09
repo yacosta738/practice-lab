@@ -25,7 +25,7 @@ the [evidence status convention](../source-register/#evidence-status-convention)
 - [CCDV-F Exam Guide, December 7, 2026](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) — current exam scope and format.
   **Evidence: format and blueprint tables reviewed.**
 - [CCDV-F Exam Guide, July 2026](../ccdv-f-exam-guide.pdf) — historical source for the existing
-  study map and mock.
+  study map, not the current mock.
 - [Claude Developer learning path](https://anthropic-partners.skilljar.com/path/claude-developer) —
   a broader official learning path. **Evidence: discovered**; it is not a substitute for the CCDV-F
   exam blueprint.

@@ -136,6 +136,7 @@ import {
 	getQuestionWhyNot,
 	isAnswerCorrectWithShuffle,
 	percent as pct,
+	selectMockQuestions,
 	shuffle,
 	shuffleQuestionOptions,
 } from "../../lib/quiz-engine";
@@ -539,15 +540,7 @@ document.addEventListener("click", (event: MouseEvent) => {
 		await checkpointQueue;
 		let ids: string[] = [];
 		if (mode === "exam") {
-			for (const [d, n] of Object.entries(cfg.examBlueprint)) {
-				const pool = qs.filter((q) => q.domain === d);
-				ids.push(
-					...shuffle(pool)
-						.slice(0, n)
-						.map((q) => q.id),
-				);
-			}
-			ids = shuffle(ids);
+			ids = selectMockQuestions(cfg.examBlueprint, qs).map((question) => question.id);
 		} else if (mode === "weak") {
 			const weak = qs.filter((q) => saved.stats[q.id]?.lastWrong);
 			if (!weak.length) return;
@@ -705,12 +698,15 @@ document.addEventListener("click", (event: MouseEvent) => {
 		const assessSetup = new URLSearchParams(window.location.search).get("mode") === "assess";
 
 		const readinessPct = pct(mastered, qs.length);
-		const bpLabel = "Practice reference weight";
+		const bpLabel = cfg.slug === "ccao-f" ? "Legacy practice weight" : "Practice reference weight";
 		const cards = Object.entries(cfg.domains)
 			.map(([d, domainConfig]) => {
 				const list = qs.filter((q) => q.domain === d);
 				const done = list.filter((q) => saved.stats[q.id]?.attempts);
-				return `<div class="domainRow"><span><strong>${d}</strong> ${esc(domainConfig.name)}<br><span class="muted small">${bpLabel} ${domainConfig.weight}%</span></span><strong>${done.length}/${list.length}</strong></div>`;
+				const coverage = cfg.examBlueprint[d]
+					? `${bpLabel} ${domainConfig.weight}%`
+					: "Targeted practice only";
+				return `<div class="domainRow"><span><strong>${d}</strong> ${esc(domainConfig.name)}<br><span class="muted small">${coverage}</span></span><strong>${done.length}/${list.length}</strong></div>`;
 			})
 			.join("");
 		const historyItems = progressState.recentSessions
@@ -731,7 +727,7 @@ document.addEventListener("click", (event: MouseEvent) => {
 					<label class="small" for="domain">Practice focus</label>
 					<select class="select" id="domain">
 						<option value="all" ${requestedDomain === "all" ? "selected" : ""}>All domains</option>
-						<optgroup label="Exam domains">
+						<optgroup label="Practice domains">
 							${Object.entries(cfg.domains)
 								.map(
 									([id, d]) =>
@@ -806,7 +802,7 @@ document.addEventListener("click", (event: MouseEvent) => {
 					<div class="panel stat"><strong>${attempted}/${qs.length}</strong><span>Questions attempted</span></div>
 					<div class="panel stat"><strong>${mastered}</strong><span>Last attempt correct</span></div>
 					<div class="panel stat"><strong>${weak}</strong><span>Needs review</span></div>
-					<div class="panel stat"><strong>${Object.keys(cfg.domains).length}</strong><span>Exam domains</span></div>
+					<div class="panel stat"><strong>${Object.keys(cfg.domains).length}</strong><span>Practice domains</span></div>
 				</div>
 				<h3 style="margin-top:25px">Coverage by domain</h3>
 				<div class="domainGrid">${cards}</div>

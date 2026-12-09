@@ -34,5 +34,7 @@ export const config: CertificationConfig = {
 	},
 	totalQuestions: 50,
 	examMinutes: 100,
+	examGuideNote:
+		"The December 7, 2026 official exam has 70 items in 120 minutes (60 scored, 10 unscored). Practice Lab currently offers a shorter 50-question, 100-minute mock based on the earlier domain mix.",
 	blueprintSource: "derived",
 };

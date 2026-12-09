@@ -12,17 +12,17 @@ internet connection to load.
 
 | Certification | Description                               | Bank | Domains | Mock exam |
 | ------------- | ----------------------------------------- | ---- | ------- | --------- |
-| **CCDV-F**    | Claude Developer Foundations              | 199  | 8       | 53        |
+| **CCDV-F**    | Claude Developer Foundations              | 199  | 8       | 70        |
 | **CCDV-P**    | Claude Certified Developer — Professional | 70   | 8       | 70        |
-| **CCAO-F**    | Claude Certified Associate — Foundations  | 109  | 7       | 50        |
+| **CCAO-F**    | Claude Certified Associate — Foundations  | 109  | 7       | 70        |
 | **CCAR-P**    | Claude Certified Architect — Professional | 58   | 7       | 50        |
 | **CCAR-F**    | Claude Certified Architect — Foundations  | 60   | 5       | 50        |
 
-Mock exam counts and durations are Practice Lab settings, not live exam blueprints. The CCDV-P mock scores all 70 questions. The December 7, 2026 CCDV-F and CCAO-F official exams
-each have 70 items (60 scored and 10 unscored) in 120 minutes. The CCDV-F mock remains 53
-questions in 120 minutes; CCAO-F remains 50 in 100 minutes. In the table, Domains refers to the
-practice bank (seven legacy domains for CCAO-F, versus six in the current official exam).
-A raw mock percentage does not predict an official scaled score.
+New CCDV-F and CCAO-F mocks use 70 questions in 120 minutes with approximate December domain
+allocations. They score all 70 questions; the official exams score 60 and include 10 unscored
+items. Raw mock accuracy does not predict an official scaled score. The table counts practice-bank
+domains: CCAO-F troubleshooting remains available for targeted practice, outside the six-domain mock.
+CCAR-P remains a shorter 50-question practice mock. See the [December format audit](docs/december-2026-exam-format.md) for scope and remaining gaps.
 
 ## Features
 

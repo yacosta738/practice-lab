@@ -346,6 +346,18 @@ export function buildShuffledOptions(
 
 // --- Session Creation ---
 
+/** Draw the configured number of questions from each mock domain, then mix their order. */
+export function selectMockQuestions(
+	blueprint: CertificationConfig["examBlueprint"],
+	questions: Question[],
+): Question[] {
+	return shuffle(
+		Object.entries(blueprint).flatMap(([domain, count]) =>
+			shuffle(questions.filter((question) => question.domain === domain)).slice(0, count),
+		),
+	);
+}
+
 export function createSession(
 	mode: "practice" | "exam" | "weak",
 	config: CertificationConfig,
@@ -359,20 +371,7 @@ export function createSession(
 	let pool: Question[];
 
 	if (mode === "exam") {
-		// Build from exam blueprint
-		const ids: string[] = [];
-		for (const [domain, count] of Object.entries(config.examBlueprint)) {
-			const domainQuestions = questions.filter((q) => q.domain === domain);
-			ids.push(
-				...shuffle(domainQuestions)
-					.slice(0, count)
-					.map((q) => q.id),
-			);
-		}
-		const byId = new Map(questions.map((q) => [q.id, q]));
-		pool = shuffle(ids)
-			.map((id) => byId.get(id))
-			.filter((q): q is Question => q !== undefined);
+		pool = selectMockQuestions(config.examBlueprint, questions);
 	} else if (mode === "weak") {
 		const weakStats = opts?.weakStats;
 		if (!weakStats) return null;
