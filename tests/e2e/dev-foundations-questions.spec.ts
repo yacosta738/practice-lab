@@ -90,6 +90,14 @@ for (const track of ["ccdv-f", "ccao-f"]) {
 		await page.goto(`${BASE_PATH}/certifications/${track}/?mode=assess#session`);
 		await expect(page.locator(".examSetup")).toContainText("70 questions");
 		await expect(page.locator(".examSetup")).toContainText("120 minutes");
+		if (track === "ccao-f") {
+			await expect(
+				page.locator("#coverage .stat").filter({ hasText: "Practice domains" }),
+			).toHaveText("7Practice domains");
+			await expect(
+				page.locator("#coverage .domainRow").filter({ hasText: "Troubleshooting" }),
+			).toContainText("Targeted practice only");
+		}
 		await page.getByRole("button", { name: "Start mock exam" }).click();
 		await expect(page.locator(".qhead span").first()).toHaveText("Question 1 of 70 · EXAM");
 		await page.reload();

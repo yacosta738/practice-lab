@@ -44,7 +44,7 @@ export interface CertificationConfig {
 	examMinutes?: number;
 	/** Optional note about the official exam guide, e.g. for CCDV-F. */
 	examGuideNote?: string;
-	/** Source of the exam blueprint: "official" (published by the vendor) or "derived" (computed from the imported bank). */
+	/** Source of the configured domain weights, not of the local mock question counts. */
 	blueprintSource?: "official" | "derived";
 }
 

@@ -20,8 +20,10 @@ CCAO-F retains the legacy practice labels and all current question IDs. D1–D6
 map by topic to the updated outline; legacy D7 stays in targeted practice.
 CCDV-F has enough existing items per domain to run the new mix. For example,
 the mock now draws seven evaluation/testing/debugging questions instead of one.
-No questions were added or copied for this change. Saved sessions keep their own
-question list, deadline, and scoring snapshot.
+No questions were added or copied for this change. Existing sessions with stored
+provenance retain their question list, deadline, and scoring snapshot. Legacy v2
+sessions did not record a scoring revision; when imported, their snapshot uses
+the current configuration, including the updated CCDV-F domain weights.
 
 ## Remaining gaps
 

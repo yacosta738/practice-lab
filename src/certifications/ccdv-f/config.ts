@@ -38,5 +38,6 @@ export const config: CertificationConfig = {
 	examMinutes: 120,
 	examGuideNote:
 		"The December 7, 2026 official exam has 70 items in 120 minutes (60 scored, 10 unscored) and a passing scaled score of 720/1,000. This independent mock uses 70 questions in 120 minutes, with a rounded mix based on the December domain weights. It scores all 70; raw accuracy is not the official scaled score.",
-	blueprintSource: "derived",
+	// Official domain weights; the local mock counts above round them to 70 items.
+	blueprintSource: "official",
 };

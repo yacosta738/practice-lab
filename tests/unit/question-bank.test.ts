@@ -455,6 +455,13 @@ describe("Developer Foundations exam recall questions", () => {
 });
 
 describe("December 2026 Foundations mocks", () => {
+	it("uses the official Developer domain weights as reference metadata, not bank shares", () => {
+		expect(ccdvConfig.blueprintSource).toBe("official");
+		expect(Object.values(ccdvConfig.domains).map(({ weight }) => weight)).toEqual([
+			17, 20, 8, 10, 12, 15, 8, 10,
+		]);
+	});
+
 	it.each([
 		{
 			config: ccaoConfig,

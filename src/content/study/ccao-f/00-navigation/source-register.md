@@ -24,8 +24,9 @@ integration 18%; configuration and knowledge management 15%; responsible use, da
 governance 17%.
 
 Evidence: format and blueprint tables in the public PDF (§4–5), reviewed December 7, 2026.
-New timed mocks draw 70 questions in 120 minutes, using a rounded allocation over the six current
-domain labels. Targeted practice and the study notes retain the older seven-domain organization.
+New timed mocks draw 70 questions in 120 minutes. Six legacy practice domains map by topic to the
+December outline, and the mock retains their legacy labels. Targeted practice and the study notes
+retain the older seven-domain organization.
 
 ## November 2026 study reference
 
