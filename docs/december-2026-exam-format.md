@@ -27,12 +27,22 @@ the current configuration, including the updated CCDV-F domain weights.
 
 ## Remaining gaps
 
-- Audit the December CCDV-F skills against the existing bank before writing
-  new questions. Original scenario sets should exercise switching contexts,
-  diagnosing failures from evidence, and selecting between plausible tradeoffs.
-  Candidate anecdotes can suggest practice goals, but cannot establish the
-  official scenario grouping and must not supply live exam content.
-- CCAR-P has 58 questions. A 70-item allocation of 13/9/15/12/11/5/5 by domain
-  needs at least 15 additional domain-matched items given existing counts of
-  10/8/11/9/8/8/4. Verify objective coverage before expanding this mock.
+- December 10: the [Developer skill crosswalk](../src/content/study/ccdv-f/00-navigation/exam-blueprint-and-coverage.md)
+  maps the 24 current descriptions to the 25 July objectives and representative bank evidence.
+  It identifies deeper scenario gaps without equating a matching domain with tested mastery.
+  The existing eval workshop now contains a three-step original drill. The timed mock is unchanged.
+- December 10: re-counted the local Architect bank on main and rechecked the December allocation.
+  The table below counts items, not distinct assessed competencies. Keep the shorter mock until
+  enough original items cover demonstrated objective gaps.
 - CCAR-F and CCDV-P are outside the December 7 update; their mocks did not change.
+
+| CCAR-P domain | Bank | December practice target | Additional items needed |
+| ------------- | ---: | -----------------------: | ----------------------: |
+| D1            |   10 |                       13 |                       3 |
+| D2            |    8 |                        9 |                       1 |
+| D3            |   11 |                       15 |                       4 |
+| D4            |    9 |                       12 |                       3 |
+| D5            |    8 |                       11 |                       3 |
+| D6            |    8 |                        5 |                       0 |
+| D7            |    4 |                        5 |                       1 |
+| Total         |   58 |                       70 |                      15 |
