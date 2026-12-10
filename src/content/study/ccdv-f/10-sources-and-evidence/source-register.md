@@ -4,14 +4,15 @@ type: moc
 certification: CCDV-F
 status: study-synthesis
 source_kind: official-blueprint-and-documentation
-updated: '2026-12-04'
+updated: '2026-12-10'
 tags:
 - certification/ccdv-f
 - type/source-register
 - method/provenance
 ---
 
-> **Source of truth:** The certification exam blueprint is the official PDF (v1.0, July 2026).
+> **Source of truth:** The current certification blueprint is the December 7, 2026 guide (v1.1).
+> The July 2026 guide is historical.
 > API/Claude Code/MCP behavior should be validated against live documentation. The notes are
 > original
 > study synthesis.
@@ -31,10 +32,24 @@ study synthesis, not a global verification claim.
 | `cross-validated`    | Relevant claims were compared with an authoritative source.                                        |
 | `access-restricted`  | Content requires an account, enrollment, or other access permission.                               |
 
+## December 2026 coverage refresh
+
+| Source | Method and date | Evidence and limits |
+|---|---|---|
+| [Developer Foundations exam guide, December 7](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf) | Public PDF text, December 10, 2026 | Content-reviewed §5 for the eight domains and 24 detailed skills. No confidential exam material used. |
+| [Architect Professional exam guide, December 7](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf) | Public PDF text, December 10, 2026 | Content-reviewed §§4–5 for format and domain allocation. No claim of an Architect skill-by-skill review. |
+| [Claude Messages streaming](https://platform.claude.com/docs/en/build-with-claude/streaming) | Public docs, December 10, 2026 | Content-reviewed event flow and the error path. Used to check the release drill, not to infer the official item format. |
+| [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) | Public docs, December 10, 2026 | Content-reviewed success criteria, grading methods, and held-out examples. Numerical examples in the drill are invented. |
+
+The [December crosswalk](../exam-blueprint-and-coverage/) compares the prior 25-objective study index
+and representative bank entries with the current 24 skill descriptions. Existing third-party
+references, catalogues, and gated-course access statuses below were not re-reviewed for this change.
+The workshop was written from public technical documentation, not third-party question banks.
+
 ## Certification and course sources
 
-- **Official CCDV-F Exam
-  Guide:** [PDF](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf) —
+- **Historical CCDV-F Exam
+  Guide (July 2026):** [PDF](https://practice-lab.profiletailors.com/study/ccdv-f/ccdv-f-exam-guide.pdf) —
   **Evidence: content-reviewed.** It specifies 53 items, 120 minutes, a 720 scaled cut score, eight
   domains, and detailed objectives. Also available as the existing PDF in the parent folder; do not
   duplicate its bytes.

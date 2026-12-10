@@ -5,7 +5,7 @@ certification: CCDV-F
 domain: D4
 status: study-synthesis
 source_kind: original-study-synthesis
-updated: '2026-11-24'
+updated: '2026-12-10'
 tags:
 - certification/ccdv-f
 - domain/eval-testing-debugging
@@ -63,8 +63,64 @@ attribution. Separate those changes and preserve a replayable fixture.
 - Is every grader matched to a measurable criterion and calibrated where judgment is involved?
 - Can the release decision be reproduced from versioned prompts, schemas, traces, and test fixtures?
 
+## Release drill: a depot handover assistant
+
+This is an original English practice set, not official exam content. Make each decision using
+the new evidence before reading the debrief.
+
+A maintenance team is piloting a tool that summarizes overnight work for the morning shift.
+Operators can see streamed drafts, but the integration may store only completed summaries.
+A handover must preserve any flagged safety step; wording may vary.
+
+#### D4.91 Find the first failing boundary
+
+One user sees a complete-looking sentence, but the service never sends the expected closing
+message event. The trace shows HTTP 200, text deltas, and then a stream error. The application
+stores the draft as a final summary. What should the team change first?
+
+- A. Increase the output limit; commit the visible text when the connection closes.
+- B. Flag interrupted outputs in the evaluator but keep the persistence rule.
+- C. Persist only a completed and validated final response, not an interrupted draft.
+- D. Use the end of the last text block as proof that the full message finished.
+
+#### D4.92 Decide whether to roll out
+
+The stream fix ships to the canary. All transport tests pass. On a human-labeled holdout,
+the automated judge agrees on 47 of 50 cases overall, but calls 3 of 5 summaries with missing
+safety steps acceptable. The agreed release gate is zero missed safety steps on the critical
+fixture set. What should the team do?
+
+- A. Hold rollout, review critical disagreements, and recalibrate against human labels.
+- B. Promote using 94% overall agreement and monitor flagged safety steps after release.
+- C. Add routine handovers until aggregate agreement is stable before promoting the canary.
+- D. Tune the judge on the holdout until it matches the labels, then promote without a new holdout.
+
+#### D4.93 Adapt the checks to a new consumer
+
+The same feature now feeds a shift-planning service. It requires the complete set of flagged step
+IDs exactly once; their order is unimportant. Humans still care whether the prose explains why
+each step matters. Which checks best support both consumers?
+
+- A. Grade the entire response by exact match, including the order of IDs and the explanatory prose.
+- B. Use a single rubric score that weighs both the selected IDs and the quality of the explanation.
+- C. Validate that the JSON contains an array of IDs and non-empty prose, then pass both consumers.
+- D. Check ID membership and uniqueness in code; grade the rationale against a calibrated rubric.
+
+### Answer key and debrief
+
+- **D4.91 — C.** HTTP 200 and a text boundary do not prove successful completion. Fix the persistence
+   decision and add a replayable fixture that ends in a stream error. Model tuning and grading do
+   not stop the parser from committing a partial response.
+- **D4.92 — A.** Overall agreement masks false passes on the cases that matter. Use disagreements to
+   improve the rubric on calibration examples and verify again on a separate holdout. Passing
+   transport tests does not establish semantic quality.
+- **D4.93 — D.** Code can check exact membership and multiplicity without rejecting a valid reordering.
+   A separate rubric can assess whether the explanation is supported and useful. Report the two
+   outcomes separately so prose quality cannot hide a missing ID.
+
 ## Sources and related material
 
+- [Claude Messages streaming events](https://platform.claude.com/docs/en/build-with-claude/streaming) — block boundaries, final message events, and errors after streaming starts.
 - [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) —
   task-specific cases, grader selection, and evaluation design.
 - [Claude API errors](https://platform.claude.com/docs/en/api/errors) — verify current provider

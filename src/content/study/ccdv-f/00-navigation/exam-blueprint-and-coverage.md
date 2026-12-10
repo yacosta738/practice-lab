@@ -4,7 +4,7 @@ type: moc
 certification: CCDV-F
 status: verified
 source_kind: official-exam-guide
-updated: '2026-12-07'
+updated: '2026-12-10'
 tags:
 - certification/ccdv-f
 - type/blueprint
@@ -22,7 +22,8 @@ D7 Security and Safety 8%, and D8 Tools and MCP 10%.
 Evidence: format and blueprint tables in the public PDF (§4–5), reviewed December 7, 2026.
 The current Practice Lab mock draws 70 questions in 120 minutes, using a rounded allocation
 based on the December weights. It scores all 70 questions, not just 60.
-The following coverage matrix is a July baseline; its alignment with December objectives is not yet audited.
+The December guide lists 24 skill descriptions. The July baseline below remains useful for finding
+notes by its 25 historical objectives; the two outlines are not interchangeable.
 
 ## Timed practice with scenarios
 
@@ -53,28 +54,50 @@ predictions.
 | D7 — Security and Safety              |  **8.1%** | [D7 - Security and Safety MOC](../d7-security-and-safety-moc/)                           | AI Application Security (3.2%); Guardrails and Safe Deployment (2.3%); Claude Hooks (1.0%); Identity, Secrets, and Key Management (1.6%)                                                              |
 | D8 — Tools and MCPs                   | **10.6%** | [D8 - Tools and MCPs MOC](../d8-tools-and-mcps-moc/)                                     | Tool Implementation (4.4%); MCP Server Development (2.1%); Agentic Customization (4.1%)                                                                                                               |
 
-## Study priorities (derived, not official order)
+## December practice coverage
 
-1. **D2 – Applications and Integration (33.1%)**: the largest domain; do streaming, tool cycles,
-   batches, request handling, SDK boundaries, configuration, lifecycle.
-2. **D5 – Model Selection and Optimization (16.8%)**: tokens, thinking, caching, effort,
-   quality/latency/cost evaluation.
-3. **D1 – Agents and Workflows (14.7%)**: decide workflow vs agent, harness, subagents, memory and
-   deployment.
-4. **D6, D8, D7**: prompt/context handling, MCP and security; many exam scenarios cross domains.
-5. **D3/D4**: lower weights but do not skip. Operational diagnostics and Claude Code semantics are
-   differentiating skills.
+This crosswalk was checked against §5 of the December guide and the current practice bank on
+December 10, 2026. July IDs are navigation aids, not December item weights. Practice IDs are
+examples of existing evidence, not an exhaustive count or proof of the whole skill. “Next” marks
+a narrower practice gap, not missing domain coverage.
 
-## Coverage interpretation
+| December skill (summarized) | July objective IDs | Existing practice and next gap |
+|---|---|---|
+| D1 · Choose architecture and runtime | 1.1, 1.2 | D1-001, D1-014, D1-022; next: contrast operational ownership and audit constraints in the same case. |
+| D1 · Build SDK agents and enforce hooks | 1.2, 7.3 | D1-023, D1-024, D7-004; no immediate addition. |
+| D1 · Diagnose an agent pattern from behavior | 1.3 | D1-008–011, D1-013; next: distinguish a bad stopping rule from a context problem in one trace. |
+| D2 · Use Messages mechanics | 2.3 | D2-001–015, D2-020–026; no basic mechanics duplicates needed. |
+| D2 · Design the application and session boundary | 2.1, 2.5 | D2-027, D2-028, D2-033; next: retain privacy constraints when changing surfaces. |
+| D2 · Configure the system across environments | 2.2, 2.4, 2.6 | D2-029, D2-030, D2-032, D3-005; next: diagnose version/config drift from deployment evidence. |
+| D2 · Repair a degraded integration | 2.3, 2.4 | D2-011, D2-016–018, D2-026, D2-041; next: combine transport evidence and end-to-end release gates (workshop below). |
+| D3 · Operate Claude Code | 3.1 | D3-001, D3-003–008; next: select a session mode under explicit constraints across surfaces. |
+| D3 · Package workflow extensions | 3.1, 8.3 | D3-002, D8-010; next: compare distribution and maintenance, not just extension names. |
+| D4 · Design reliable evaluations | 4.1 | D4-003, D4-005–009, D4-011; next: judge disagreement or slice failures change a release decision. |
+| D4 · Localize and repair behavioral failures | 4.1, 2.4 | D4-002, D4-010, D2-041; next: compare observations at each boundary before deciding what to change. |
+| D5 · Reason about generation settings | 5.1, 5.2 | D5-003–006, D5-017–019; no immediate addition. |
+| D5 · Select tiers and plan model releases | 5.3 | D5-007–009, D5-020, D4-009; next: evaluate a model migration against binding quality and latency gates. |
+| D5 · Diagnose and reduce costs | 5.4 | D5-010–015, D6-020; next: quantify savings using measured cache traffic. |
+| D6 · Manage long-running context | 6.1 | D6-005–007, D6-017–019; next: choose what to carry into a fresh session after the task changes. |
+| D6 · Revise prompts against regressions | 6.2 | D6-001–004, D6-011–015; next: use results from two conflicting regression slices. |
+| D6 · Validate structure and fallbacks | 6.3 | D6-009, D6-010, D6-021, D6-022; no immediate addition. |
+| D6 · Ground answers and citations | 6.1, 6.2 | D6-008 covers retrieval focus; next: evidence absence, source conflicts and citation integrity within one case. |
+| D7 · Defend against untrusted instructions | 7.1 | D7-001, D7-011, D7-012; no immediate addition. |
+| D7 · Enforce guardrails and scoped access | 7.2, 7.3 | D7-002–004, D7-007–009; no immediate addition. |
+| D7 · Manage credentials and keys | 7.4 | D7-005 and the identity/secrets note; next: design a staged rotation with environment isolation. |
+| D8 · Design useful tools and outputs | 8.1 | D8-001–003, D2-022, D2-023; no immediate addition. |
+| D8 · Integrate an MCP server | 8.2, 7.4 | D8-004–008, D8-011, D8-014–016; no additional transport primer needed. |
+| D8 · Pick a capability mechanism | 8.3 | D8-009, D8-010, D3-002; next: shared ownership and distribution case with D3. |
 
-- The [25-competency index](../ccdv-f-indice-de-certificacion/) already maps each official
-  sub-objective to an existing study note. This is a navigation and content-presence audit, not
-  proof of mastery; use questions and labs to validate understanding.
-- A linked concept note means **we have a study synthesis**, not that the entire corresponding
-  Skilljar lesson has been retrieved.
-- The official guide lists objective weights; topic notes map to them heuristically.
-- For exact authenticated course coverage see [Course Access Coverage](../course-access-coverage/).
-- Questions in the current practice quiz are **original**, not a reproduction of live exam items.
+### How to use this crosswalk
+
+- Start with D2, then D1 and D6. Reserve practice for D4 (now 10%) and D3 (now 8%) instead
+  of following the old weighting table.
+- Try the [Eval, Debugging, and Recovery Workshop](../eval-debugging-and-recovery-workshop/).
+  The release drill uses one system with changing evidence and operations constraints.
+- Topic labels in the bank do not systematically encode December skills, so 70 questions with the
+  right domain counts do not guarantee that each of these skills appears in every mock.
+- The [Source Register](../source-register/) documents what was reviewed. A linked note means a
+  study synthesis exists, not that gated course lessons were obtained or official items reproduced.
 
 ## Apoyo visual asociado a objetivos
 
