@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.10.0](https://github.com/yacosta738/practice-lab/compare/v0.9.0...v0.10.0) (2026-12-12)
+
+
+### Features
+
+* **practice:** align Foundations mocks with December exam format ([#150](https://github.com/yacosta738/practice-lab/issues/150)) ([25c4257](https://github.com/yacosta738/practice-lab/commit/25c42578b7f89baf231e5650d420ebad71d50fcd))
+
+
+### Bug Fixes
+
+* **ci:** validate every Practice Lab production build ([#152](https://github.com/yacosta738/practice-lab/issues/152)) ([1d8f2d3](https://github.com/yacosta738/practice-lab/commit/1d8f2d39391a04686df1c0d18c955ae312c31a6b))
+* **deps:** adapt node-pre-gyp extraction to tar 8 ([4291c52](https://github.com/yacosta738/practice-lab/commit/4291c52dccbbabbaf2d96fb05eeed36de3b22b11))
+* **deps:** patch Vercel archive and SVG selector dependencies ([d866be0](https://github.com/yacosta738/practice-lab/commit/d866be07b29ade694a16fda5ca1b9ceb0fe41dfa))
+* **deps:** patch Vercel archive and SVG selector dependencies ([57bfdf4](https://github.com/yacosta738/practice-lab/commit/57bfdf40310f9390efe6c5a58925cdddc5a87532))
+
 ## [0.9.0](https://github.com/yacosta738/practice-lab/compare/v0.8.2...v0.9.0) (2026-12-05)
 
 
