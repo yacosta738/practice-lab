@@ -22,8 +22,9 @@ Issue: [#62 — accessible question navigator and study-answer exclusion](https:
   job. [Run 45645569025](https://github.com/yacosta738/practice-lab/actions/runs/45645569025) passed
   all required checks on the current head and published artifact
   `issue-62-visual-evidence-45645569025-efd210f314237f58619f753d7f6ef49d001abdc4`, retained through
-  2026-12-02. Baseline capture requires `VERCEL_AUTOMATION_BYPASS_SECRET`; without it, that capture
-  is explicitly skipped so protected deployment access does not time out the full suite.
+  2026-12-02. Historically, the protected deployment required a Vercel
+  bypass credential. The workflow still points at the expired deployment; a credential alone
+  cannot restore it.
 - Screenshot files remain under the Git-ignored `tmp/issue-62-visual-evidence/`; no PNGs are
   committed.
 
@@ -60,7 +61,7 @@ Issue: [#62 — accessible question navigator and study-answer exclusion](https:
   be verified without access. The standalone Vercel smoke suite has since been removed.
 - The successful local visual-evidence run captured after-state screens in light/dark themes at
   1440×900, 768×1024, and 390×844. The before-state could not be captured locally due to preview
-  protection; CI can access it when `VERCEL_AUTOMATION_BYPASS_SECRET` is configured.
+  protection. Before-state capture is now unavailable without a replacement baseline.
 
 ## Manual accessibility checks and remaining limitations
 
@@ -79,7 +80,8 @@ Issue: [#62 — accessible question navigator and study-answer exclusion](https:
 
 ## Remaining verification
 
-- Configure the Vercel bypass secret to capture the pinned before-state in CI; until then, only
-  after-state screenshots are available in the artifact.
+- To restore before-state capture in CI, first publish a replacement baseline for the intended
+  revision and update the pinned URL and revision. Configure a bypass credential only if the
+  replacement is access-protected.
 - Complete and record manual 200% zoom/reflow and screen-reader verification (for example, VoiceOver
   on macOS).
