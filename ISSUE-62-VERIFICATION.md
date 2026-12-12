@@ -14,17 +14,17 @@ Issue: [#62 — accessible question navigator and study-answer exclusion](https:
   `fix/issue-62-review-followup` at `21a0289`. The separate `/Users/acosta/Dev/certificate` checkout
   was not modified.
 - Pinned visual
-  baseline: [Vercel deployment](https://project-lab-git-fix-issue-62-accessible-se-7e7127-yuniel-acosta.vercel.app),
-  revision `aa32145650899d33992e94f4d368c4eb62f69ad6`. This is the pre-follow-up PR deployment and
-  is protected by Vercel authentication.
+  baseline: [PR #63](https://github.com/yacosta738/practice-lab/pull/63),
+  revision `aa32145650899d33992e94f4d368c4eb62f69ad6`. The original Vercel deployment has expired.
 - The [CI workflow](https://github.com/yacosta738/practice-lab/actions/workflows/ci.yml) pins that
   baseline URL/revision, seeds the exam order, and uploads `tmp/issue-62-visual-evidence/` after a
   successful accessibility
   job. [Run 45645569025](https://github.com/yacosta738/practice-lab/actions/runs/45645569025) passed
   all required checks on the current head and published artifact
   `issue-62-visual-evidence-45645569025-efd210f314237f58619f753d7f6ef49d001abdc4`, retained through
-  2026-12-02. Baseline capture requires `VERCEL_AUTOMATION_BYPASS_SECRET`; without it, that capture
-  is explicitly skipped so protected deployment access does not time out the full suite.
+  2026-12-02. Historically, the protected deployment required a Vercel
+  bypass credential. The workflow still points at the expired deployment; a credential alone
+  cannot restore it.
 - Screenshot files remain under the Git-ignored `tmp/issue-62-visual-evidence/`; no PNGs are
   committed.
 
@@ -56,12 +56,12 @@ Issue: [#62 — accessible question navigator and study-answer exclusion](https:
   original PR #63 deployment: 0/5 passed. The protected preview returned the Vercel sign-in page
   instead of application content; this was not a smoke test of PR #66's implementation preview.
 - The same 5 smoke tests were historically attempted
-  against [PR #66's Vercel preview](https://project-lab-git-fix-issue-62-review-followup-yuniel-acosta.vercel.app),
+  against the now-expired Vercel preview from [PR #66](https://github.com/yacosta738/practice-lab/pull/66),
   0/5 passed because it returned “Log in to Vercel”. The deployment's application routes could not
   be verified without access. The standalone Vercel smoke suite has since been removed.
 - The successful local visual-evidence run captured after-state screens in light/dark themes at
   1440×900, 768×1024, and 390×844. The before-state could not be captured locally due to preview
-  protection; CI can access it when `VERCEL_AUTOMATION_BYPASS_SECRET` is configured.
+  protection. Before-state capture is now unavailable without a replacement baseline.
 
 ## Manual accessibility checks and remaining limitations
 
@@ -80,7 +80,8 @@ Issue: [#62 — accessible question navigator and study-answer exclusion](https:
 
 ## Remaining verification
 
-- Configure the Vercel bypass secret to capture the pinned before-state in CI; until then, only
-  after-state screenshots are available in the artifact.
+- To restore before-state capture in CI, first publish a replacement baseline for the intended
+  revision and update the pinned URL and revision. Configure a bypass credential only if the
+  replacement is access-protected.
 - Complete and record manual 200% zoom/reflow and screen-reader verification (for example, VoiceOver
   on macOS).
