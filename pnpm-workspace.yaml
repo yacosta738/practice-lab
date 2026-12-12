@@ -6,6 +6,10 @@ overrides:
   "css-select@7.0.0>css-what": 8.1.0
   "@mapbox/node-pre-gyp@2.0.3>tar": 8.1.7
 
+# Remove this compatibility patch once node-pre-gyp supports tar 8 upstream.
+patchedDependencies:
+  "@mapbox/node-pre-gyp@2.0.3": patches/@mapbox__node-pre-gyp@2.0.3.patch
+
 allowBuilds:
   esbuild: true
   lefthook: true
