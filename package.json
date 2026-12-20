@@ -38,7 +38,7 @@
 		"@oddbird/css-anchor-positioning": "0.10.2",
 		"@oddbird/popover-polyfill": "0.7.3",
 		"@vercel/analytics": "^2.0.1",
-		"astro": "^7.4.13",
+		"astro": "^7.5.0",
 		"idb": "8.0.4",
 		"interestfor": "1.0.14"
 	},
