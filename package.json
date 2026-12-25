@@ -58,7 +58,7 @@
 		"entities": "9.0.0",
 		"esbuild": "0.28.2",
 		"fake-indexeddb": "6.2.9",
-		"lefthook": "2.3.2",
+		"lefthook": "2.3.3",
 		"mermaid": "13.0.0",
 		"puppeteer": "26.1.0",
 		"satteri": "0.11.7",
