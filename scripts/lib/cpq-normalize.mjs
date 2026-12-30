@@ -273,3 +273,24 @@ export function buildDomainMap(domainNames) {
 	});
 	return map;
 }
+
+/**
+ * Canonical CCAR-P domain name → ID mapping.
+ *
+ * The hand-maintained diagnostic questions
+ * (src/certifications/ccar-p/diagnostic-questions.ts) hard-code these IDs, so
+ * regeneration must never derive them from upstream domain order: if the site
+ * reorders its domains, order-based IDs would silently relabel the config and
+ * group diagnostic questions under the wrong domain.
+ *
+ * @type {Record<string, string>}
+ */
+export const CCARP_DOMAIN_MAP = {
+	"Solution Design & Architecture": "D1",
+	"Claude Models, Prompting & Context Engineering": "D2",
+	Integration: "D3",
+	"Evaluation, Testing & Optimization": "D4",
+	"Governance, Safety & Risk Management": "D5",
+	"Stakeholder Communication & Lifecycle Management": "D6",
+	"Developer Productivity & Operational Enablement": "D7",
+};

@@ -4,6 +4,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "acorn";
 import { applyCpqCorrections } from "./cpq-corrections.mjs";
+import { CCARP_DOMAIN_MAP } from "./cpq-normalize.mjs";
 import { validateSnapshotCatalog } from "./cpq-validate.mjs";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -284,6 +285,17 @@ export function generateCpqBanks(snapshot, sourceDir, { format = true } = {}) {
 	// hand-maintained ../questions.ts wrapper. Regeneration must only replace
 	// the CPQ slice and the config, never the wrapper or the diagnostic set.
 	const ccarpBank = banks.ccarp;
+	// The diagnostic questions hard-code CCAR-P domain IDs. Refuse to
+	// regenerate the config from a snapshot whose domain map would relabel
+	// those IDs (e.g. one scraped before the canonical mapping was pinned).
+	for (const [name, id] of Object.entries(CCARP_DOMAIN_MAP)) {
+		if (ccarpBank.domains.includes(name) && ccarpBank.domainMap[name] !== id) {
+			throw new Error(
+				`CCAR-P domain "${name}" maps to "${ccarpBank.domainMap[name]}" in the snapshot, ` +
+					`but the diagnostic questions hard-code "${id}". Re-scrape with the canonical domain map.`,
+			);
+		}
+	}
 	generatedFiles.push(
 		{
 			path: resolve(sourceDir, "ccar-p", "cpq", "questions.ts"),
