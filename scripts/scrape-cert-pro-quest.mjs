@@ -17,7 +17,12 @@
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { extractExamCatalog } from "./lib/cpq-extract.mjs";
-import { buildDomainMap, deriveBlueprint, normalizeQuestion } from "./lib/cpq-normalize.mjs";
+import {
+	buildDomainMap,
+	CCARP_DOMAIN_MAP,
+	deriveBlueprint,
+	normalizeQuestion,
+} from "./lib/cpq-normalize.mjs";
 import { writeCpqSnapshot } from "./lib/cpq-snapshot.mjs";
 import { validateExamCatalog, validateExamQuestions } from "./lib/cpq-validate.mjs";
 
@@ -134,6 +139,12 @@ for (const exam of exams) {
 			"Tools and MCPs": "D8",
 		};
 		certDomainMaps[exam.id] = ccdvfMap;
+	}
+
+	// CCAR-P diagnostic questions hard-code domain IDs, so pin the canonical
+	// name-to-ID mapping instead of deriving IDs from upstream domain order.
+	if (exam.id === "ccarp") {
+		certDomainMaps[exam.id] = { ...CCARP_DOMAIN_MAP };
 	}
 }
 

@@ -190,4 +190,27 @@ describe("generateCpqBanks", () => {
 		expect(generatedFiles.join("\n")).toContain('question: "A question?"');
 		expect(generatedFiles.join("\n")).toContain("selectCount: 2,");
 	});
+
+	it("refuses to regenerate CCAR-P when the snapshot domain map relabels diagnostic domain IDs", () => {
+		const root = createTempDirectory();
+		const output = join(root, "generated");
+		const snapshot = createSnapshot();
+		// Simulate a snapshot scraped with order-based IDs after an upstream
+		// domain reorder: canonical names, swapped IDs.
+		snapshot.banks.ccarp.domains = [
+			"Claude Models, Prompting & Context Engineering",
+			"Solution Design & Architecture",
+		];
+		snapshot.banks.ccarp.domainMap = {
+			"Claude Models, Prompting & Context Engineering": "D1",
+			"Solution Design & Architecture": "D2",
+		};
+		snapshot.banks.ccarp.blueprint = {
+			"Claude Models, Prompting & Context Engineering": 1,
+		};
+
+		expect(() => generateCpqBanks(snapshot, output, { format: false })).toThrow(
+			/CCAR-P domain .* hard-code/,
+		);
+	});
 });
