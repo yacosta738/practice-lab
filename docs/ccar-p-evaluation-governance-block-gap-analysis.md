@@ -44,5 +44,7 @@ Uncovered angles worth adding as fresh scenarios:
 - Original practice scenarios, not official Anthropic exam items; no leaked or live questions.
 - Domain weights in the block (17%/16%) differ slightly from the repo config derived mix;
   config weights were not changed here.
-- Official references were taken from the existing study notes; re-verify URLs at publish time
-  via `check:study-links`.
+- Official references were taken from the existing study notes. `check:study-links` verifies
+  internal targets and external-link attributes only; it does not request external destinations,
+  so source URLs must additionally be re-verified as reachable (remote-link check or manual
+  verification) at publish time.
