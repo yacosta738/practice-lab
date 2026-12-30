@@ -71,7 +71,7 @@ focused CCDV-F 5.1 and 5.4 enrichments. Those changes are separate from this Arc
 adds no CCDV-F material.
 
 The 35 original diagnostic questions added on 2026-12-30 (`CCAR-P-DIAG-001`–`035`) have their own
-record: [CCAR-P diagnostic gap analysis](../../../../../docs/ccar-p-diagnostic-gap-analysis.md) lists
+record: [CCAR-P diagnostic gap analysis](https://github.com/yacosta738/practice-lab/blob/main/docs/ccar-p-diagnostic-gap-analysis.md) lists
 the sources reviewed, the per-domain gap against the December practice targets, the question
 areas added, and the measured overlap with the pre-existing bank.
 
