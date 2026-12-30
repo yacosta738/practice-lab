@@ -4,6 +4,7 @@ import { questions as ccaoQuestions } from "../../src/certifications/ccao-f/ques
 import { config as ccarfConfig } from "../../src/certifications/ccar-f/config";
 import { questions as ccarfQuestions } from "../../src/certifications/ccar-f/questions";
 import { config as ccarpConfig } from "../../src/certifications/ccar-p/config";
+import { diagnosticQuestions as ccarpDiagnosticQuestions } from "../../src/certifications/ccar-p/diagnostic-questions";
 import { questions as ccarpQuestions } from "../../src/certifications/ccar-p/questions";
 // Load config modules to validate domains
 import { config as ccdvConfig } from "../../src/certifications/ccdv-f/config";
@@ -236,6 +237,38 @@ describe("CCDV-P practice bank", () => {
 			),
 		).toEqual({ D1: 17, D2: 20, D3: 12, D4: 10, D5: 12, D6: 8, D7: 11, D8: 10 });
 		expect(ccdvpConfig.blueprintSource).toBe("derived");
+	});
+});
+
+describe("CCAR-P diagnostic questions", () => {
+	it("adds 35 original diagnostic questions to the 58-question CPQ bank", () => {
+		expect(ccarpDiagnosticQuestions).toHaveLength(35);
+		expect(ccarpQuestions).toHaveLength(93);
+		expect(ccarpQuestions.slice(-35)).toEqual(ccarpDiagnosticQuestions);
+	});
+
+	it("uses stable diagnostic IDs and the v1.1-weighted domain mix", () => {
+		expect(ccarpDiagnosticQuestions.map((question) => question.id)).toEqual(
+			Array.from({ length: 35 }, (_, index) => `CCAR-P-DIAG-${String(index + 1).padStart(3, "0")}`),
+		);
+
+		const domainCounts = Object.fromEntries(
+			Object.keys(ccarpConfig.domains).map((domainId) => [
+				domainId,
+				ccarpDiagnosticQuestions.filter((question) => question.domain === domainId).length,
+			]),
+		);
+		expect(domainCounts).toEqual({ D1: 4, D2: 5, D3: 8, D4: 7, D5: 5, D6: 3, D7: 3 });
+	});
+
+	it("keeps original-content attribution separate from the CPQ bank", () => {
+		for (const question of ccarpDiagnosticQuestions) {
+			expect(question.source.label).toContain("Practice Lab original diagnostic questions");
+			expect(question.source.label).toContain("not official Anthropic exam content");
+			expect(question.source.label).not.toContain("Cert Pro Quest");
+			expect(question.options).toHaveLength(4);
+			expect(question.correctAnswers).toHaveLength(1);
+		}
 	});
 });
 

@@ -263,7 +263,7 @@ export function generateCpqBanks(snapshot, sourceDir, { format = true } = {}) {
 	);
 	const generatedFiles = [];
 
-	for (const certId of ["ccaof", "ccarp", "ccarf"]) {
+	for (const certId of ["ccaof", "ccarf"]) {
 		const bank = banks[certId];
 		const meta = certMeta[certId];
 		const dir = resolve(sourceDir, meta.slug);
@@ -278,6 +278,22 @@ export function generateCpqBanks(snapshot, sourceDir, { format = true } = {}) {
 			},
 		);
 	}
+
+	// CCAR-P combines the generated CPQ bank with hand-maintained original
+	// diagnostic questions in ../diagnostic-questions.ts, merged by the
+	// hand-maintained ../questions.ts wrapper. Regeneration must only replace
+	// the CPQ slice and the config, never the wrapper or the diagnostic set.
+	const ccarpBank = banks.ccarp;
+	generatedFiles.push(
+		{
+			path: resolve(sourceDir, "ccar-p", "cpq", "questions.ts"),
+			content: generateQuestionsFile(ccarpBank, "../../../lib/quiz-types"),
+		},
+		{
+			path: resolve(sourceDir, "ccar-p", "config.ts"),
+			content: generateConfigFile("ccarp", ccarpBank, "../../lib/quiz-types"),
+		},
+	);
 
 	const ccdvfBank = banks.ccdvf;
 	generatedFiles.push({
