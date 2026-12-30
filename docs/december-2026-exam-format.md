@@ -34,15 +34,18 @@ the current configuration, including the updated CCDV-F domain weights.
 - December 10: re-counted the local Architect bank on main and rechecked the December allocation.
   The table below counts items, not distinct assessed competencies. Keep the shorter mock until
   enough original items cover demonstrated objective gaps.
+- December 30: added 35 original CCAR-P diagnostic scenario questions, bringing the bank to 93 and
+  every domain above its December practice target by count. The mock stays at 50 questions until an
+  objective-gap review supports switching the format; item counts alone do not establish coverage.
 - CCAR-F and CCDV-P are outside the December 7 update; their mocks did not change.
 
 | CCAR-P domain | Bank | December practice target | Additional items needed |
 | ------------- | ---: | -----------------------: | ----------------------: |
-| D1            |   10 |                       13 |                       3 |
-| D2            |    8 |                        9 |                       1 |
-| D3            |   11 |                       15 |                       4 |
-| D4            |    9 |                       12 |                       3 |
-| D5            |    8 |                       11 |                       3 |
-| D6            |    8 |                        5 |                       0 |
-| D7            |    4 |                        5 |                       1 |
-| Total         |   58 |                       70 |                      15 |
+| D1            |   14 |                       13 |                       0 |
+| D2            |   13 |                        9 |                       0 |
+| D3            |   19 |                       15 |                       0 |
+| D4            |   16 |                       12 |                       0 |
+| D5            |   13 |                       11 |                       0 |
+| D6            |   11 |                        5 |                       0 |
+| D7            |    7 |                        5 |                       0 |
+| Total         |   93 |                       70 |                       0 |

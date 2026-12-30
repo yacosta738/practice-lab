@@ -179,6 +179,12 @@ describe("generateCpqBanks", () => {
 
 		expect(generatedPaths).toHaveLength(7);
 		expect(generatedTsFiles).toHaveLength(7);
+		// CCAR-P regeneration replaces only the CPQ slice and config; the
+		// hand-maintained wrapper and diagnostic questions must survive.
+		expect(generatedPaths).toContain(join(output, "ccar-p", "cpq", "questions.ts"));
+		expect(generatedPaths).toContain(join(output, "ccar-p", "config.ts"));
+		expect(generatedPaths).not.toContain(join(output, "ccar-p", "questions.ts"));
+		expect(generatedPaths).not.toContain(join(output, "ccar-p", "diagnostic-questions.ts"));
 		expect(generatedFiles.join("\n")).not.toContain("injected snapshot metadata");
 		expect(generatedFiles.join("\n")).not.toContain("// Source:");
 		expect(generatedFiles.join("\n")).toContain('question: "A question?"');
