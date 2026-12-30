@@ -3,6 +3,7 @@ import { config as ccaoConfig } from "../../src/certifications/ccao-f/config";
 import { questions as ccaoQuestions } from "../../src/certifications/ccao-f/questions";
 import { config as ccarfConfig } from "../../src/certifications/ccar-f/config";
 import { questions as ccarfQuestions } from "../../src/certifications/ccar-f/questions";
+import { blockQuestions as ccarpBlockQuestions } from "../../src/certifications/ccar-p/block-questions";
 import { config as ccarpConfig } from "../../src/certifications/ccar-p/config";
 import { diagnosticQuestions as ccarpDiagnosticQuestions } from "../../src/certifications/ccar-p/diagnostic-questions";
 import { questions as ccarpQuestions } from "../../src/certifications/ccar-p/questions";
@@ -243,8 +244,8 @@ describe("CCDV-P practice bank", () => {
 describe("CCAR-P diagnostic questions", () => {
 	it("adds 35 original diagnostic questions to the 58-question CPQ bank", () => {
 		expect(ccarpDiagnosticQuestions).toHaveLength(35);
-		expect(ccarpQuestions).toHaveLength(93);
-		expect(ccarpQuestions.slice(-35)).toEqual(ccarpDiagnosticQuestions);
+		expect(ccarpQuestions).toHaveLength(99);
+		expect(ccarpQuestions.slice(-41, -6)).toEqual(ccarpDiagnosticQuestions);
 	});
 
 	it("uses stable diagnostic IDs and the v1.1-weighted domain mix", () => {
@@ -266,6 +267,22 @@ describe("CCAR-P diagnostic questions", () => {
 			expect(question.source.label).toContain("Practice Lab original diagnostic questions");
 			expect(question.source.label).toContain("not official Anthropic exam content");
 			expect(question.source.label).not.toContain("Cert Pro Quest");
+			expect(question.options).toHaveLength(4);
+			expect(question.correctAnswers).toHaveLength(1);
+		}
+	});
+
+	it("adds 6 original Evaluation + Governance block questions (3 D4, 3 D5)", () => {
+		expect(ccarpBlockQuestions).toHaveLength(6);
+		expect(ccarpQuestions.slice(-6)).toEqual(ccarpBlockQuestions);
+		expect(ccarpBlockQuestions.map((question) => question.id)).toEqual(
+			Array.from({ length: 6 }, (_, index) => `CCAR-P-BLOCK-${String(index + 1).padStart(3, "0")}`),
+		);
+		expect(ccarpBlockQuestions.filter((q) => q.domain === "D4")).toHaveLength(3);
+		expect(ccarpBlockQuestions.filter((q) => q.domain === "D5")).toHaveLength(3);
+		for (const question of ccarpBlockQuestions) {
+			expect(question.source.label).toContain("not official Anthropic exam content");
+			expect(question.source.url).toMatch(/^https:\/\//);
 			expect(question.options).toHaveLength(4);
 			expect(question.correctAnswers).toHaveLength(1);
 		}

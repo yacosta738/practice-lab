@@ -15,7 +15,7 @@ internet connection to load.
 | **CCDV-F**    | Claude Developer Foundations              | 199  | 8       | 70        |
 | **CCDV-P**    | Claude Certified Developer — Professional | 70   | 8       | 70        |
 | **CCAO-F**    | Claude Certified Associate — Foundations  | 109  | 7       | 70        |
-| **CCAR-P**    | Claude Certified Architect — Professional | 93   | 7       | 50        |
+| **CCAR-P**    | Claude Certified Architect — Professional | 99   | 7       | 50        |
 | **CCAR-F**    | Claude Certified Architect — Foundations  | 60   | 5       | 50        |
 
 New CCDV-F and CCAO-F mocks use 70 questions in 120 minutes with approximate December domain
@@ -47,7 +47,8 @@ Claude-generated practice set. The maintainer confirmed reuse permission; the au
 provided. No SkillCertPro questions or cheat-sheet text are included.
 
 The CCAR-P bank combines 58 Cert Pro Quest questions with 35 original Practice Lab diagnostic
-scenario questions (`CCAR-P-DIAG-001`–`035`), weighted approximately to the v1.1 guide domains.
+scenario questions (`CCAR-P-DIAG-001`–`035`), weighted approximately to the v1.1 guide domains,
+plus 6 original Evaluation + Governance block questions (`CCAR-P-BLOCK-001`–`006`).
 They are not official Anthropic exam items.
 
 The CCDV-P bank contains 70 original Practice Lab questions based on public technical documentation
