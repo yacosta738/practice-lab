@@ -7,7 +7,7 @@ domain: D5
 domain_name: Governance, Safety & Risk Management
 status: study-synthesis
 source_kind: exam-guide-and-public-documentation-synthesis
-updated: '2026-12-01'
+updated: '2026-12-30'
 tags:
 - certification/ccar-p
 - domain/governance-safety-risk-management
@@ -39,6 +39,19 @@ guide effective November 2026, current through 2026-12-06). A separate revision 
 - Add a review or stop condition when impact is high, evidence is weak, or the action is difficult to
   reverse.
 - Treat a policy statement as incomplete until controls, owners, and monitoring are identified.
+
+## Trap patterns
+
+| If an option says… | Problem | What usually wins |
+| --- | --- | --- |
+| "The retrieved document instructs the agent" | Retrieved content is untrusted data | Treat it as data; permissions and approval are the real control |
+| "Human approval for everything" | Bottleneck and approval fatigue; rubber-stamping | Deterministic HITL only for the irreversible; reversible actions autonomous and audited |
+| "Third-party skill with broad permissions" | Untrusted code and instructions until reviewed | Review, least-privilege grants, pinned versions, re-review permission diffs on update |
+| "The prompt says do not mix tenants" | A prompt is not a security boundary | Tenant isolation in the data and authorization layer, including cache keys |
+| "There is bias, tweak the prompt" | The bias type is undiagnosed | Distinguish data, framing, and eval-design bias before changing anything |
+
+Rule of thumb: **controls live in permissions, data, and deterministic approval — never in the
+prompt alone.** Practice: `CCAR-P-BLOCK-004`–`006`.
 
 ## References
 

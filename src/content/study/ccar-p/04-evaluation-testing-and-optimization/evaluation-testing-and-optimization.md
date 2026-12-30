@@ -7,7 +7,7 @@ domain: D4
 domain_name: Evaluation, Testing & Optimization
 status: study-synthesis
 source_kind: exam-guide-and-public-documentation-synthesis
-updated: '2026-12-01'
+updated: '2026-12-30'
 tags:
 - certification/ccar-p
 - domain/evaluation-testing-optimization
@@ -42,6 +42,22 @@ documented in the [source register](../source-register/).
 - Prefer an inexpensive deterministic grader when a stable rule captures the requirement.
 - Tune the bottleneck shown by the evaluation data; avoid changing models or prompts without a
   comparison that can detect a regression.
+
+## Trap patterns
+
+| If an option says… | Problem | What usually wins |
+| --- | --- | --- |
+| "Overall accuracy is high, ship it" | Hides groundedness, invented citations, and segment regressions | Metrics per dimension and per segment; gate on the worst affected segment |
+| "Up 2 points on 50 cases, one run" | Small n and a single run mean variance, not signal | Repeat runs, intervals, enough cases before concluding |
+| "The LLM judge prefers the long answer" | Position and verbosity bias in the judge | Swap order, explicit rubric, calibration, pinned judge version |
+| "New model, same prompts" | Behaviour changes without a new baseline | Pin versions, re-evaluate, re-tune, and re-baseline before migrating |
+| "Only happy-path cases" | No real or adversarial coverage | Real plus adversarial cases, sliced by segment |
+| "Cheapest cost per call" | Cheap per call can be expensive per task | Cost per successful outcome |
+| "It failed, retry the prompt" | No root cause, so the failure returns | Isolate from traces and turn it into a permanent eval case |
+| "We tune against the same 40 cases weekly" | Overfitting the eval set while production stays flat | Held-out set never tuned against; rotate in fresh production cases |
+
+Rule of thumb: **measure per dimension and segment, with variance controlled, and turn every
+production failure into an eval case.** Practice: `CCAR-P-BLOCK-001`–`003`.
 
 ## References
 
