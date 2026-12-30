@@ -18,7 +18,20 @@ function createTempDirectory() {
 	return directory;
 }
 
-function createSnapshot() {
+type SnapshotBank = {
+	code: string;
+	domains: string[];
+	domainMap: Record<string, string>;
+	blueprint: Record<string, number>;
+	totalQuestions: number;
+	questions: Array<Record<string, unknown>>;
+};
+
+function createSnapshot(): {
+	version: number;
+	source: { label: string };
+	banks: Record<string, SnapshotBank>;
+} {
 	return {
 		version: 1,
 		source: { label: "*/\n// injected snapshot metadata" },
