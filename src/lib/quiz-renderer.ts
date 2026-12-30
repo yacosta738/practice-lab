@@ -6,6 +6,20 @@ type SetHTMLCapableElement = HTMLElement & {
 	setHTML?: (html: string, options: { sanitizer: unknown }) => void;
 };
 
+/**
+ * Human-facing question ID for the question footer.
+ *
+ * Most banks store bare IDs (`D1-001`, `CPQ-ccarp-1.1`), so the
+ * certification subtitle is prefixed for context (`CCDV-F-D1-001`).
+ * IDs that already carry the subtitle (the CCAR-P diagnostics,
+ * `CCAR-P-DIAG-011`) are shown as stored instead of doubling the prefix.
+ * This is display-only: stored IDs, progress keys, and feedback targets
+ * keep using the raw question ID.
+ */
+export function displayQuestionId(subtitle: string, questionId: string): string {
+	return questionId.startsWith(`${subtitle}-`) ? questionId : `${subtitle}-${questionId}`;
+}
+
 export interface QuizRenderOptions {
 	focusTarget?: string;
 	onNavigatorToggle?: (expanded: boolean) => void;

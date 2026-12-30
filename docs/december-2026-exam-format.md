@@ -37,6 +37,8 @@ the current configuration, including the updated CCDV-F domain weights.
 - December 30: added 35 original CCAR-P diagnostic scenario questions, bringing the bank to 93 and
   every domain above its December practice target by count. The mock stays at 50 questions until an
   objective-gap review supports switching the format; item counts alone do not establish coverage.
+  Sources, validated gap, and overlap are recorded in the
+  [diagnostic gap analysis](ccar-p-diagnostic-gap-analysis.md).
 - CCAR-F and CCDV-P are outside the December 7 update; their mocks did not change.
 
 | CCAR-P domain | Bank | December practice target | Additional items needed |
