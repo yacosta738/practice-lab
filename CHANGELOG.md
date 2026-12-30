@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.0](https://github.com/yacosta738/practice-lab/compare/v0.10.0...v0.11.0) (2026-12-30)
+
+
+### Features
+
+* **ccar-p:** add Evaluation and Governance block questions ([#191](https://github.com/yacosta738/practice-lab/issues/191)) ([e9c1974](https://github.com/yacosta738/practice-lab/commit/e9c1974f24dbd1e628bb81cfbdeeb133233232a9))
+
 ## [0.10.0](https://github.com/yacosta738/practice-lab/compare/v0.9.0...v0.10.0) (2026-12-30)
 
 
