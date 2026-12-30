@@ -141,7 +141,12 @@ import {
 	shuffleQuestionOptions,
 } from "../../lib/quiz-engine";
 import { renderQuizQuestionNavigator } from "../../lib/quiz-question-navigator";
-import { delegateQuizActions, renderQuizContent, setQuizFocusMode } from "../../lib/quiz-renderer";
+import {
+	delegateQuizActions,
+	displayQuestionId,
+	renderQuizContent,
+	setQuizFocusMode,
+} from "../../lib/quiz-renderer";
 import type {
 	DomainInfo,
 	Question,
@@ -920,7 +925,7 @@ document.addEventListener("click", (event: MouseEvent) => {
 				${
 					!isExam
 						? `<div class="pl-question-meta">
-					<span class="mono small muted">Question ID: ${esc(cfg.subtitle)}-${esc(x.id)} · v${esc(questionVersion)}</span>
+					<span class="mono small muted">Question ID: ${esc(displayQuestionId(cfg.subtitle, x.id))} · v${esc(questionVersion)}</span>
 					<button type="button" class="pl-feedback-link" data-pl-open-feedback data-feedback-type="question" data-feedback-cert="${esc(cfg.slug)}" data-feedback-domain="${esc(x.domain)}" data-feedback-question="${esc(x.id)}" data-feedback-version="${esc(questionVersion)}" aria-haspopup="dialog" aria-controls="pl-feedback-dialog">Report an issue</button>
 				</div>`
 						: ""
