@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.10.0](https://github.com/yacosta738/practice-lab/compare/v0.9.0...v0.10.0) (2026-12-30)
+
+
+### Features
+
+* **ccar-p:** add 35 original diagnostic questions ([#185](https://github.com/yacosta738/practice-lab/issues/185)) ([0cc7072](https://github.com/yacosta738/practice-lab/commit/0cc7072ab77a18d25ad68813783232276c3ecfb0))
+* **practice:** align Foundations mocks with December exam format ([#150](https://github.com/yacosta738/practice-lab/issues/150)) ([25c4257](https://github.com/yacosta738/practice-lab/commit/25c42578b7f89baf231e5650d420ebad71d50fcd))
+* **seo:** add public llms.txt discovery ([#178](https://github.com/yacosta738/practice-lab/issues/178)) ([f6f5951](https://github.com/yacosta738/practice-lab/commit/f6f59518ac99e463b9baa6b2e454d649c4b8a7a4))
+
+
+### Bug Fixes
+
+* **ccar-p:** pin canonical domain map against upstream reordering ([f228d24](https://github.com/yacosta738/practice-lab/commit/f228d24b0f12517b1b91266115fffb0aeeafe804))
+* **ci:** validate every Practice Lab production build ([#152](https://github.com/yacosta738/practice-lab/issues/152)) ([1d8f2d3](https://github.com/yacosta738/practice-lab/commit/1d8f2d39391a04686df1c0d18c955ae312c31a6b))
+* **deps:** adapt node-pre-gyp extraction to tar 8 ([4291c52](https://github.com/yacosta738/practice-lab/commit/4291c52dccbbabbaf2d96fb05eeed36de3b22b11))
+* **deps:** patch Vercel archive and SVG selector dependencies ([d866be0](https://github.com/yacosta738/practice-lab/commit/d866be07b29ade694a16fda5ca1b9ceb0fe41dfa))
+* **deps:** patch Vercel archive and SVG selector dependencies ([57bfdf4](https://github.com/yacosta738/practice-lab/commit/57bfdf40310f9390efe6c5a58925cdddc5a87532))
+* **quiz:** avoid doubled certification prefix in question footer ([#189](https://github.com/yacosta738/practice-lab/issues/189)) ([92f003e](https://github.com/yacosta738/practice-lab/commit/92f003e958c5dccdadc00505f3e42f2bba6e5c39))
+* **study:** repair CCAR-P source link ([#190](https://github.com/yacosta738/practice-lab/issues/190)) ([198eb45](https://github.com/yacosta738/practice-lab/commit/198eb45e6250e39c3c4b6c499248b66ededbc427))
+
 ## [0.9.0](https://github.com/yacosta738/practice-lab/compare/v0.8.2...v0.9.0) (2026-12-05)
 
 
