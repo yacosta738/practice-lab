@@ -186,7 +186,7 @@ overrides:
   svgo@4.1.0>css-select: 7.0.0
   svgo@4.1.0>css-what: 8.1.0
   css-select@7.0.0>css-what: 8.1.0
-  '@mapbox/node-pre-gyp@2.0.3>tar': 8.1.7
+  '@mapbox/node-pre-gyp@2.0.3>tar': 8.1.9
 
 patchedDependencies:
   '@mapbox/node-pre-gyp@2.0.3': fd7e422acf648c31e047821c20a15200104e8bb0c427d8592f6b47530b93c80e
@@ -3495,8 +3495,8 @@ packages:
   tailwindcss@4.3.5:
     resolution: {integrity: sha512-FcQk9BuffmEHJP2G0XmB2SplU1aLTI7j07Kunk+U74Ny+XiWOtzXz9aujFZ/avntw1e2cOv/3PkgzflQ7gX2vQ==}
 
-  tar@8.1.7:
-    resolution: {integrity: sha512-3UV/00hTZUoslA2syKZQlFlQwxNwy40Qcy3YCKBV3dOCkhbseSsF3GtTRXoFAoJXFtfm7QrBM0nkfj0CQED+AQ==}
+  tar@8.1.9:
+    resolution: {integrity: sha512-Plyss5boVYRxjz6MJKWsEvXdCsIHqIheY/E/ZqbNIbsPhh0IBIvfumnSHzjeZT3tNV3k5+37+YR5sGoFi9ZIBg==}
     engines: {node: '>=22'}
 
   tiny-inflate@1.0.3:
@@ -4743,7 +4743,7 @@ snapshots:
       node-fetch: 2.7.0
       nopt: 8.1.0
       semver: 7.8.6
-      tar: 8.1.7
+      tar: 8.1.9
     transitivePeerDependencies:
       - encoding
       - supports-color
@@ -7064,7 +7064,7 @@ snapshots:
 
   tailwindcss@4.3.5: {}
 
-  tar@8.1.7: {}
+  tar@8.1.9: {}
 
   tiny-inflate@1.0.3: {}
 
